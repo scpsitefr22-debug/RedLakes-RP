@@ -16,6 +16,7 @@ import { HealthModule } from './health/health.module';
 import { GradesModule } from './grades/grades.module';
 import { FactionsModule } from './factions/factions.module';
 import { SkinsModule } from './skins/skins.module';
+import { FactionManagementModule } from './faction-management/faction-management.module';
 import { FactionRelationsModule } from './faction-relations/faction-relations.module';
 import { ClassifiedDocumentsModule } from './classified-documents/classified-documents.module';
 import { DepartmentsModule } from './departments/departments.module';
@@ -54,6 +55,7 @@ import { RpEventsModule } from './rp-events/rp-events.module';
     GradesModule,
     FactionsModule,
     SkinsModule,
+    FactionManagementModule,
     FactionRelationsModule,
     ClassifiedDocumentsModule,
     DepartmentsModule,
