@@ -11,6 +11,7 @@ import fr.redlakes.mc.core.CoreConfig;
 import fr.redlakes.mc.menu.MenuListener;
 import fr.redlakes.mc.menu.MenuTriggers;
 import fr.redlakes.mc.menu.TerminalMenus;
+import fr.redlakes.mc.menu.TerminalWindows;
 import fr.redlakes.mc.player.PlayerConnectionListener;
 import fr.redlakes.mc.player.SessionCache;
 import fr.redlakes.mc.player.SessionSyncService;
@@ -59,6 +60,7 @@ public final class RedLakesPlugin extends JavaPlugin {
     private WhisperCommand whisperCommand;
     private ReportMenu reportMenu;
     private TerminalMenus terminalMenus;
+    private TerminalWindows terminalWindows;
 
     /** Au-delà, un nouveau rapport est refusé plutôt que d'accumuler sans fin pendant une longue panne. */
     private static final int OUTBOX_MAX_ENTRIES = 500;
@@ -91,6 +93,8 @@ public final class RedLakesPlugin extends JavaPlugin {
         channelCommand = new ChannelCommand(this);
         whisperCommand = new WhisperCommand(this);
         terminalMenus = new TerminalMenus(this);
+        terminalWindows = new TerminalWindows(this, terminalMenus);
+        terminalWindows.enable();
 
         playerConnectionListener = new PlayerConnectionListener(this);
         Bukkit.getPluginManager().registerEvents(playerConnectionListener, this);
@@ -104,10 +108,15 @@ public final class RedLakesPlugin extends JavaPlugin {
 
         // Terminal personnel : accroupi + F, clic droit sur une personne, ou /menu en secours.
         Bukkit.getPluginManager().registerEvents(new MenuListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new MenuTriggers(this, terminalMenus), this);
+        Bukkit.getPluginManager().registerEvents(new MenuTriggers(this, terminalMenus, terminalWindows), this);
         getCommand("menu").setExecutor((sender, command, label, args) -> {
             if (sender instanceof Player) {
-                terminalMenus.openMain((Player) sender);
+                Player player = (Player) sender;
+                // « /menu coffre » : l'ancien menu, pour qui n'a pas encore les images de la fenêtre.
+                boolean chest = args.length > 0 && args[0].equalsIgnoreCase("coffre");
+                if (chest || !terminalWindows.openMain(player)) {
+                    terminalMenus.openMain(player);
+                }
             } else {
                 sender.sendMessage("Commande réservée aux joueurs.");
             }
@@ -245,7 +254,19 @@ public final class RedLakesPlugin extends JavaPlugin {
         return reportMenu;
     }
 
+    @Override
+    public void onDisable() {
+        // Le mod Custom NPCs survit au plugin : lui retirer notre écouteur de clics.
+        if (terminalWindows != null) {
+            terminalWindows.disable();
+        }
+    }
+
     public TerminalMenus getTerminalMenus() {
         return terminalMenus;
+    }
+
+    public TerminalWindows getTerminalWindows() {
+        return terminalWindows;
     }
 }

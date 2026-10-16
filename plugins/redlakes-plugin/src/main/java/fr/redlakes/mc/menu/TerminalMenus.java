@@ -39,12 +39,12 @@ public final class TerminalMenus {
         this.plugin = plugin;
     }
 
-    private MinecraftSession session(Player player) {
+    MinecraftSession session(Player player) {
         MinecraftSession session = plugin.getSessionCache().getStale(player.getUniqueId());
         return session != null && session.hasCharacter ? session : null;
     }
 
-    private static boolean isStaff(Player player) {
+    static boolean isStaff(Player player) {
         return player.hasPermission("redlakes.staff");
     }
 
@@ -263,7 +263,7 @@ public final class TerminalMenus {
                 ChatColor.GRAY + "Rapports en attente d'envoi : " + ChatColor.WHITE + plugin.getOutbox().size());
     }
 
-    private void sendStaffDossier(Player viewer, Player target) {
+    void sendStaffDossier(Player viewer, Player target) {
         MinecraftSession session = session(target);
         viewer.sendMessage(ChatColor.RED + "━━━ Dossier staff : " + ChatColor.WHITE + target.getName() + ChatColor.RED + " ━━━");
         if (session == null) {
@@ -327,7 +327,7 @@ public final class TerminalMenus {
         menu.frame().open(viewer);
     }
 
-    private void showCard(Player owner, Player target) {
+    void showCard(Player owner, Player target) {
         MinecraftSession session = session(owner);
         if (session == null) {
             owner.sendMessage(ChatColor.GRAY + "Ton identité n'est pas encore synchronisée : pas de carte à montrer.");

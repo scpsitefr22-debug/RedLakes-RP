@@ -9,7 +9,7 @@ softdepend: [ProtocolLib]
 commands:
   menu:
     description: Ouvre le terminal personnel (aussi accroupi + F)
-    usage: /menu
+    usage: /menu [coffre]
     aliases: [terminal]
   rl:
     description: Commandes REDLAKES

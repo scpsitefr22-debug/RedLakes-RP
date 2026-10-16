@@ -1,0 +1,19 @@
+KIT CLIENT REDLAKES — images du terminal en fenêtre
+====================================================
+
+À copier UNE FOIS dans le dossier du jeu de chaque joueur (le dossier de
+l'instance du modpack, celui qui contient mods/, config/, saves/…) :
+
+    customnpcs/assets/redlakes/textures/gui/terminal_left.png
+    customnpcs/assets/redlakes/textures/gui/terminal_right.png
+    customnpcs/assets/redlakes/textures/gui/terminal_widgets.png
+
+Le mod Custom NPCs charge tout seul ce dossier customnpcs/ comme pack de
+ressources : rien à activer dans les options. Jeu déjà lancé : F3 + T pour
+recharger les images.
+
+Sans ces images, la fenêtre du terminal (accroupi + F) s'affiche avec des
+damiers violet et noir. En attendant, « /menu coffre » ouvre l'ancien menu.
+
+Les images sont générées par tools/terminal_textures.py (ne pas les retoucher
+à la main : relancer le script, mêmes coordonnées que TerminalLayout.java).

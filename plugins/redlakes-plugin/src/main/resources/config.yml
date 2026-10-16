@@ -17,3 +17,11 @@ core:
 sync:
   poll-interval-minutes: 5
   cache-ttl-minutes: 10
+
+# Terminal personnel (accroupi + F) : vraie fenêtre (mod Custom NPCs) ou,
+# avec false, les menus en coffre. La fenêtre a besoin des images du kit
+# client (customnpcs/assets/redlakes/ dans le dossier du jeu) chez chaque
+# joueur, sinon il voit des damiers violet et noir : « /menu coffre » garde
+# l'ancien menu pour lui.
+terminal:
+  window: true

@@ -31,11 +31,13 @@ public final class MenuTriggers implements Listener {
 
     private final RedLakesPlugin plugin;
     private final TerminalMenus menus;
+    private final TerminalWindows windows;
     private final Set<UUID> hinted = ConcurrentHashMap.newKeySet();
 
-    public MenuTriggers(RedLakesPlugin plugin, TerminalMenus menus) {
+    public MenuTriggers(RedLakesPlugin plugin, TerminalMenus menus, TerminalWindows windows) {
         this.plugin = plugin;
         this.menus = menus;
+        this.windows = windows;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -44,7 +46,9 @@ public final class MenuTriggers implements Listener {
             return;
         }
         event.setCancelled(true);
-        menus.openMain(event.getPlayer());
+        if (!windows.openMain(event.getPlayer())) {
+            menus.openMain(event.getPlayer());
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -61,7 +65,9 @@ public final class MenuTriggers implements Listener {
             return;
         }
         event.setCancelled(true);
-        menus.openInteraction(viewer, target);
+        if (!windows.openInteraction(viewer, target)) {
+            menus.openInteraction(viewer, target);
+        }
     }
 
     @EventHandler
@@ -82,5 +88,6 @@ public final class MenuTriggers implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         plugin.getChatPreferences().cancelWhisper(event.getPlayer().getUniqueId());
+        windows.forget(event.getPlayer().getUniqueId());
     }
 }
