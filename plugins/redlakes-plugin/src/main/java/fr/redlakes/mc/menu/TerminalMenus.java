@@ -52,7 +52,7 @@ public final class TerminalMenus {
 
     public void openMain(Player player) {
         MinecraftSession session = session(player);
-        Menu menu = new Menu("Terminal personnel", 3);
+        Menu menu = new Menu(ChatColor.DARK_RED + "■ " + ChatColor.DARK_GRAY + "Terminal personnel", 3);
 
         if (session == null) {
             menu.set(13, Items.icon(Material.BARRIER, ChatColor.RED + "Identité non synchronisée",
@@ -63,21 +63,21 @@ public final class TerminalMenus {
             if (isStaff(player)) {
                 menu.set(18, staffIcon(), this::openStaff);
             }
-            menu.open(player);
+            menu.frame().open(player);
             return;
         }
 
         List<String> card = new ArrayList<>(Cards.lore(session, player.getUniqueId()));
         card.add("");
         card.add(ChatColor.YELLOW + "Clic : l'afficher dans ton chat");
-        menu.set(4, Items.head(player, ChatColor.WHITE + "" + ChatColor.BOLD + IdentityCard.name(session), card),
+        menu.set(4, cardIcon(player, session, ChatColor.WHITE + "" + ChatColor.BOLD + IdentityCard.name(session), card),
                 p -> Cards.send(p, session, p.getUniqueId()));
 
-        menu.set(10, Items.icon(Material.BOOK_AND_QUILL, ChatColor.WHITE + "Rédiger un rapport",
-                ChatColor.GRAY + "Incident, demande d'autorisation,",
-                ChatColor.GRAY + "mémo ou équipement — sur papier,",
-                ChatColor.GRAY + "transmis au CORE à la signature.",
-                "", ChatColor.YELLOW + "Clic : choisir le type"),
+        menu.set(10, Items.mod(ModIcons.REPORT, Material.BOOK_AND_QUILL, ChatColor.WHITE + "Rédiger un rapport",
+                Arrays.asList(ChatColor.GRAY + "Incident, demande d'autorisation,",
+                        ChatColor.GRAY + "mémo ou équipement — sur papier,",
+                        ChatColor.GRAY + "transmis au CORE à la signature.",
+                        "", ChatColor.YELLOW + "Clic : choisir le type")),
                 p -> plugin.getReportMenu().open(p, session));
 
         menu.set(12, operationIcon(session), p -> {
@@ -95,10 +95,10 @@ public final class TerminalMenus {
         });
 
         ChatChannel current = plugin.getChatPreferences().channelOf(player.getUniqueId());
-        menu.set(16, Items.icon(Material.SIGN, ChatColor.WHITE + "Canal de discussion",
-                ChatColor.GRAY + "Actuel : " + ChatColor.AQUA + current.label,
-                ChatColor.DARK_GRAY + current.description,
-                "", ChatColor.YELLOW + "Clic : changer de canal"), this::openChannels);
+        menu.set(16, Items.mod(ModIcons.CHANNEL, Material.SIGN, ChatColor.WHITE + "Canal de discussion",
+                Arrays.asList(ChatColor.GRAY + "Actuel : " + ChatColor.AQUA + current.label,
+                        ChatColor.DARK_GRAY + current.description,
+                        "", ChatColor.YELLOW + "Clic : changer de canal")), this::openChannels);
 
         menu.set(22, Items.icon(Material.WATCH, ChatColor.WHITE + "Resynchroniser",
                 ChatColor.GRAY + "Recharge ton personnage depuis le CORE",
@@ -109,13 +109,25 @@ public final class TerminalMenus {
         if (isStaff(player)) {
             menu.set(26, staffIcon(), this::openStaff);
         }
-        menu.open(player);
+        menu.frame().open(player);
+    }
+
+    /**
+     * La carte du personnage : carte d'accès SCP du niveau d'habilitation pour
+     * qui en a une, sinon la tête du skin (carte d'identité de la ville).
+     */
+    private static org.bukkit.inventory.ItemStack cardIcon(Player owner, MinecraftSession session, String name, List<String> lore) {
+        if (IdentityCard.showsClearance(session)
+                && Material.getMaterial(ModIcons.materialName(ModIcons.accessCard(session.grade.clearanceLevel))) != null) {
+            return Items.mod(ModIcons.accessCard(session.grade.clearanceLevel), Material.PAPER, name, lore);
+        }
+        return Items.head(owner, name, lore);
     }
 
     private static org.bukkit.inventory.ItemStack operationIcon(MinecraftSession session) {
         if (session.eventAssignment == null) {
-            return Items.icon(Material.COMPASS, ChatColor.GRAY + "Opération",
-                    ChatColor.DARK_GRAY + "Aucune opération en cours.");
+            return Items.mod(ModIcons.OPERATION, Material.COMPASS, ChatColor.GRAY + "Opération",
+                    Arrays.asList(ChatColor.DARK_GRAY + "Aucune opération en cours."));
         }
         MinecraftSession.EventAssignment a = session.eventAssignment;
         List<String> lore = new ArrayList<>();
@@ -126,7 +138,7 @@ public final class TerminalMenus {
         }
         lore.add("");
         lore.add(ChatColor.YELLOW + "Clic : afficher ma carte d'affectation");
-        return Items.glow(Items.icon(Material.COMPASS, 0, ChatColor.RED + "" + ChatColor.BOLD + "OPÉRATION EN COURS", lore));
+        return Items.glow(Items.mod(ModIcons.OPERATION, Material.COMPASS, ChatColor.RED + "" + ChatColor.BOLD + "OPÉRATION EN COURS", lore));
     }
 
     private static org.bukkit.inventory.ItemStack missionsIcon(MinecraftSession session) {
@@ -134,7 +146,7 @@ public final class TerminalMenus {
         List<String> lore = new ArrayList<>();
         if (missions.isEmpty()) {
             lore.add(ChatColor.DARK_GRAY + "Aucune mission en cours.");
-            return Items.icon(Material.PAPER, 0, ChatColor.GRAY + "Missions", lore);
+            return Items.mod(ModIcons.MISSIONS, Material.PAPER, ChatColor.GRAY + "Missions", lore);
         }
         for (int i = 0; i < Math.min(5, missions.size()); i++) {
             lore.add(ChatColor.YELLOW + "• " + ChatColor.WHITE + missions.get(i).title);
@@ -144,7 +156,7 @@ public final class TerminalMenus {
         }
         lore.add("");
         lore.add(ChatColor.YELLOW + "Clic : détail dans le chat");
-        return Items.icon(Material.PAPER, 0, ChatColor.WHITE + "Missions (" + missions.size() + ")", lore);
+        return Items.mod(ModIcons.MISSIONS, Material.PAPER, ChatColor.WHITE + "Missions (" + missions.size() + ")", lore);
     }
 
     private static org.bukkit.inventory.ItemStack helpIcon() {
@@ -167,7 +179,7 @@ public final class TerminalMenus {
     public void openChannels(Player player) {
         MinecraftSession session = session(player);
         ChatChannel current = plugin.getChatPreferences().channelOf(player.getUniqueId());
-        Menu menu = new Menu("Canal de discussion", 2);
+        Menu menu = new Menu(ChatColor.DARK_RED + "■ " + ChatColor.DARK_GRAY + "Canal de discussion", 2);
         Material[] icons = {Material.SIGN, Material.TORCH, Material.IRON_CHESTPLATE, Material.BOOKSHELF,
                 Material.LEATHER_HELMET, Material.COMPASS, Material.CAKE, Material.COMMAND};
         ChatChannel[] channels = ChatChannel.values();
@@ -179,10 +191,12 @@ public final class TerminalMenus {
                 continue;
             }
             boolean selected = channel == current;
-            org.bukkit.inventory.ItemStack icon = Items.icon(icons[i], 0,
-                    (selected ? ChatColor.GREEN + "▶ " : ChatColor.WHITE.toString()) + channel.label,
-                    Arrays.asList(ChatColor.GRAY + channel.description, "",
-                            selected ? ChatColor.GREEN + "Canal actuel" : ChatColor.YELLOW + "Clic : parler sur ce canal"));
+            String label = (selected ? ChatColor.GREEN + "▶ " : ChatColor.WHITE.toString()) + channel.label;
+            List<String> lore = Arrays.asList(ChatColor.GRAY + channel.description, "",
+                    selected ? ChatColor.GREEN + "Canal actuel" : ChatColor.YELLOW + "Clic : parler sur ce canal");
+            org.bukkit.inventory.ItemStack icon = channel == ChatChannel.GLOBAL
+                    ? Items.mod(ModIcons.INTERCOM, icons[i], label, lore)
+                    : Items.icon(icons[i], 0, label, lore);
             menu.set(i, selected ? Items.glow(icon) : icon, p -> {
                 plugin.getChatPreferences().setChannel(p.getUniqueId(), channel);
                 p.closeInventory();
@@ -191,7 +205,7 @@ public final class TerminalMenus {
             });
         }
         menu.set(13, backIcon(), this::openMain);
-        menu.open(player);
+        menu.frame().open(player);
     }
 
     // ── Staff ──────────────────────────────────────────────────────────────
@@ -204,7 +218,7 @@ public final class TerminalMenus {
         online.removeIf(p -> p.hasMetadata("NPC"));
         int count = Math.min(45, online.size());
         int rows = Math.min(6, (count + 8) / 9 + 1);
-        Menu menu = new Menu("Staff — joueurs en ligne", rows);
+        Menu menu = new Menu(ChatColor.DARK_RED + "■ " + ChatColor.DARK_GRAY + "Staff — en ligne", rows);
         for (int i = 0; i < count; i++) {
             Player target = online.get(i);
             MinecraftSession session = session(target);
@@ -232,7 +246,7 @@ public final class TerminalMenus {
             plugin.refreshOnlinePlayersAsync();
             p.sendMessage(PREFIX + "Resynchronisation CORE lancée pour tous les joueurs connectés.");
         });
-        menu.open(viewer);
+        menu.frame().open(viewer);
     }
 
     private org.bukkit.inventory.ItemStack coreStatusIcon() {
@@ -281,18 +295,22 @@ public final class TerminalMenus {
     // ── Interaction avec une personne (clic droit, main vide) ─────────────
 
     public void openInteraction(Player viewer, Player target) {
-        Menu menu = new Menu("Interaction", 1);
+        Menu menu = new Menu(ChatColor.DARK_RED + "■ " + ChatColor.DARK_GRAY + "Interaction", 1);
         // Pas de nom dans le titre : on ne connaît pas l'identité de quelqu'un tant qu'il ne l'a pas montrée.
-        menu.set(2, Items.icon(Material.NAME_TAG, ChatColor.WHITE + "Montrer ma carte",
-                ChatColor.GRAY + "Présente ta carte à cette personne.",
-                "", ChatColor.YELLOW + "Clic : montrer"), p -> {
+        MinecraftSession own = session(viewer);
+        List<String> showLore = Arrays.asList(ChatColor.GRAY + "Présente ta carte à cette personne.",
+                "", ChatColor.YELLOW + "Clic : montrer");
+        org.bukkit.inventory.ItemStack showIcon = own != null
+                ? cardIcon(viewer, own, ChatColor.WHITE + "Montrer ma carte", showLore)
+                : Items.icon(Material.NAME_TAG, 0, ChatColor.WHITE + "Montrer ma carte", showLore);
+        menu.set(2, showIcon, p -> {
             p.closeInventory();
             showCard(p, target);
         });
-        menu.set(4, Items.icon(Material.FEATHER, ChatColor.WHITE + "Message privé",
-                ChatColor.GRAY + "Ton prochain message dans le chat",
-                ChatColor.GRAY + "ne sera lu que par cette personne.",
-                "", ChatColor.YELLOW + "Clic : écrire"), p -> {
+        menu.set(4, Items.mod(ModIcons.PHONE, Material.FEATHER, ChatColor.WHITE + "Message privé",
+                Arrays.asList(ChatColor.GRAY + "Ton prochain message dans le chat",
+                        ChatColor.GRAY + "ne sera lu que par cette personne.",
+                        "", ChatColor.YELLOW + "Clic : écrire")), p -> {
             p.closeInventory();
             plugin.getChatPreferences().startWhisper(p.getUniqueId(), target.getUniqueId(), System.currentTimeMillis());
             p.sendMessage(PREFIX + "Écris ton message dans le chat"
@@ -306,7 +324,7 @@ public final class TerminalMenus {
                 sendStaffDossier(p, target);
             });
         }
-        menu.open(viewer);
+        menu.frame().open(viewer);
     }
 
     private void showCard(Player owner, Player target) {

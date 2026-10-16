@@ -33,6 +33,17 @@ final class Items {
         return item;
     }
 
+    /** Objet d'un mod du modpack (voir ModIcons), ou l'objet vanilla de secours s'il n'existe pas. */
+    static ItemStack mod(String id, Material fallback, String name, List<String> lore) {
+        Material material = Material.getMaterial(ModIcons.materialName(id));
+        return icon(material != null ? material : fallback, 0, name, lore);
+    }
+
+    /** Case de décor (vitre noire, ou rouge pour les accents). */
+    static ItemStack filler(boolean accent) {
+        return icon(Material.STAINED_GLASS_PANE, accent ? 14 : 15, " ", new ArrayList<>());
+    }
+
     /** Tête du joueur, avec son vrai skin (profil du joueur connecté : aucune recherche réseau). */
     static ItemStack head(Player owner, String name, List<String> lore) {
         ItemStack head = icon(Material.SKULL_ITEM, 3, name, lore);

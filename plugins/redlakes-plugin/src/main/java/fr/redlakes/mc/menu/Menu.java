@@ -37,6 +37,18 @@ public final class Menu implements InventoryHolder {
         return set(slot, icon, null);
     }
 
+    /** Habille les cases vides : vitres noires, coins du haut en rouge. */
+    public Menu frame() {
+        int size = inventory.getSize();
+        for (int slot = 0; slot < size; slot++) {
+            if (inventory.getItem(slot) == null) {
+                boolean corner = slot == 0 || slot == 8;
+                inventory.setItem(slot, Items.filler(corner));
+            }
+        }
+        return this;
+    }
+
     Consumer<Player> actionAt(int slot) {
         return actions.get(slot);
     }
