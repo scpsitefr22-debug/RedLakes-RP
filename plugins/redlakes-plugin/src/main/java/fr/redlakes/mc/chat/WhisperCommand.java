@@ -31,28 +31,33 @@ public final class WhisperCommand implements CommandExecutor {
             return true;
         }
 
-        Player player = (Player) sender;
+        whisper((Player) sender, Bukkit.getPlayerExact(args[0]),
+                String.join(" ", Arrays.copyOfRange(args, 1, args.length)));
+        return true;
+    }
+
+    /**
+     * Message privé — utilisé par la commande et par « Message privé » du
+     * menu d'interaction. Thread principal uniquement.
+     */
+    public void whisper(Player player, Player target, String message) {
         MinecraftSession session = plugin.getSessionCache().getStale(player.getUniqueId());
         if (session == null || !session.hasCharacter) {
             player.sendMessage(ChatColor.GRAY + "Aucun profil CORE synchronisé pour le moment.");
-            return true;
+            return;
         }
-
-        Player target = Bukkit.getPlayerExact(args[0]);
         if (target == null || !target.isOnline()) {
             player.sendMessage(ChatColor.RED + "Joueur introuvable ou hors ligne.");
-            return true;
+            return;
         }
         if (target.equals(player)) {
             player.sendMessage(ChatColor.RED + "Tu ne peux pas te chuchoter à toi-même.");
-            return true;
+            return;
         }
 
-        String message = String.join(" ", Arrays.copyOfRange(args, 1, args.length));
         String senderName = ChatIdentity.rpName(session, player.getName());
 
         player.sendMessage(ChatColor.DARK_GRAY + "(À " + target.getName() + ") " + ChatColor.GRAY + message);
         target.sendMessage(ChatColor.DARK_GRAY + "(De " + senderName + ") " + ChatColor.GRAY + message);
-        return true;
     }
 }

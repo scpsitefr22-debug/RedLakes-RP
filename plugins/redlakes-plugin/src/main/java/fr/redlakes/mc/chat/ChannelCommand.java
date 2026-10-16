@@ -41,32 +41,57 @@ public final class ChannelCommand implements CommandExecutor {
         }
 
         Player player = (Player) sender;
-        String message = String.join(" ", args);
+        ChatChannel channel = channelFor(command.getName());
+        if (channel == null) {
+            return false;
+        }
+        send(channel, player, String.join(" ", args));
+        return true;
+    }
 
-        switch (command.getName().toLowerCase()) {
-            case "local":
+    private static ChatChannel channelFor(String commandName) {
+        switch (commandName.toLowerCase()) {
+            case "local": return ChatChannel.LOCAL;
+            case "faction": return ChatChannel.FACTION;
+            case "department": return ChatChannel.DEPARTMENT;
+            case "team": return ChatChannel.TEAM;
+            case "ooc": return ChatChannel.OOC;
+            case "staffchat": return ChatChannel.STAFF;
+            case "operation": return ChatChannel.OPERATION;
+            default: return null;
+        }
+    }
+
+    /**
+     * Envoie un message sur un canal — utilisé par les commandes et par le
+     * chat normal quand le joueur a choisi un canal dans son terminal.
+     * Thread principal uniquement. GLOBAL passe par le chat normal, pas ici.
+     */
+    public void send(ChatChannel channel, Player player, String message) {
+        switch (channel) {
+            case LOCAL:
                 sendLocal(player, message);
-                return true;
-            case "faction":
+                break;
+            case FACTION:
                 sendFaction(player, message);
-                return true;
-            case "department":
+                break;
+            case DEPARTMENT:
                 sendDepartment(player, message);
-                return true;
-            case "team":
+                break;
+            case TEAM:
                 sendTeam(player, message);
-                return true;
-            case "ooc":
+                break;
+            case OOC:
                 sendOoc(player, message);
-                return true;
-            case "staffchat":
+                break;
+            case STAFF:
                 sendStaff(player, message);
-                return true;
-            case "operation":
+                break;
+            case OPERATION:
                 sendOperation(player, message);
-                return true;
+                break;
             default:
-                return false;
+                break;
         }
     }
 

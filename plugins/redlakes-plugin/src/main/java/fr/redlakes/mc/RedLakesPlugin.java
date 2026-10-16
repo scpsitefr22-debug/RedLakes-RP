@@ -2,11 +2,15 @@ package fr.redlakes.mc;
 
 import fr.redlakes.mc.chat.ChannelCommand;
 import fr.redlakes.mc.chat.ChatFormatListener;
+import fr.redlakes.mc.chat.ChatPreferences;
 import fr.redlakes.mc.chat.WhisperCommand;
 import fr.redlakes.mc.commands.RlCommand;
 import fr.redlakes.mc.core.ConnectionManager;
 import fr.redlakes.mc.core.CoreClient;
 import fr.redlakes.mc.core.CoreConfig;
+import fr.redlakes.mc.menu.MenuListener;
+import fr.redlakes.mc.menu.MenuTriggers;
+import fr.redlakes.mc.menu.TerminalMenus;
 import fr.redlakes.mc.player.PlayerConnectionListener;
 import fr.redlakes.mc.player.SessionCache;
 import fr.redlakes.mc.player.SessionSyncService;
@@ -50,6 +54,11 @@ public final class RedLakesPlugin extends JavaPlugin {
     private PlayerConnectionListener playerConnectionListener;
     private Outbox outbox;
     private OutboxSender outboxSender;
+    private ChatPreferences chatPreferences;
+    private ChannelCommand channelCommand;
+    private WhisperCommand whisperCommand;
+    private ReportMenu reportMenu;
+    private TerminalMenus terminalMenus;
 
     /** Au-delà, un nouveau rapport est refusé plutôt que d'accumuler sans fin pendant une longue panne. */
     private static final int OUTBOX_MAX_ENTRIES = 500;
@@ -78,16 +87,32 @@ public final class RedLakesPlugin extends JavaPlugin {
         presentationManager = new PresentationManager();
         tabListManager = new TabListManager(this, getLogger());
 
+        chatPreferences = new ChatPreferences();
+        channelCommand = new ChannelCommand(this);
+        whisperCommand = new WhisperCommand(this);
+        terminalMenus = new TerminalMenus(this);
+
         playerConnectionListener = new PlayerConnectionListener(this);
         Bukkit.getPluginManager().registerEvents(playerConnectionListener, this);
         Bukkit.getPluginManager().registerEvents(new ChatFormatListener(this), this);
         getCommand("rl").setExecutor(new RlCommand(this));
 
-        ChannelCommand channelCommand = new ChannelCommand(this);
         for (String channel : new String[] {"local", "faction", "department", "team", "ooc", "staffchat", "operation"}) {
             getCommand(channel).setExecutor(channelCommand);
         }
-        getCommand("whisper").setExecutor(new WhisperCommand(this));
+        getCommand("whisper").setExecutor(whisperCommand);
+
+        // Terminal personnel : accroupi + F, clic droit sur une personne, ou /menu en secours.
+        Bukkit.getPluginManager().registerEvents(new MenuListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new MenuTriggers(this, terminalMenus), this);
+        getCommand("menu").setExecutor((sender, command, label, args) -> {
+            if (sender instanceof Player) {
+                terminalMenus.openMain((Player) sender);
+            } else {
+                sender.sendMessage("Commande réservée aux joueurs.");
+            }
+            return true;
+        });
 
         outbox = new Outbox(new File(getDataFolder(), "outbox.json"), OUTBOX_MAX_ENTRIES);
         try {
@@ -101,7 +126,7 @@ public final class RedLakesPlugin extends JavaPlugin {
         outboxSender = new OutboxSender(this, outbox, coreClient);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, outboxSender::flush, 200L, OUTBOX_FLUSH_TICKS);
         ReportSubmitter reportSubmitter = new ReportSubmitter(this);
-        ReportMenu reportMenu = new ReportMenu(this);
+        reportMenu = new ReportMenu(this);
         Bukkit.getPluginManager().registerEvents(reportMenu, this);
         Bukkit.getPluginManager().registerEvents(new ReportBookListener(this, reportSubmitter), this);
         ReportCommand reportCommand = new ReportCommand(this, reportSubmitter, reportMenu);
@@ -202,5 +227,25 @@ public final class RedLakesPlugin extends JavaPlugin {
 
     public TabListManager getTabListManager() {
         return tabListManager;
+    }
+
+    public ChatPreferences getChatPreferences() {
+        return chatPreferences;
+    }
+
+    public ChannelCommand getChannelCommand() {
+        return channelCommand;
+    }
+
+    public WhisperCommand getWhisperCommand() {
+        return whisperCommand;
+    }
+
+    public ReportMenu getReportMenu() {
+        return reportMenu;
+    }
+
+    public TerminalMenus getTerminalMenus() {
+        return terminalMenus;
     }
 }

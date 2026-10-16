@@ -24,7 +24,8 @@ public final class OperationCard {
         line(player, "Secteur", a.sector);
         line(player, "Équipement", a.equipment);
         line(player, "Consigne", a.instruction);
-        player.sendMessage(ChatColor.DARK_GRAY + "Canal d'opération : " + ChatColor.GRAY + "/ops <message>");
+        player.sendMessage(ChatColor.DARK_GRAY + "Canal d'opération : " + ChatColor.GRAY
+                + "accroupi + F → Canal de discussion → Opération (ou /ops <message>)");
         player.sendMessage(rule);
     }
 

@@ -7,6 +7,10 @@ description: Couche d'exécution Minecraft du REDLAKES CORE — CORE décide, Mi
 softdepend: [ProtocolLib]
 
 commands:
+  menu:
+    description: Ouvre le terminal personnel (aussi accroupi + F)
+    usage: /menu
+    aliases: [terminal]
   rl:
     description: Commandes REDLAKES
     usage: /rl <profil|missions|operation|sync|staff status|staff sync|staff cadres [fichier]>

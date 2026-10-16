@@ -5,6 +5,7 @@ import fr.redlakes.mc.chat.OperationCard;
 import fr.redlakes.mc.core.ConnectionState;
 import fr.redlakes.mc.frames.FrameUpdate;
 import fr.redlakes.mc.frames.FrameUpdater;
+import fr.redlakes.mc.menu.TerminalMenus;
 import fr.redlakes.mc.player.MinecraftSession;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -18,9 +19,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Dispatcher racine /rl : lecture du profil, des missions et de
@@ -29,11 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class RlCommand implements CommandExecutor {
 
-    /** Anti-spam de /rl sync : chaque appel coûte une requête CORE. */
-    private static final long SYNC_COOLDOWN_MS = 10_000L;
-
     private final RedLakesPlugin plugin;
-    private final Map<UUID, Long> lastSyncRequest = new ConcurrentHashMap<>();
 
     public RlCommand(RedLakesPlugin plugin) {
         this.plugin = plugin;
@@ -137,16 +131,7 @@ public final class RlCommand implements CommandExecutor {
             sender.sendMessage("Commande réservée aux joueurs.");
             return true;
         }
-        Player player = (Player) sender;
-        long now = System.currentTimeMillis();
-        Long last = lastSyncRequest.get(player.getUniqueId());
-        if (last != null && now - last < SYNC_COOLDOWN_MS) {
-            sender.sendMessage(ChatColor.GRAY + "Patiente quelques secondes avant de resynchroniser.");
-            return true;
-        }
-        lastSyncRequest.put(player.getUniqueId(), now);
-        plugin.refreshPlayerAsync(player);
-        sender.sendMessage(ChatColor.GRAY + "Synchronisation avec le CORE en cours...");
+        plugin.getTerminalMenus().requestSync((Player) sender);
         return true;
     }
 
@@ -186,19 +171,7 @@ public final class RlCommand implements CommandExecutor {
             sender.sendMessage(ChatColor.GRAY + "Aucun profil CORE synchronisé pour le moment.");
             return true;
         }
-        if (session.missions == null || session.missions.isEmpty()) {
-            sender.sendMessage(ChatColor.GRAY + "Aucune mission en cours.");
-            return true;
-        }
-
-        sender.sendMessage(ChatColor.GOLD + "=== Missions en cours ===");
-        for (MinecraftSession.Mission mission : session.missions) {
-            String suffix = mission.isTeamMission ? ChatColor.DARK_GRAY + " (équipe)" : "";
-            sender.sendMessage(ChatColor.YELLOW + "- " + mission.title + suffix);
-            if (mission.description != null && !mission.description.isEmpty()) {
-                sender.sendMessage(ChatColor.GRAY + "  " + mission.description);
-            }
-        }
+        TerminalMenus.sendMissions(player, session);
         return true;
     }
 
