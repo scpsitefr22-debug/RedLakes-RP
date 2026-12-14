@@ -62,7 +62,7 @@ export const SITE_LINKS: Record<string, { label: string; path: string; desc: str
   },
   aegis: { label: "A.E.G.I.S.", path: "/factions/aegis", desc: "Autorité de contrôle supranationale." },
   site12: { label: "Site-12", path: "/departements/site-12", desc: "Organigramme complet." },
-  carte: { label: "Carte", path: "/carte", desc: "Carte interactive de REDLAKES." },
+  // Pas de lien /carte : la carte est un outil HRP réservé au staff (2026-10-10).
   chronologie: { label: "Chronologie", path: "/chronologie", desc: "Frise temporelle de l'univers." },
   actualites: { label: "Actualités", path: "/actualites", desc: "Annonces et nouvelles du serveur." },
   transmissions: {
