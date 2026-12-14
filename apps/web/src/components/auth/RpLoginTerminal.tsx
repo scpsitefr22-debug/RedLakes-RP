@@ -28,6 +28,9 @@ export function RpLoginTerminal() {
 
   const [apiOnline, setApiOnline] = useState(false);
   const [checking, setChecking] = useState(true);
+  // Session déjà ouverte : on redirige. Sans ce message, la page restait sur
+  // « Initialisation… » tant que la page suivante tardait à charger.
+  const [redirectingTo, setRedirectingTo] = useState<string | null>(null);
   const [devOpen, setDevOpen] = useState(false);
   const [username, setUsername] = useState("");
   const [devError, setDevError] = useState("");
@@ -62,7 +65,9 @@ export function RpLoginTerminal() {
         try {
           const me = await apiFetch<{ authenticated: boolean }>("/auth/me");
           if (me.authenticated) {
-            router.replace(redirectTo.startsWith("/") ? redirectTo : "/dashboard");
+            const target = redirectTo.startsWith("/") ? redirectTo : "/dashboard";
+            setRedirectingTo(target);
+            router.replace(target);
             return;
           }
         } catch {
@@ -173,6 +178,20 @@ export function RpLoginTerminal() {
   };
 
   const errorInfo = errorCode ? authErrorMessages[errorCode] : null;
+
+  if (redirectingTo) {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 font-mono text-gray-500">
+        <p>Session active — ouverture de votre dossier...</p>
+        <Link
+          href={redirectingTo}
+          className="text-sm text-redlake-glow underline underline-offset-4 hover:text-foreground"
+        >
+          Continuer vers mon espace
+        </Link>
+      </div>
+    );
+  }
 
   if (checking) {
     return (
