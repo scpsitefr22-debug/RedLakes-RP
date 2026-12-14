@@ -18,7 +18,7 @@ const GROUPS = [
   },
   {
     title: "Le monde caché",
-    subtitle: "Les organisations qui savent ce qui se cache sous la ville.",
+    subtitle: "Les organisations qui savent ce que cache vraiment la base militaire.",
     slugs: ["aegis", "goc", "chaos", "main-serpent"],
   },
 ];
