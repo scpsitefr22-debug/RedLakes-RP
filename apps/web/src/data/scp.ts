@@ -29,7 +29,7 @@ export const scpObjects: SCPObject[] = [
     description:
       "Entité construite en béton et renforcement. Ne bouge que lorsqu'elle n'est pas observée directement. Extrêmement rapide et mortelle.",
     incidents: [
-      { date: "2024-03-12", summary: "Brèche mineure — 2 Class-D neutralisés en 4 secondes." },
+      { date: "2024-03-12", summary: "Brèche mineure — 2 Classe D neutralisés en 4 secondes." },
       { date: "2025-11-08", summary: "Défaillance système de surveillance — confinement rétabli." },
     ],
     tests: [
@@ -52,7 +52,7 @@ export const scpObjects: SCPObject[] = [
     description:
       "Entité humanoïde croyant soigner une « peste » invisible. Ses « guérisons » transforment les victimes en entités hostiles.",
     incidents: [
-      { date: "2025-09-14", summary: "Contact non autorisé — transformation de 1 Class-D." },
+      { date: "2025-09-14", summary: "Contact non autorisé — transformation de 1 Classe D." },
     ],
     tests: [
       { date: "2025-10-02", researcher: "Dr. Lemaire", result: "Refuse toute collaboration sans « patient »." },

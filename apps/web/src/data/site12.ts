@@ -2,7 +2,7 @@
  * Site-12 — données extraites de « Branche Du Site 12.xlsx »
  *
  * Règle importante (confirmée staff) :
- * - Les noms d'équipes (TEAM ELITE, TEAM MOBILE…) sont des EXEMPLES.
+ * - Les noms d'équipes (EQUIPE ELITE, EQUIPE MOBILE…) sont des EXEMPLES.
  *   Les hauts gradés choisissent le nom de leur équipe in-game.
  * - Les chambres (CHAMBRE D, SPECIAL S/B…) sont des EMPLACEMENTS.
  *   Le nom affiché du SCP est défini par le staff / superviseur concerné.
@@ -107,7 +107,7 @@ export const omegaCouncil = [
     role: "Vice-Président — Sécurité (O2)",
     pay: 20000,
     quota: 1,
-    objectives: ["Superviser la Sécurité", "Class-D / B / S", "SCP", "Armements"],
+    objectives: ["Superviser la Sécurité", "Classe D / B / S", "SCP", "Armements"],
   },
   {
     role: "Conseiller — Sciences (O3)",
@@ -152,7 +152,7 @@ export const omegaBranches = [
   {
     omega: "O2",
     director: "Directeur Sécurité",
-    utilities: ["Sécurité", "Class-D / B / S", "SCP", "Nuke", "Armements"],
+    utilities: ["Sécurité", "Classe D / B / S", "SCP", "Arme nucléaire", "Armements"],
     departmentId: "securite",
   },
   {
@@ -176,19 +176,19 @@ export const omegaBranches = [
 ];
 
 const securityTeams: TeamTemplate[] = [
-  { id: "elite-01", exampleName: "TEAM ELITE : 01", departmentId: "securite", category: "Elite", composition: ["Sergent Elite", "Caporal Elite", "Soldat Elite ×3", "M/C Dr."], hasMedic: true, customizableBy: "Directeur Sécurité, Commandant" },
-  { id: "elite-02", exampleName: "TEAM ELITE : 02", departmentId: "securite", category: "Elite", composition: ["Sergent Elite", "Caporal Elite", "Soldat Elite ×3", "M/C Dr."], hasMedic: true, customizableBy: "Directeur Sécurité, Commandant" },
-  { id: "prestige-01", exampleName: "TEAM PRESTIGE : 01", departmentId: "securite", category: "Prestige", composition: ["Sergent Prestige", "Caporal Prestige", "Soldat Prestige ×3", "M/C Dr."], hasMedic: true, customizableBy: "Adjoint-Directeur Sécurité, Commandant" },
-  { id: "prestige-02", exampleName: "TEAM PRESTIGE : 02", departmentId: "securite", category: "Prestige", composition: ["Sergent Prestige", "Caporal Prestige", "Soldat Prestige ×3", "M/C Dr."], hasMedic: true, customizableBy: "Adjoint-Directeur Sécurité, Commandant" },
-  { id: "prestige-03", exampleName: "TEAM PRESTIGE : 03", departmentId: "securite", category: "Prestige", composition: ["Sergent Prestige", "Caporal Prestige", "Soldat Prestige ×3", "M/C Dr."], hasMedic: true, customizableBy: "Commandant" },
-  { id: "normal-01", exampleName: "TEAM NORMAL : 01", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3", "M/C Dr."], hasMedic: true, customizableBy: "Commandant Patrouilles, Lieutenant" },
-  { id: "normal-02", exampleName: "TEAM NORMAL : 02", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3"], customizableBy: "Commandant Patrouilles, Lieutenant" },
-  { id: "normal-03", exampleName: "TEAM NORMAL : 03", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3"], customizableBy: "Lieutenant Sécurité" },
-  { id: "normal-04", exampleName: "TEAM NORMAL : 04", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3"], customizableBy: "Lieutenant Sécurité" },
-  { id: "garde-01", exampleName: "TEAM GARDE : 01", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
-  { id: "garde-02", exampleName: "TEAM GARDE : 02", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
-  { id: "garde-03", exampleName: "TEAM GARDE : 03", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
-  { id: "garde-04", exampleName: "TEAM GARDE : 04", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
+  { id: "elite-01", exampleName: "EQUIPE ELITE : 01", departmentId: "securite", category: "Elite", composition: ["Sergent Elite", "Caporal Elite", "Soldat Elite ×3", "M/C Dr."], hasMedic: true, customizableBy: "Directeur Sécurité, Commandant" },
+  { id: "elite-02", exampleName: "EQUIPE ELITE : 02", departmentId: "securite", category: "Elite", composition: ["Sergent Elite", "Caporal Elite", "Soldat Elite ×3", "M/C Dr."], hasMedic: true, customizableBy: "Directeur Sécurité, Commandant" },
+  { id: "prestige-01", exampleName: "EQUIPE PRESTIGE : 01", departmentId: "securite", category: "Prestige", composition: ["Sergent Prestige", "Caporal Prestige", "Soldat Prestige ×3", "M/C Dr."], hasMedic: true, customizableBy: "Adjoint-Directeur Sécurité, Commandant" },
+  { id: "prestige-02", exampleName: "EQUIPE PRESTIGE : 02", departmentId: "securite", category: "Prestige", composition: ["Sergent Prestige", "Caporal Prestige", "Soldat Prestige ×3", "M/C Dr."], hasMedic: true, customizableBy: "Adjoint-Directeur Sécurité, Commandant" },
+  { id: "prestige-03", exampleName: "EQUIPE PRESTIGE : 03", departmentId: "securite", category: "Prestige", composition: ["Sergent Prestige", "Caporal Prestige", "Soldat Prestige ×3", "M/C Dr."], hasMedic: true, customizableBy: "Commandant" },
+  { id: "normal-01", exampleName: "EQUIPE NORMALE : 01", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3", "M/C Dr."], hasMedic: true, customizableBy: "Commandant Patrouilles, Lieutenant" },
+  { id: "normal-02", exampleName: "EQUIPE NORMALE : 02", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3"], customizableBy: "Commandant Patrouilles, Lieutenant" },
+  { id: "normal-03", exampleName: "EQUIPE NORMALE : 03", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3"], customizableBy: "Lieutenant Sécurité" },
+  { id: "normal-04", exampleName: "EQUIPE NORMALE : 04", departmentId: "securite", category: "Normal", composition: ["Sergent", "Caporal", "Soldat ×3"], customizableBy: "Lieutenant Sécurité" },
+  { id: "garde-01", exampleName: "EQUIPE GARDE : 01", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
+  { id: "garde-02", exampleName: "EQUIPE GARDE : 02", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
+  { id: "garde-03", exampleName: "EQUIPE GARDE : 03", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
+  { id: "garde-04", exampleName: "EQUIPE GARDE : 04", departmentId: "securite", category: "Garde", composition: ["Caporal Garde", "Soldat Garde ×3"], customizableBy: "Responsable Garde D" },
 ];
 
 const researchChambers: ChamberSlot[] = [
@@ -210,9 +210,9 @@ const researchExperiences: ExperienceSlot[] = [
 ];
 
 const medicalTeams: TeamTemplate[] = [
-  { id: "mobile-01", exampleName: "TEAM MOBILE : 01", departmentId: "recherche", category: "Mobile", composition: ["M/C Dr.", "Dr.", "Médecin ×2"], customizableBy: "Médecin en Chef, Directeur-Adjoint Médical" },
-  { id: "mobile-02", exampleName: "TEAM MOBILE : 02", departmentId: "recherche", category: "Mobile", composition: ["M/C Dr.", "Dr.", "Médecin ×2"], customizableBy: "Médecin en Chef" },
-  { id: "mobile-03", exampleName: "TEAM MOBILE : 03", departmentId: "recherche", category: "Mobile", composition: ["M/C Dr.", "Dr.", "Médecin ×2"], customizableBy: "Superviseur d'Intervention" },
+  { id: "mobile-01", exampleName: "EQUIPE MOBILE : 01", departmentId: "recherche", category: "Mobile", composition: ["M/C Dr.", "Dr.", "Médecin ×2"], customizableBy: "Médecin en Chef, Directeur-Adjoint Médical" },
+  { id: "mobile-02", exampleName: "EQUIPE MOBILE : 02", departmentId: "recherche", category: "Mobile", composition: ["M/C Dr.", "Dr.", "Médecin ×2"], customizableBy: "Médecin en Chef" },
+  { id: "mobile-03", exampleName: "EQUIPE MOBILE : 03", departmentId: "recherche", category: "Mobile", composition: ["M/C Dr.", "Dr.", "Médecin ×2"], customizableBy: "Superviseur d'Intervention" },
   { id: "psy", exampleName: "PSYCHOLOGUE", departmentId: "recherche", category: "Psychologie", composition: ["Psychologue ×3"], customizableBy: "Médecin en Chef" },
   { id: "medecin", exampleName: "MEDECIN", departmentId: "recherche", category: "Soins", composition: ["Médecin ×3"], customizableBy: "Chef de Com. en Soin" },
 ];
@@ -247,9 +247,9 @@ export const allGrades: Grade[] = [
   { name: "Caporal Prestige", pay: 1850, quota: 3, tier: "sous-officier" },
   { name: "Caporal", pay: 1700, quota: 8, tier: "sous-officier" },
   { name: "Soldat", pay: 1600, quota: 39, tier: "troupe" },
-  { name: "Class-S", pay: 150, quota: 4, tier: "class" },
-  { name: "Class-B", pay: 120, quota: 4, tier: "class" },
-  { name: "Class-D", pay: 90, quota: 24, tier: "class" },
+  { name: "Classe S", pay: 150, quota: 4, tier: "class" },
+  { name: "Classe B", pay: 120, quota: 4, tier: "class" },
+  { name: "Classe D", pay: 90, quota: 24, tier: "class" },
   { name: "Scientifique Qualifier", pay: 3800, quota: 4, tier: "scientifique" },
   { name: "Scientifique Aguerris", pay: 3300, quota: 8, tier: "scientifique" },
   { name: "Scientifique", pay: 2900, quota: 11, tier: "scientifique" },
@@ -273,7 +273,7 @@ export const site12Departments: Department[] = [
     omega: "O2",
     director: "Directeur Sécurité",
     color: "#1e40af",
-    utilities: ["Sécurité", "Class-D / B / S", "SCP", "Nuke", "Armements"],
+    utilities: ["Sécurité", "Classe D / B / S", "SCP", "Arme nucléaire", "Armements"],
     leadership: [
       "Directeur Sécurité",
       "Adjoint-Directeur Sécurité",
@@ -286,7 +286,7 @@ export const site12Departments: Department[] = [
       "Instructeur / Formateur",
     ],
     grades: allGrades.filter((g) =>
-      ["Commandant", "Lieutenant de Terrain", "Superviseur", "Sergent Elite", "Sergent Prestige", "Sergent", "Caporal Elite", "Caporal Prestige", "Caporal", "Soldat", "Class-S", "Class-B", "Class-D"].includes(g.name)
+      ["Commandant", "Lieutenant de Terrain", "Superviseur", "Sergent Elite", "Sergent Prestige", "Sergent", "Caporal Elite", "Caporal Prestige", "Caporal", "Soldat", "Classe S", "Classe B", "Classe D"].includes(g.name)
     ),
     teams: securityTeams,
     clearance: 1,

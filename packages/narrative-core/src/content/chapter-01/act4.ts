@@ -78,7 +78,7 @@ export const CHAPTER_01_ACT4_THREADS: MessageThread[] = [
           {
             id: "bb3",
             sender: "character",
-            text: "Brèche Keter-02, 15 juin. Quarante-sept minutes. Pertes Class-D documentées.\nAudit A.E.G.I.S. niveau 3 — en cours.",
+            text: "Brèche Keter-02, 15 juin. Quarante-sept minutes. Pertes Classe D documentées.\nAudit A.E.G.I.S. niveau 3 — en cours.",
             delaySeconds: 5,
           },
           {
@@ -98,7 +98,7 @@ export const CHAPTER_01_ACT4_THREADS: MessageThread[] = [
           },
           {
             id: "ask_classd",
-            label: "[Lever la main] Les pertes Class-D étaient-elles évitables ?",
+            label: "[Lever la main] Les pertes Classe D étaient-elles évitables ?",
             requires: [{ type: "saga_choice", key: "ch1_briefing_response", op: "neq", value: "reluctant" }],
             sagaChoice: { key: "ch1_briefing_conduct", value: "questioned" },
             characterEffects: [{ characterId: "directeur-site", trustDelta: -1 }],

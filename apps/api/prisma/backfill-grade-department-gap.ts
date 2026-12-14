@@ -21,7 +21,7 @@ const prisma = new PrismaClient();
  *    2 grades de la branche "direction" (Adjoint-Directeur, DIRECTEUR DU
  *    SITE) n'ont aucun departement existant a rejoindre : creation d'un
  *    nouveau Departement "Direction".
- * 3. Class-B/D/S (branche "classes", detenus) : "Class-D / B / S" est deja
+ * 3. Classe B/D/S (branche "classes", detenus) : "Classe D / B / S" est deja
  *    liste comme utility du Departement Securite — ils y sont rattaches.
  *
  * Idempotent (upsert sur le departement, update cible sur les grades).
@@ -70,9 +70,9 @@ export async function backfillGradeDepartmentGap() {
     MEDECIN: 'recherche',
     'MEDECIN TERRAIN': 'recherche',
     PSYCHOLOGUE: 'recherche',
-    'Class - B': 'securite',
-    'Class - D': 'securite',
-    'Class - S': 'securite',
+    'Classe B': 'securite',
+    'Classe D': 'securite',
+    'Classe S': 'securite',
     'Vice-Président — Sécurité (O2)': 'securite',
     'Conseiller — Sciences (O3)': 'recherche',
     'Conseiller — Maintenance (O4)': 'maintenance',

@@ -149,7 +149,7 @@ export const CHAPTER_01_DIRECTOR_OFFICE: DirectorOfficeScene = {
         {
           id: "d6b",
           sender: "character",
-          text: "Le superviseur Class-D sera informé de votre… flexibilité horaire.",
+          text: "Le superviseur Classe D sera informé de votre… flexibilité horaire.",
           delaySeconds: 4,
         },
       ],

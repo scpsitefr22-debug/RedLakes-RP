@@ -68,7 +68,7 @@ const LEGACY_ENTRIES: LegacyEntry[] = [
     key: "ch7_breach_response",
     labels: {
       assist_nu7: "Vous avez rejoint Nu-7 en salle de contrôle.",
-      evacuate_civilians: "Vous avez évacué le personnel et les Class-D.",
+      evacuate_civilians: "Vous avez évacué le personnel et les Classe D.",
       shelter: "Vous avez suivi le protocole de confinement standard.",
     },
   },

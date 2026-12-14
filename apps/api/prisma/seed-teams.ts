@@ -27,7 +27,7 @@ const teams: TeamSeed[] = [
   // ─── Securite — equipes de terrain (gabarits Excel) ──────────────────
   {
     slug: 'elite-01',
-    name: 'TEAM ELITE : 01',
+    name: 'EQUIPE ELITE : 01',
     departmentSlug: 'securite',
     category: 'Elite',
     composition: [
@@ -41,7 +41,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'elite-02',
-    name: 'TEAM ELITE : 02',
+    name: 'EQUIPE ELITE : 02',
     departmentSlug: 'securite',
     category: 'Elite',
     composition: [
@@ -55,7 +55,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'prestige-01',
-    name: 'TEAM PRESTIGE : 01',
+    name: 'EQUIPE PRESTIGE : 01',
     departmentSlug: 'securite',
     category: 'Prestige',
     composition: [
@@ -69,7 +69,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'prestige-02',
-    name: 'TEAM PRESTIGE : 02',
+    name: 'EQUIPE PRESTIGE : 02',
     departmentSlug: 'securite',
     category: 'Prestige',
     composition: [
@@ -83,7 +83,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'prestige-03',
-    name: 'TEAM PRESTIGE : 03',
+    name: 'EQUIPE PRESTIGE : 03',
     departmentSlug: 'securite',
     category: 'Prestige',
     composition: [
@@ -97,7 +97,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'normal-01',
-    name: 'TEAM NORMAL : 01',
+    name: 'EQUIPE NORMALE : 01',
     departmentSlug: 'securite',
     category: 'Normal',
     composition: ['Sergent', 'Caporal', 'Soldat ×3', 'M/C Dr.'],
@@ -106,7 +106,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'normal-02',
-    name: 'TEAM NORMAL : 02',
+    name: 'EQUIPE NORMALE : 02',
     departmentSlug: 'securite',
     category: 'Normal',
     composition: ['Sergent', 'Caporal', 'Soldat ×3'],
@@ -114,7 +114,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'normal-03',
-    name: 'TEAM NORMAL : 03',
+    name: 'EQUIPE NORMALE : 03',
     departmentSlug: 'securite',
     category: 'Normal',
     composition: ['Sergent', 'Caporal', 'Soldat ×3'],
@@ -122,7 +122,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'normal-04',
-    name: 'TEAM NORMAL : 04',
+    name: 'EQUIPE NORMALE : 04',
     departmentSlug: 'securite',
     category: 'Normal',
     composition: ['Sergent', 'Caporal', 'Soldat ×3'],
@@ -130,7 +130,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'garde-01',
-    name: 'TEAM GARDE : 01',
+    name: 'EQUIPE GARDE : 01',
     departmentSlug: 'securite',
     category: 'Garde',
     composition: ['Caporal Garde', 'Soldat Garde ×3'],
@@ -138,7 +138,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'garde-02',
-    name: 'TEAM GARDE : 02',
+    name: 'EQUIPE GARDE : 02',
     departmentSlug: 'securite',
     category: 'Garde',
     composition: ['Caporal Garde', 'Soldat Garde ×3'],
@@ -146,7 +146,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'garde-03',
-    name: 'TEAM GARDE : 03',
+    name: 'EQUIPE GARDE : 03',
     departmentSlug: 'securite',
     category: 'Garde',
     composition: ['Caporal Garde', 'Soldat Garde ×3'],
@@ -154,7 +154,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'garde-04',
-    name: 'TEAM GARDE : 04',
+    name: 'EQUIPE GARDE : 04',
     departmentSlug: 'securite',
     category: 'Garde',
     composition: ['Caporal Garde', 'Soldat Garde ×3'],
@@ -165,7 +165,7 @@ const teams: TeamSeed[] = [
   // permanence depuis la mise en service du Site-12 (2024) ──────────────
   {
     slug: 'fim-nu-7',
-    name: 'FIM Nu-7 « Hammer Down »',
+    name: 'FIM Nu-7 « Marteau-Pilon »',
     departmentSlug: 'securite',
     category: 'FIM',
     composition: [
@@ -181,7 +181,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'fim-epsilon-11',
-    name: 'FIM Epsilon-11 « Nine Tailed Fox »',
+    name: 'FIM Epsilon-11 « Renard à Neuf Queues »',
     departmentSlug: 'securite',
     category: 'FIM',
     composition: ['Commandant FIM', "Chef d'escouade FIM", 'Opérateur FIM ×3'],
@@ -191,7 +191,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'fim-alpha-1',
-    name: 'FIM Alpha-1 « Red Right Hand »',
+    name: 'FIM Alpha-1 « Main Droite Rouge »',
     departmentSlug: 'securite',
     category: 'FIM',
     composition: ['Commandant FIM', "Chef d'escouade FIM", 'Opérateur FIM ×2'],
@@ -201,7 +201,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'fim-beta-7',
-    name: 'FIM Beta-7 « Maz Hatters »',
+    name: 'FIM Beta-7 « Chapeliers Fous »',
     departmentSlug: 'securite',
     category: 'FIM',
     composition: [
@@ -215,7 +215,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'fim-zeta-9',
-    name: 'FIM Zeta-9 « Mole Rats »',
+    name: 'FIM Zeta-9 « Rats-Taupes »',
     departmentSlug: 'securite',
     category: 'FIM',
     composition: ['Commandant FIM', "Chef d'escouade FIM", 'Opérateur FIM ×2'],
@@ -227,7 +227,7 @@ const teams: TeamSeed[] = [
   // ─── Recherche — equipes medicales ────────────────────────────────────
   {
     slug: 'mobile-01',
-    name: 'TEAM MOBILE : 01',
+    name: 'EQUIPE MOBILE : 01',
     departmentSlug: 'recherche',
     category: 'Mobile',
     composition: ['M/C Dr.', 'Dr.', 'Médecin ×2'],
@@ -235,7 +235,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'mobile-02',
-    name: 'TEAM MOBILE : 02',
+    name: 'EQUIPE MOBILE : 02',
     departmentSlug: 'recherche',
     category: 'Mobile',
     composition: ['M/C Dr.', 'Dr.', 'Médecin ×2'],
@@ -243,7 +243,7 @@ const teams: TeamSeed[] = [
   },
   {
     slug: 'mobile-03',
-    name: 'TEAM MOBILE : 03',
+    name: 'EQUIPE MOBILE : 03',
     departmentSlug: 'recherche',
     category: 'Mobile',
     composition: ['M/C Dr.', 'Dr.', 'Médecin ×2'],

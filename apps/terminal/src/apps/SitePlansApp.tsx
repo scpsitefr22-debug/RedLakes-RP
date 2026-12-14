@@ -20,7 +20,7 @@ const SITE_FLOORS: SiteFloor[] = [
     label: "Sous-sol",
     rooms: [
       { id: "archives", label: "Archives", kind: "restricted" },
-      { id: "classd", label: "Chambres Class-D", kind: "restricted" },
+      { id: "classd", label: "Chambres Classe D", kind: "restricted" },
       { id: "maintenance", label: "Salle machines", kind: "safe" },
       { id: "storage", label: "Stockage général", kind: "safe" },
     ],

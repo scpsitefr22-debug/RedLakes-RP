@@ -90,7 +90,7 @@ export const factions: Faction[] = [
   },
   {
     id: "goc",
-    name: "Global Occult Coalition",
+    name: "Coalition Occulte Mondiale",
     tagline: "Détruire le paranormal.",
     description: "Organisation rivale qui détruit les anomalies plutôt que de les confiner.",
     history: "Présence documentée depuis 2005. Tension permanente avec la Fondation.",
@@ -112,7 +112,7 @@ export const factions: Faction[] = [
   },
   {
     id: "police",
-    name: "REDLAKES Police Department",
+    name: "Police de RedLakes",
     tagline: "Protéger et servir.",
     description: "Forces de l'ordre municipales de RedLakes (États-Unis). Patrouilles, enquêtes et maintien de l'ordre en ville. La base militaire voisine, tenue par une armée indépendante du Gouvernement, échappe à leur juridiction : ils n'ont aucune idée de ce qui s'y passe.",
     history: "Département de police locale de REDLAKES.",

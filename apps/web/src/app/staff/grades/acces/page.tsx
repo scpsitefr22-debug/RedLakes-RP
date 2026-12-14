@@ -92,7 +92,7 @@ const VIEWS: { id: View; label: string; help: string }[] = [
   {
     id: "fiche",
     label: "Habilitation, salaire & domaines",
-    help: "L'habilitation (1 à 5) décide quels documents et rapports classifiés le joueur peut lire, et la couleur de son nom en jeu. Les domaines (ex. Nuke) s'affichent sur la fiche du grade.",
+    help: "L'habilitation (1 à 5) décide quels documents et rapports classifiés le joueur peut lire, et la couleur de son nom en jeu. Les domaines (ex. Arme nucléaire) s'affichent sur la fiche du grade.",
   },
 ];
 

@@ -135,8 +135,8 @@ Sur le serveur Minecraft, chaque joueur incarne un acteur de cet univers : agent
 • Le Conseil Oméga (O1 à O5)
 • 4 départements : Sécurité, Recherche, Maintenance, Général
 • Plus de 70 grades jouables
-• 23 chambres Class-D actives
-• 4 chambres spéciales (Class-B, Class-S)
+• 23 chambres Classe D actives
+• 4 chambres spéciales (Classe B, Classe S)
 • Secteurs Keter, Euclid et Safe
 • Les FIM et AIT, stationnées en permanence
 
@@ -230,7 +230,7 @@ CONSÉQUENCES :
 DÉROULEMENT :
 • Défaillance système de surveillance
 • Perte de 23 agents de sécurité
-• Déploiement FIM Epsilon-11 « Nine Tailed Fox »
+• Déploiement FIM Epsilon-11 « Renard à Neuf Queues »
 • Reconfinement après 3 heures
 
 CONSÉQUENCES :
@@ -266,7 +266,7 @@ Le serveur est actuellement en phase de préparation. L'encyclopédie est access
     category: "evenement",
     content: `Le 15 juin 2026, une brèche partielle dans le Secteur Keter-02 a été contenue après 47 minutes.
 
-Le personnel Class-D a subi des pertes documentées. Le terme « pertes acceptables » a été utilisé à plusieurs reprises lors du debriefing — motif principal de l'audit AEGIS niveau 3.
+Le personnel Classe D a subi des pertes documentées. Le terme « pertes acceptables » a été utilisé à plusieurs reprises lors du debriefing — motif principal de l'audit AEGIS niveau 3.
 
 Le Projet ████ a été gelé suite à l'inspection.`,
     clearance: 2,
@@ -315,7 +315,7 @@ export const gameEvents: GameEvent[] = [
     date: "2026-06-15",
     type: "breach",
     description: "Brèche partielle contenue après 47 minutes.",
-    casualties: "Pertes Class-D documentées",
+    casualties: "Pertes Classe D documentées",
     outcome: "Confinement rétabli. Audit AEGIS déclenché.",
     clearance: 2,
   },

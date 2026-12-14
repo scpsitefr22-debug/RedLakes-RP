@@ -139,9 +139,9 @@ export const RP_ROLE_LAYOUT: LayoutEntry[] = [
   grade("Recrue", "general"),
 
   sep("━━━ PERSONNEL DETENU ━━━", "classes"),
-  grade("Class-S", "classes"),
-  grade("Class-B", "classes"),
-  grade("Class-D", "classes"),
+  grade("Classe S", "classes"),
+  grade("Classe B", "classes"),
+  grade("Classe D", "classes"),
 ];
 
 const layoutNormIndex = new Map<string, { branch: BranchId; label: string }>();

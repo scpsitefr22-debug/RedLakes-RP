@@ -196,7 +196,7 @@ Date : 15 juin 2026
 Durée de brèche : 47 minutes
 Statut : Contenu
 
-Pertes Class-D documentées. Audit AEGIS niveau 3 en cours.
+Pertes Classe D documentées. Audit AEGIS niveau 3 en cours.
 Accès détail opérationnel : clearance 2+.`,
   },
   "doc-personnel-restrictions": {
@@ -226,7 +226,7 @@ Seuils d'alerte fixés par le Comité scientifique. Toute modification manuelle 
 co-signée par deux membres du personnel clearance 3+ et journalisée automatiquement.
 
 HISTORIQUE DES MODIFICATIONS (dernières 72h) :
-- Modification non co-signée détectée — origine : terminal Class-D.
+- Modification non co-signée détectée — origine : terminal Classe D.
 - Aucune fiche d'incident associée déposée par l'auteur.
 
 Toute anomalie de ce type doit être remontée à la Sécurité ou à la FIM Nu-7 avant tout
@@ -243,7 +243,7 @@ exercice de confinement programmé.
     content: `RAPPORT D'ACCÈS — CONFIDENTIEL
 Objet : modification non autorisée, seuils Euclid-7
 
-Terminal source : poste Class-D, Lt. Garrison (superviseur).
+Terminal source : poste Classe D, Lt. Garrison (superviseur).
 Horodatage : 04h48, veille de l'exercice Nu-7.
 Aucune co-signature clearance 3+ enregistrée.
 
@@ -339,7 +339,7 @@ export const SCP_ENTRIES: ScpEntry[] = [
     title: "SCP-████ — Secteur Keter-02",
     clearance: 2,
     summary: "Brèche partielle documentée le 15 juin 2026.",
-    detail: "Durée de brèche : 47 minutes. Pertes Class-D documentées. Audit AEGIS en cours.",
+    detail: "Durée de brèche : 47 minutes. Pertes Classe D documentées. Audit AEGIS en cours.",
     unlockRequires: { flag: "cassie_queried_incidents" },
   },
   {
@@ -422,7 +422,7 @@ export const INCIDENT_ENTRIES: IncidentEntry[] = [
     date: "2026-06-15",
     title: "Brèche Secteur Keter-02",
     status: "Contenu",
-    detail: "Brèche partielle — 47 minutes. Pertes Class-D documentées.",
+    detail: "Brèche partielle — 47 minutes. Pertes Classe D documentées.",
   },
   {
     id: "inc-mur-de-fer",
@@ -460,7 +460,7 @@ export const INCIDENT_ENTRIES: IncidentEntry[] = [
     date: "2026-07-14",
     title: "Brèche réelle — Secteur Keter-02",
     status: "Contenu",
-    detail: "FIM Nu-7 déployée. Deux pertes Class-D. Confinement rétabli après intervention.",
+    detail: "FIM Nu-7 déployée. Deux pertes Classe D. Confinement rétabli après intervention.",
     unlockRequires: { flag: "ch7_containment_resolved" },
   },
 ];

@@ -259,7 +259,7 @@ export const CHAPTER_01_ACT2_THREADS: MessageThread[] = [
   {
     id: "responsable-class-d",
     characterId: "responsable-class-d",
-    label: "Class-D — Supervision",
+    label: "Classe D — Supervision",
     entryNodeId: "intro",
     unlockRequires: [
       ...OFFICE_LEFT,
@@ -274,13 +274,13 @@ export const CHAPTER_01_ACT2_THREADS: MessageThread[] = [
           {
             id: "cd1",
             sender: "character",
-            text: "Lieutenant Garrison. Supervision Class-D. Le Directeur m'a mentionné votre… ponctualité flexible.",
+            text: "Lieutenant Garrison. Supervision Classe D. Le Directeur m'a mentionné votre… ponctualité flexible.",
             delaySeconds: 6,
           },
           {
             id: "cd2",
             sender: "character",
-            text: "Briefing 08h00. Pas une suggestion. Les chambres Class-D ne se gèrent pas en retard.",
+            text: "Briefing 08h00. Pas une suggestion. Les chambres Classe D ne se gèrent pas en retard.",
             delaySeconds: 4,
           },
         ],

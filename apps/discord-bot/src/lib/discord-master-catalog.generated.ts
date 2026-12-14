@@ -117,9 +117,9 @@ export const GRADE_DISPLAY_NAMES: Record<string, string> =
   "Com. Interne": "🏠 Com. Interne",
   "🏅 Elite": "🏅 Elite",
   "⭐ Prestige": "⭐ Prestige",
-  "Class - S": "🔒 Class-S",
-  "Class - B": "🔒 Class-B",
-  "Class - D": "🔒 Class-D",
+  "Classe S": "🔒 Classe S",
+  "Classe B": "🔒 Classe B",
+  "Classe D": "🔒 Classe D",
   "🛡️ Président du Directoire": "🛡️ Président du Directoire",
   "⚖️ Membre du Directoire": "⚖️ Membre du Directoire",
   "🔍 Inspecteur principal": "🔍 Inspecteur principal",
@@ -153,29 +153,29 @@ export const GRADE_DISPLAY_NAMES: Record<string, string> =
   "🏥 Directeur hôpital": "🏥 Directeur hôpital",
   "🩺 Médecin urgentiste": "🩺 Médecin urgentiste",
   "👨‍⚕️ Infirmier": "👨‍⚕️ Infirmier",
-  "🚑 Paramedic / EMT": "🚑 Paramedic / EMT",
+  "🚑 Ambulancier": "🚑 Ambulancier",
   "🚌 Chauffeur / Transit": "🚌 Chauffeur / Transit",
   "🔧 Technicien municipal": "🔧 Technicien municipal",
   "🏗️ Ouvrier municipal": "🏗️ Ouvrier municipal",
   "🏛️ Maire de REDLAKES": "🏛️ Maire de REDLAKES",
-  "📋 City Manager": "📋 City Manager",
+  "📋 Directeur général des services": "📋 Directeur général des services",
   "💼 Conseiller municipal": "💼 Conseiller municipal",
   "📎 Attaché administratif": "📎 Attaché administratif",
   "👤 Employé municipal": "👤 Employé municipal",
-  "🚔 Chief of Police": "🚔 Chief of Police",
+  "🚔 Chef de la police": "🚔 Chef de la police",
   "🎖️ Lieutenant": "🎖️ Lieutenant",
-  "👮 Police Officer": "👮 Police Officer",
-  "🔰 Deputy": "🔰 Deputy",
-  "🔍 Detective": "🔍 Detective",
-  "🕵️ Investigator": "🕵️ Investigator",
-  "💀 Gang Member": "💀 Gang Member",
-  "🔫 Gang Boss": "🔫 Gang Boss",
-  "🍝 Mafia Associate": "🍝 Mafia Associate",
-  "🎩 Mafia Don": "🎩 Mafia Don",
-  "🏍️ MC Member": "🏍️ MC Member",
-  "🏍️ MC President": "🏍️ MC President",
-  "💊 Cartel Runner": "💊 Cartel Runner",
-  "💊 Cartel Boss": "💊 Cartel Boss",
+  "👮 Agent de police": "👮 Agent de police",
+  "🔰 Agent stagiaire": "🔰 Agent stagiaire",
+  "🔍 Inspecteur": "🔍 Inspecteur",
+  "🕵️ Enquêteur": "🕵️ Enquêteur",
+  "💀 Membre de gang": "💀 Membre de gang",
+  "🔫 Chef de gang": "🔫 Chef de gang",
+  "🍝 Associé de la mafia": "🍝 Associé de la mafia",
+  "🎩 Parrain de la mafia": "🎩 Parrain de la mafia",
+  "🏍️ Membre du club de motards": "🏍️ Membre du club de motards",
+  "🏍️ Président du club de motards": "🏍️ Président du club de motards",
+  "💊 Passeur": "💊 Passeur",
+  "💊 Chef de cartel": "💊 Chef de cartel",
   "🌃 Criminel indépendant": "🌃 Criminel indépendant"
 };
 
@@ -642,18 +642,18 @@ export const DISCORD_FOUNDATION_GRADES: DiscordFoundationGrade[] =
     "branch": "titres"
   },
   {
-    "excelName": "Class - S",
-    "displayName": "🔒 Class-S",
+    "excelName": "Classe S",
+    "displayName": "🔒 Classe S",
     "branch": "classes"
   },
   {
-    "excelName": "Class - B",
-    "displayName": "🔒 Class-B",
+    "excelName": "Classe B",
+    "displayName": "🔒 Classe B",
     "branch": "classes"
   },
   {
-    "excelName": "Class - D",
-    "displayName": "🔒 Class-D",
+    "excelName": "Classe D",
+    "displayName": "🔒 Classe D",
     "branch": "classes"
   },
   {
@@ -822,8 +822,8 @@ export const DISCORD_FOUNDATION_GRADES: DiscordFoundationGrade[] =
     "branch": "civil"
   },
   {
-    "excelName": "🚑 Paramedic / EMT",
-    "displayName": "🚑 Paramedic / EMT",
+    "excelName": "🚑 Ambulancier",
+    "displayName": "🚑 Ambulancier",
     "branch": "civil"
   },
   {
@@ -847,8 +847,8 @@ export const DISCORD_FOUNDATION_GRADES: DiscordFoundationGrade[] =
     "branch": "gouvernement"
   },
   {
-    "excelName": "📋 City Manager",
-    "displayName": "📋 City Manager",
+    "excelName": "📋 Directeur général des services",
+    "displayName": "📋 Directeur général des services",
     "branch": "gouvernement"
   },
   {
@@ -867,8 +867,8 @@ export const DISCORD_FOUNDATION_GRADES: DiscordFoundationGrade[] =
     "branch": "gouvernement"
   },
   {
-    "excelName": "🚔 Chief of Police",
-    "displayName": "🚔 Chief of Police",
+    "excelName": "🚔 Chef de la police",
+    "displayName": "🚔 Chef de la police",
     "branch": "police"
   },
   {
@@ -877,63 +877,63 @@ export const DISCORD_FOUNDATION_GRADES: DiscordFoundationGrade[] =
     "branch": "police"
   },
   {
-    "excelName": "👮 Police Officer",
-    "displayName": "👮 Police Officer",
+    "excelName": "👮 Agent de police",
+    "displayName": "👮 Agent de police",
     "branch": "police"
   },
   {
-    "excelName": "🔰 Deputy",
-    "displayName": "🔰 Deputy",
+    "excelName": "🔰 Agent stagiaire",
+    "displayName": "🔰 Agent stagiaire",
     "branch": "police"
   },
   {
-    "excelName": "🔍 Detective",
-    "displayName": "🔍 Detective",
+    "excelName": "🔍 Inspecteur",
+    "displayName": "🔍 Inspecteur",
     "branch": "police"
   },
   {
-    "excelName": "🕵️ Investigator",
-    "displayName": "🕵️ Investigator",
+    "excelName": "🕵️ Enquêteur",
+    "displayName": "🕵️ Enquêteur",
     "branch": "police"
   },
   {
-    "excelName": "💀 Gang Member",
-    "displayName": "💀 Gang Member",
+    "excelName": "💀 Membre de gang",
+    "displayName": "💀 Membre de gang",
     "branch": "illegal"
   },
   {
-    "excelName": "🔫 Gang Boss",
-    "displayName": "🔫 Gang Boss",
+    "excelName": "🔫 Chef de gang",
+    "displayName": "🔫 Chef de gang",
     "branch": "illegal"
   },
   {
-    "excelName": "🍝 Mafia Associate",
-    "displayName": "🍝 Mafia Associate",
+    "excelName": "🍝 Associé de la mafia",
+    "displayName": "🍝 Associé de la mafia",
     "branch": "illegal"
   },
   {
-    "excelName": "🎩 Mafia Don",
-    "displayName": "🎩 Mafia Don",
+    "excelName": "🎩 Parrain de la mafia",
+    "displayName": "🎩 Parrain de la mafia",
     "branch": "illegal"
   },
   {
-    "excelName": "🏍️ MC Member",
-    "displayName": "🏍️ MC Member",
+    "excelName": "🏍️ Membre du club de motards",
+    "displayName": "🏍️ Membre du club de motards",
     "branch": "illegal"
   },
   {
-    "excelName": "🏍️ MC President",
-    "displayName": "🏍️ MC President",
+    "excelName": "🏍️ Président du club de motards",
+    "displayName": "🏍️ Président du club de motards",
     "branch": "illegal"
   },
   {
-    "excelName": "💊 Cartel Runner",
-    "displayName": "💊 Cartel Runner",
+    "excelName": "💊 Passeur",
+    "displayName": "💊 Passeur",
     "branch": "illegal"
   },
   {
-    "excelName": "💊 Cartel Boss",
-    "displayName": "💊 Cartel Boss",
+    "excelName": "💊 Chef de cartel",
+    "displayName": "💊 Chef de cartel",
     "branch": "illegal"
   },
   {
@@ -1075,9 +1075,9 @@ export const DISCORD_GRADE_SECTIONS: DiscordGradeSection[] =
   {
     "separator": "━━━ ⛓️ PERSONNEL DÉTENU ━━━",
     "roles": [
-      "🔒 Class-S",
-      "🔒 Class-B",
-      "🔒 Class-D"
+      "🔒 Classe S",
+      "🔒 Classe B",
+      "🔒 Classe D"
     ]
   },
   {
@@ -1113,7 +1113,7 @@ export const DISCORD_GRADE_SECTIONS: DiscordGradeSection[] =
     ]
   },
   {
-    "separator": "╰┈➤ 🌐 Global Occult Coalition",
+    "separator": "╰┈➤ 🌐 Coalition Occulte Mondiale",
     "roles": [
       "🌐 Directeur régional",
       "🤝 Officier de liaison",
@@ -1136,7 +1136,7 @@ export const DISCORD_GRADE_SECTIONS: DiscordGradeSection[] =
       "🏥 Directeur hôpital",
       "🩺 Médecin urgentiste",
       "👨‍⚕️ Infirmier",
-      "🚑 Paramedic / EMT",
+      "🚑 Ambulancier",
       "🚌 Chauffeur / Transit",
       "🔧 Technicien municipal",
       "🏗️ Ouvrier municipal"
@@ -1146,34 +1146,34 @@ export const DISCORD_GRADE_SECTIONS: DiscordGradeSection[] =
     "separator": "━━━ 🏛️ GOUVERNEMENT MUNICIPAL ━━━",
     "roles": [
       "🏛️ Maire de REDLAKES",
-      "📋 City Manager",
+      "📋 Directeur général des services",
       "💼 Conseiller municipal",
       "📎 Attaché administratif",
       "👤 Employé municipal"
     ]
   },
   {
-    "separator": "━━━ 🚔 REDLAKES POLICE DEPARTMENT ━━━",
+    "separator": "━━━ 🚔 POLICE DE REDLAKES ━━━",
     "roles": [
-      "🚔 Chief of Police",
+      "🚔 Chef de la police",
       "🎖️ Lieutenant",
-      "👮 Police Officer",
-      "🔰 Deputy",
-      "🔍 Detective",
-      "🕵️ Investigator"
+      "👮 Agent de police",
+      "🔰 Agent stagiaire",
+      "🔍 Inspecteur",
+      "🕵️ Enquêteur"
     ]
   },
   {
     "separator": "━━━ 🌃 CRIME ORGANISÉ (GLOBAL) ━━━",
     "roles": [
-      "💀 Gang Member",
-      "🔫 Gang Boss",
-      "🍝 Mafia Associate",
-      "🎩 Mafia Don",
-      "🏍️ MC Member",
-      "🏍️ MC President",
-      "💊 Cartel Runner",
-      "💊 Cartel Boss",
+      "💀 Membre de gang",
+      "🔫 Chef de gang",
+      "🍝 Associé de la mafia",
+      "🎩 Parrain de la mafia",
+      "🏍️ Membre du club de motards",
+      "🏍️ Président du club de motards",
+      "💊 Passeur",
+      "💊 Chef de cartel",
       "🌃 Criminel indépendant"
     ]
   }

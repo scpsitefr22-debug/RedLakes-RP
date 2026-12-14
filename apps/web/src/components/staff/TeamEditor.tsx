@@ -152,7 +152,7 @@ export function TeamEditor({ initial, teamId, mode }: TeamEditorProps) {
       <div className="space-y-4">
         <div>
           <label className="mb-1 block font-mono text-xs text-gray-500">Nom</label>
-          <input className={inputClass} value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="TEAM ELITE : 01, FIM Nu-7..." />
+          <input className={inputClass} value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="EQUIPE ELITE : 01, FIM Nu-7..." />
         </div>
         <div>
           <label className="mb-1 block font-mono text-xs text-gray-500">

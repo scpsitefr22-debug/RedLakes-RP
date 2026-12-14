@@ -82,7 +82,7 @@ export const DISCORD_ROLE_ALIASES: ReadonlyArray<{
   { pattern: /responsable garde/i, grade: "Responsable Garde D" },
   { pattern: /superviseur en chef/i, grade: "Superviseur" },
   { pattern: /agents de terrain/i, grade: "Médecin" },
-  { pattern: /membre sgc/i, grade: "Class-D" },
+  { pattern: /membre sgc/i, grade: "Classe D" },
   { pattern: /recrue garde/i, grade: "Soldat Garde" },
   { pattern: /recrue$/i, grade: "Recrue" },
   { pattern: /directeur du site/i, grade: "Directeur du Site" },

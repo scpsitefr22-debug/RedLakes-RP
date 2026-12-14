@@ -21,7 +21,7 @@ const CHEN_LABELS: Record<string, string> = {
 
 const CONDUCT_LABELS: Record<string, string> = {
   engaged: "Briefing : vous vous êtes engagé.",
-  questioned: "Briefing : question sur les Class-D — AEGIS noté.",
+  questioned: "Briefing : question sur les Classe D — AEGIS noté.",
   silent: "Briefing : silence stratégique.",
 };
 

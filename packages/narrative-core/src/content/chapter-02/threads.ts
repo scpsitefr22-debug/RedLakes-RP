@@ -274,7 +274,7 @@ export const CHAPTER_02_THREADS: MessageThread[] = [
           {
             id: "gr2",
             sender: "character",
-            text: "Les seuils Euclid-7 ont été modifiés depuis un terminal Class-D, superviseur Lt. Garrison. Motif inconnu.",
+            text: "Les seuils Euclid-7 ont été modifiés depuis un terminal Classe D, superviseur Lt. Garrison. Motif inconnu.",
             delaySeconds: 3,
             attachment: {
               type: "document",

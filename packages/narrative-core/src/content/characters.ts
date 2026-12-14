@@ -88,7 +88,7 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
   "responsable-class-d": {
     id: "responsable-class-d",
     name: "Lt. Garrison",
-    title: "Responsable chambres Class-D",
+    title: "Responsable chambres Classe D",
     faction: "Fondation SCP — Sécurité",
     avatarColor: "#78716c",
     personality: ["stern", "by_the_book", "tired"],

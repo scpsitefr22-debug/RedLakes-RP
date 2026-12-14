@@ -37,7 +37,7 @@ const FACTION_THEMES: Record<string, FactionTheme> = {
     reportLabels: DEFAULT_REPORT_LABELS,
   },
   police: {
-    label: "REDLAKES Police Department",
+    label: "Police de RedLakes",
     tagline: "Mains courantes, réquisitions et suivi des interventions du service.",
     color: "#2563eb",
     network: "RÉSEAU // RPD",
@@ -97,7 +97,7 @@ const FACTION_THEMES: Record<string, FactionTheme> = {
     },
   },
   goc: {
-    label: "Global Occult Coalition",
+    label: "Coalition Occulte Mondiale",
     tagline: "Rapports opérationnels — coordination hors juridiction Fondation.",
     color: "#1a3a5c",
     network: "RÉSEAU // GOC",

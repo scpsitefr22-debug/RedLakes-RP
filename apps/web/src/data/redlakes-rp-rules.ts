@@ -6,12 +6,12 @@ export const redlakesRpRules = {
   honoraryTitles:
     "Elite et Prestige sont des titres honorifiques cumulables — le joueur reste Sergent, Caporal ou Soldat. Ce ne sont pas des grades supérieurs.",
   illegalOrgs:
-    "Côté illégal : rôles Discord **globaux** (Gang Member, Mafia Don, MC President, Cartel Boss…). Les joueurs fondent leur organisation en RP sans créer de rôle par nom. Le staff attribue le grade adapté + le ping 📢 Réunion CRIME pour les convocations.",
+    "Côté illégal : rôles Discord **globaux** (Membre de gang, Parrain de la mafia, Président du club de motards, Chef de cartel…). Les joueurs fondent leur organisation en RP sans créer de rôle par nom. Le staff attribue le grade adapté + le ping 📢 Réunion CRIME pour les convocations.",
   orgTypes: [
-    "Gang de rue (Gang Member / Gang Boss)",
-    "Mafia / Famille (Mafia Associate / Mafia Don)",
-    "Motorcycle Club (MC Member / MC President)",
-    "Cartel (Cartel Runner / Cartel Boss)",
+    "Gang de rue (Membre de gang / Chef de gang)",
+    "Mafia / Famille (Associé de la mafia / Parrain de la mafia)",
+    "Club de motards (Membre du club de motards / Président du club de motards)",
+    "Cartel (Passeur / Chef de cartel)",
     "Criminel indépendant",
   ],
 } as const;

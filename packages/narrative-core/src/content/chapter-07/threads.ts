@@ -72,7 +72,7 @@ export const CHAPTER_07_THREADS: MessageThread[] = [
           },
           {
             id: "evacuate",
-            label: "Je m'occupe d'évacuer le personnel et les Class-D du secteur.",
+            label: "Je m'occupe d'évacuer le personnel et les Classe D du secteur.",
             sagaChoice: { key: "ch7_breach_response", value: "evacuate_civilians" },
             characterEffects: [{ characterId: "responsable-class-d", trustDelta: 2 }],
             sets: { ch7_pivot_resolved: true, ch7_evacuated_classd: true },
@@ -166,7 +166,7 @@ export const CHAPTER_07_THREADS: MessageThread[] = [
           {
             id: "cr1",
             sender: "character",
-            text: "Confinement rétabli. Secteur Keter-02 de nouveau scellé. Pertes : deux agents Class-D, aucun personnel Fondation.",
+            text: "Confinement rétabli. Secteur Keter-02 de nouveau scellé. Pertes : deux agents Classe D, aucun personnel Fondation.",
             delaySeconds: 4,
           },
         ],
@@ -202,7 +202,7 @@ export const CHAPTER_07_THREADS: MessageThread[] = [
           {
             id: "cr2b",
             sender: "character",
-            text: "Les deux pertes Class-D auraient été quatre sans votre évacuation. Ça ne fera pas les gros titres. Ça compte quand même.",
+            text: "Les deux pertes Classe D auraient été quatre sans votre évacuation. Ça ne fera pas les gros titres. Ça compte quand même.",
             delaySeconds: 4,
           },
         ],

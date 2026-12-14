@@ -22,7 +22,7 @@ export const newsArticles: NewsArticle[] = [
     id: "breach-site12",
     title: "Incident de confinement — Secteur Keter-02",
     excerpt:
-      "Une brèche partielle a été contenue après 47 minutes. Le personnel Class-D a subi des pertes acceptables selon le protocole en vigueur.",
+      "Une brèche partielle a été contenue après 47 minutes. Le personnel Classe D a subi des pertes acceptables selon le protocole en vigueur.",
     date: "2026-06-15",
     category: "evenement",
     featured: true,
@@ -48,7 +48,7 @@ export const newsArticles: NewsArticle[] = [
     id: "fim-nu7-deployment",
     title: "Déploiement FIM Nu-7 — Opération Mur de Fer",
     excerpt:
-      "L'escouade « Hammer Down » a été mobilisée pour sécuriser la zone industrielle après activité CI détectée.",
+      "L'escouade « Marteau-Pilon » a été mobilisée pour sécuriser la zone industrielle après activité CI détectée.",
     date: "2026-06-01",
     category: "evenement",
   },

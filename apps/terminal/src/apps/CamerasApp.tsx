@@ -19,7 +19,7 @@ const CAMERA_FEEDS: CameraFeed[] = [
   { id: "cam-bureau-directeur", zone: "Couloir — Bureau du Directeur", floor: "RDC" },
   { id: "cam-cafeteria", zone: "Cafétéria B", floor: "RDC" },
   { id: "cam-archives", zone: "Archives — Clearance 2", floor: "Sous-sol" },
-  { id: "cam-classd", zone: "Chambres Class-D", floor: "Sous-sol" },
+  { id: "cam-classd", zone: "Chambres Classe D", floor: "Sous-sol" },
   { id: "cam-checkpoint", zone: "Checkpoint périmètre", floor: "RDC" },
   { id: "cam-maintenance", zone: "Salle machines / ventilation", floor: "Sous-sol" },
 ];

@@ -63,7 +63,7 @@ const BRANCH_META: Record<
   },
   classes: {
     label: "Personnel détenu",
-    summary: "Class-D, Class-B et Class-S — personnel de confinement.",
+    summary: "Classe D, Classe B et Classe S — personnel de confinement.",
     color: "#374151",
   },
 };
@@ -505,7 +505,7 @@ const STATIC_CATALOG: Record<string, FactionRoleCategory[]> = {
           siteAccess: ["Direction", "Secrétariat"],
         },
         {
-          name: "City Manager",
+          name: "Directeur général des services",
           description: "Directeur administratif de la mairie — coordination des services.",
           missions: ["Organiser", "Communiquer", "Superviser"],
           clearance: 3,
@@ -671,7 +671,7 @@ const STATIC_CATALOG: Record<string, FactionRoleCategory[]> = {
       color: "#ef4444",
       roles: [
         {
-          name: "Paramedic / EMT",
+          name: "Ambulancier",
           description: "Premiers secours et transport médical.",
           missions: ["Secourir", "Stabiliser", "Transporter"],
           clearance: 1,
@@ -702,42 +702,42 @@ const STATIC_CATALOG: Record<string, FactionRoleCategory[]> = {
       color: "#374151",
       roles: [
         {
-          name: "Gang Member",
+          name: "Membre de gang",
           description: "Soldat de rue — gang local.",
           missions: ["Patrouiller", "Protéger le territoire"],
         },
         {
-          name: "Gang Boss",
+          name: "Chef de gang",
           description: "Chef de gang.",
           missions: ["Diriger", "Recruter"],
         },
         {
-          name: "Mafia Associate",
+          name: "Associé de la mafia",
           description: "Membre d'une famille criminelle.",
           missions: ["Exécuter", "Rapporter"],
         },
         {
-          name: "Mafia Don",
+          name: "Parrain de la mafia",
           description: "Parrain / chef de famille.",
           missions: ["Décider", "Négocier"],
         },
         {
-          name: "MC Member",
+          name: "Membre du club de motards",
           description: "Membre d'un motorcycle club.",
           missions: ["Patrouiller", "Défendre le clubhouse"],
         },
         {
-          name: "MC President",
+          name: "Président du club de motards",
           description: "Président du club.",
           missions: ["Diriger", "Représenter"],
         },
         {
-          name: "Cartel Runner",
+          name: "Passeur",
           description: "Convoyeur / distributeur.",
           missions: ["Distribuer", "Surveiller"],
         },
         {
-          name: "Cartel Boss",
+          name: "Chef de cartel",
           description: "Chef de réseau.",
           missions: ["Organiser", "Éliminer la concurrence"],
         },

@@ -36,7 +36,7 @@ const FACTION_OPTIONS: { label: string; value: FactionGroupId | "all"; emoji: st
   { label: "A.E.G.I.S.", value: "aegis", emoji: "🛡️" },
   { label: "Insurrection du Chaos", value: "chaos", emoji: "💚" },
   { label: "Main du Serpent", value: "serpent", emoji: "🐍" },
-  { label: "Global Occult Coalition", value: "goc", emoji: "🌐" },
+  { label: "Coalition Occulte Mondiale", value: "goc", emoji: "🌐" },
   { label: "Civil & Ville", value: "civil", emoji: "🏙️" },
   { label: "Gouvernement (USA)", value: "gouvernement", emoji: "🏛️" },
   { label: "REDLAKES PD", value: "police", emoji: "🚔" },

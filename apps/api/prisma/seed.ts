@@ -92,7 +92,7 @@ async function main() {
       title: 'Brèche Secteur Keter-02',
       excerpt: 'Incident de confinement de juin 2026 — 47 minutes de crise.',
       content:
-        'Le 15 juin 2026, une brèche partielle a été contenue après 47 minutes dans le Secteur Keter-02. Le personnel Class-D a subi des pertes documentées.\n\nSuite à cet incident, AEGIS a déclenché un audit de niveau 3 — Conformité Forcée.',
+        'Le 15 juin 2026, une brèche partielle a été contenue après 47 minutes dans le Secteur Keter-02. Le personnel Classe D a subi des pertes documentées.\n\nSuite à cet incident, AEGIS a déclenché un audit de niveau 3 — Conformité Forcée.',
       category: LoreCategory.EVENEMENT,
       status: LoreStatus.PUBLISHED,
       tags: ['evenement', 'breach', 'keter'],
