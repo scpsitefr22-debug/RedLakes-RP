@@ -83,6 +83,46 @@ export class FactionsService {
     return { ...pubFaction, departments, memberCount, topGrade };
   }
 
+  /**
+   * Un compte par ligne (le personnage actif d'abord) parmi ceux qui ont un
+   * personnage dans la faction : la liste où le staff choisit chef et adjoints.
+   */
+  async listAccounts(factionId: string) {
+    const players = await this.prisma.player.findMany({
+      where: { factionId },
+      orderBy: { seniority: 'asc' },
+      include: {
+        gradeInfo: { select: { name: true } },
+        activeForUser: { select: { id: true } },
+        user: { select: { minecraftUsername: true, username: true } },
+      },
+    });
+    players.sort(
+      (a, b) =>
+        Number(Boolean(b.activeForUser)) - Number(Boolean(a.activeForUser)),
+    );
+    const byUser = new Map<
+      string,
+      { userId: string; name: string; account: string | null; grade: string }
+    >();
+    for (const p of players) {
+      if (byUser.has(p.userId)) continue;
+      const account = p.user.minecraftUsername ?? p.user.username ?? null;
+      byUser.set(p.userId, {
+        userId: p.userId,
+        name:
+          [p.rpFirstName, p.rpLastName].filter(Boolean).join(' ') ||
+          account ||
+          'Agent',
+        account,
+        grade: p.gradeInfo?.name ?? p.grade,
+      });
+    }
+    return [...byUser.values()].sort((a, b) =>
+      a.name.localeCompare(b.name, 'fr'),
+    );
+  }
+
   /** Personnages actifs affilies a cette faction — pour la vitrine publique. */
   async listMembers(factionId: string) {
     const players = await this.prisma.player.findMany({

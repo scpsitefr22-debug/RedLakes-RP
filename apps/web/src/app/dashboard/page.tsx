@@ -30,6 +30,7 @@ import { MissionsWidget } from "@/components/dashboard/MissionsWidget";
 import { CharacterSwitcher } from "@/components/dashboard/CharacterSwitcher";
 import { MinecraftHead } from "@/components/ui/MinecraftHead";
 import { isCityFaction } from "@/lib/faction-stats";
+import { ManageFactionLink } from "@/components/faction-management/ManageFactionLink";
 import { getFactionTheme } from "@/lib/faction-theme";
 
 interface PlayerData {
@@ -411,6 +412,7 @@ export default function DashboardPage() {
                 <Terminal className="h-4 w-4 text-redlake-glow" />
                 Ouvrir le terminal intranet →
               </Link>
+              <ManageFactionLink />
               {player.roleUpdatedAt && (
                 <p className="label-mono text-[9px] text-gray-600">
                   Grade mis à jour le {new Date(player.roleUpdatedAt).toLocaleString("fr-FR")}

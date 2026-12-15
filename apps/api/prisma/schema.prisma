@@ -529,6 +529,7 @@ enum PlatformEntityType {
   CORE_DM
   RP_EVENT
   GRADE
+  FACTION
 }
 
 enum AuditAction {

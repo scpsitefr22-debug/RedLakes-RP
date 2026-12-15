@@ -49,6 +49,14 @@ export class FactionsController {
     return faction;
   }
 
+  /** Comptes ayant un personnage dans la faction — pour choisir le chef et les adjoints. */
+  @Get('by-id/:id/accounts')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRole.STAFF, UserRole.ADMIN)
+  listAccounts(@Param('id') id: string) {
+    return this.factions.listAccounts(id);
+  }
+
   @Get(':slug')
   @UseGuards(OptionalAuthGuard)
   async findOne(@Param('slug') slug: string, @Req() req: OptionalAuthRequest) {

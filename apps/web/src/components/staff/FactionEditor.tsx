@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
@@ -20,10 +20,25 @@ export interface FactionFormData {
   budget: string;
 }
 
+interface FactionAccount {
+  userId: string;
+  name: string;
+  account: string | null;
+  grade: string;
+}
+
 interface FactionEditorProps {
   initial?: Partial<FactionFormData>;
   factionId?: string;
   mode: "create" | "edit";
+}
+
+/** « id1, id2 » → ["id1", "id2"] */
+function toIds(value: string): string[] {
+  return value
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
 }
 
 export function FactionEditor({ initial, factionId, mode }: FactionEditorProps) {
@@ -43,6 +58,23 @@ export function FactionEditor({ initial, factionId, mode }: FactionEditorProps) 
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  // Chef et adjoints se choisissent parmi les comptes qui ont un personnage dans la faction.
+  const [accounts, setAccounts] = useState<FactionAccount[] | null>(null);
+
+  useEffect(() => {
+    if (mode !== "edit" || !factionId) return;
+    apiFetch<FactionAccount[]>(`/factions/by-id/${factionId}/accounts`)
+      .then(setAccounts)
+      .catch(() => setAccounts([]));
+  }, [mode, factionId]);
+
+  const deputySet = new Set(toIds(form.deputyIds));
+  const toggleDeputy = (userId: string) => {
+    const next = new Set(deputySet);
+    if (next.has(userId)) next.delete(userId);
+    else next.add(userId);
+    setForm((f) => ({ ...f, deputyIds: [...next].join(", ") }));
+  };
 
   const update = (key: keyof FactionFormData, value: string | boolean) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -73,7 +105,8 @@ export function FactionEditor({ initial, factionId, mode }: FactionEditorProps) 
         color: form.color || undefined,
         playable: form.playable,
         objectives: toArray(form.objectives),
-        chefId: form.chefId || undefined,
+        // null : retirer le chef (undefined laisserait l'ancien en place).
+        chefId: form.chefId || null,
         deputyIds: toArray(form.deputyIds),
         budget: form.budget === "" ? undefined : Number(form.budget),
       };
@@ -189,14 +222,71 @@ export function FactionEditor({ initial, factionId, mode }: FactionEditorProps) 
           <label className="mb-1 block font-mono text-xs text-gray-500">Objectifs (séparés par virgule)</label>
           <input className={inputClass} value={form.objectives} onChange={(e) => update("objectives", e.target.value)} />
         </div>
-        <div>
-          <label className="mb-1 block font-mono text-xs text-gray-500">ID chef (User, optionnel)</label>
-          <input className={inputClass} value={form.chefId} onChange={(e) => update("chefId", e.target.value)} />
-        </div>
-        <div>
-          <label className="mb-1 block font-mono text-xs text-gray-500">ID adjoints (séparés par virgule)</label>
-          <input className={inputClass} value={form.deputyIds} onChange={(e) => update("deputyIds", e.target.value)} />
-        </div>
+        {mode === "edit" && (
+          <div className="space-y-4 border border-line p-4">
+            <p className="text-xs text-gray-400">
+              Le chef et ses adjoints gèrent la faction depuis « Ma faction » (membres, hiérarchie,
+              fiche publique) sans être staff. Le chef peut ensuite nommer ses adjoints lui-même.
+            </p>
+            {accounts === null ? (
+              <p className="text-xs text-gray-500">Chargement des membres…</p>
+            ) : accounts.length === 0 ? (
+              <p className="text-xs text-gray-500">
+                Aucun personnage dans cette faction pour l&apos;instant : le chef se choisit parmi ses membres.
+              </p>
+            ) : (
+              <>
+                <div>
+                  <label className="mb-1 block font-mono text-xs text-gray-500">Chef de faction</label>
+                  <select
+                    className={inputClass}
+                    value={form.chefId}
+                    onChange={(e) => {
+                      const chefId = e.target.value;
+                      setForm((f) => ({
+                        ...f,
+                        chefId,
+                        deputyIds: toIds(f.deputyIds).filter((id) => id !== chefId).join(", "),
+                      }));
+                    }}
+                  >
+                    <option value="">— Aucun chef —</option>
+                    {form.chefId && !accounts.some((a) => a.userId === form.chefId) && (
+                      <option value={form.chefId}>Compte actuel (plus dans la faction)</option>
+                    )}
+                    {accounts.map((a) => (
+                      <option key={a.userId} value={a.userId}>
+                        {a.name} — {a.grade}
+                        {a.account && a.account !== a.name ? ` (${a.account})` : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <p className="mb-1 font-mono text-xs text-gray-500">Adjoints</p>
+                  <ul className="max-h-56 overflow-y-auto border border-line">
+                    {accounts
+                      .filter((a) => a.userId !== form.chefId)
+                      .map((a) => (
+                        <li key={a.userId} className="even:bg-[#111114]">
+                          <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm">
+                            <input
+                              type="checkbox"
+                              checked={deputySet.has(a.userId)}
+                              onChange={() => toggleDeputy(a.userId)}
+                              className="accent-[#e5392f]"
+                            />
+                            <span className="text-white">{a.name}</span>
+                            <span className="text-xs text-gray-500">{a.grade}</span>
+                          </label>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              </>
+            )}
+          </div>
+        )}
 
         <button
           onClick={save}

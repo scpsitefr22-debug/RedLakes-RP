@@ -23,6 +23,7 @@ import { apiFetch } from "@/lib/api";
 import { MyReportsPanel } from "@/components/intranet/MyReportsPanel";
 import { MunicipalAdvisory } from "@/components/intranet/MunicipalAdvisory";
 import { FactionLog } from "@/components/intranet/FactionLog";
+import { ManageFactionLink } from "@/components/faction-management/ManageFactionLink";
 import {
   getAccessibleSectionsForAccount,
   SITE_SECTION_LABELS,
@@ -251,7 +252,7 @@ export function IntranetTerminal() {
             </div>
           )}
         </div>
-        <div className="border-t border-line px-6 py-3">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line px-6 py-3">
           <Link
             href="/messagerie"
             className="font-display inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:text-redlake-glow"
@@ -259,6 +260,7 @@ export function IntranetTerminal() {
             <MessageCircle className="h-4 w-4" style={{ color: theme.color }} />
             Ouvrir la messagerie →
           </Link>
+          <ManageFactionLink />
         </div>
       </div>
 
