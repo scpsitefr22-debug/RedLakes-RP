@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
     // Monorepo npm : next et les deps sont hoistes a la racine du repo
     root: path.join(__dirname, "../.."),
   },
+  async redirects() {
+    return [
+      // L'ancien bureau « REDLAKES CORE » (/core) a ete retire le 15/12/2026 :
+      // les anciens liens et favoris menent a l'espace joueur.
+      { source: "/core", destination: "/dashboard", permanent: false },
+      { source: "/core/:path*", destination: "/dashboard", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       {
