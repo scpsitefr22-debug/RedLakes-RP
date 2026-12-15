@@ -70,12 +70,10 @@ export class AuthController {
         return res.redirect(`${webUrl}${dest}`);
       }
 
-      // Repli : aucune session en cours — ancien chemin login-par-Discord,
-      // pour ne pas verrouiller un lien Discord ouvert hors contexte.
-      const user = await this.auth.handleDiscordCallback(code);
-      const token = await this.auth.createSession(user.id);
-      this.setSessionCookie(res, token);
-      return res.redirect(`${webUrl}/dashboard`);
+      // Aucune session : on ne se connecte plus par Discord (retire le
+      // 15/12/2026). Discord se lie seulement a un compte deja connecte
+      // par pseudo + mot de passe.
+      return res.redirect(`${webUrl}/connexion?error=discord_session_required`);
     } catch (err) {
       const msg =
         err instanceof BadRequestException ||

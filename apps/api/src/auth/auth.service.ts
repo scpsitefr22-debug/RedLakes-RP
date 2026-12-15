@@ -152,8 +152,8 @@ export class AuthService {
   /**
    * Echange le code OAuth Discord contre le profil Discord verifie (token +
    * appartenance au serveur). Partage par les deux usages du callback :
-   * lier un compte deja connecte (chemin normal desormais) et l'ancien
-   * chemin login-par-Discord (repli, voir handleDiscordCallback).
+   * lier un compte deja connecte (seul usage : la connexion par Discord
+   * seule a ete retiree le 15/12/2026).
    */
   private async exchangeDiscordCode(code: string): Promise<{
     discordId: string;
@@ -250,97 +250,6 @@ export class AuthService {
     }
 
     return user;
-  }
-
-  /**
-   * Repli : connexion directe par Discord pour un visiteur SANS session en
-   * cours (retrouve ou cree un compte par discordId). Le controleur ne
-   * l'utilise que si aucun cookie de session n'est present — le chemin
-   * normal est desormais linkDiscordAccount ci-dessus.
-   */
-  async handleDiscordCallback(code: string): Promise<AuthUser> {
-    const { discordId, displayName, discordAvatar } =
-      await this.exchangeDiscordCode(code);
-
-    const user = await this.findOrCreateDiscordUser({
-      discordId,
-      displayName,
-      discordAvatar,
-    });
-
-    if (user.activeCharacter) {
-      await this.discord.syncMemberProfile({
-        discordId,
-        minecraftUsername: user.minecraftUsername ?? displayName,
-        grade: user.activeCharacter.grade,
-        faction: user.activeCharacter.faction,
-        teamName: user.activeCharacter.teamName,
-      });
-    }
-
-    return user;
-  }
-
-  /** Connexion Discord : retrouve le compte ou en cree un (pas de /link obligatoire). */
-  private async findOrCreateDiscordUser(params: {
-    discordId: string;
-    displayName: string;
-    discordAvatar: string;
-  }): Promise<AuthUser> {
-    const existing = await this.prisma.user.findUnique({
-      where: { discordId: params.discordId },
-      include: { activeCharacter: true },
-    });
-
-    if (existing) {
-      const updated = await this.prisma.user.update({
-        where: { id: existing.id },
-        data: {
-          discordUsername: params.displayName,
-          avatarUrl: existing.avatarUrl ?? params.discordAvatar,
-        },
-        include: { activeCharacter: true },
-      });
-      return this.withActiveCharacter(updated);
-    }
-
-    const username = await this.uniqueAgentUsername(
-      params.displayName,
-      params.discordId,
-    );
-
-    const created = await this.prisma.user.create({
-      data: {
-        discordId: params.discordId,
-        discordUsername: params.displayName,
-        minecraftUsername: username,
-        avatarUrl: params.discordAvatar,
-      },
-      include: { activeCharacter: true },
-    });
-    return this.withActiveCharacter(created);
-  }
-
-  private async uniqueAgentUsername(
-    base: string,
-    discordId: string,
-  ): Promise<string> {
-    const sanitized =
-      base.replace(/[^\w]/g, '_').replace(/_+/g, '_').slice(0, 20) || 'Agent';
-    const candidates = [
-      sanitized,
-      `${sanitized}_${discordId.slice(-4)}`,
-      `agent_${discordId.slice(-8)}`,
-    ];
-
-    for (const name of candidates) {
-      const taken = await this.prisma.user.findUnique({
-        where: { minecraftUsername: name },
-      });
-      if (!taken) return name;
-    }
-
-    return `agent_${discordId}`;
   }
 
   async devLogin(username: string): Promise<AuthUser> {

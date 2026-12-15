@@ -29,6 +29,12 @@ export const authErrorMessages: Record<string, { title: string; body: string }> 
     body:
       "La liaison avec Discord a echoue. Reessayez ou contactez le personnel technique.",
   },
+  discord_session_required: {
+    title: "Connexion requise",
+    body:
+      "On ne se connecte pas avec Discord. Connectez-vous d'abord avec votre " +
+      "pseudo et votre mot de passe, puis liez Discord depuis votre espace.",
+  },
   discord_already_linked: {
     title: "Discord deja lie a un autre compte",
     body:
