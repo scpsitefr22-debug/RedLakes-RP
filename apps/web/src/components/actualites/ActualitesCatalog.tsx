@@ -74,8 +74,8 @@ export function ActualitesCatalog({ newsArticles }: { newsArticles: ApiNewsArtic
           {(
             [
               { key: null, label: "Tout", count: newsArticles.length },
-              { key: "rp" as const, label: "Actualités RP", count: rpCount },
-              { key: "hrp" as const, label: "Annonces du site", count: hrpCount },
+              { key: "rp" as const, label: "Bulletin", count: rpCount },
+              { key: "hrp" as const, label: "Annonces (hors RP)", count: hrpCount },
             ]
           ).map((opt) => (
             <button

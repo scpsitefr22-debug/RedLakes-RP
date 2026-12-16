@@ -301,8 +301,8 @@ export function IntranetTerminal() {
           </div>
           <p className="mt-4 text-xs text-gray-500">
             {player.user.role === "ADMIN"
-              ? "Compte Fondateur : toutes les sections sont ouvertes, quel que soit votre grade in-game."
-              : "Ces accès reflètent votre grade in-game. Les transmissions Discord sont filtrées selon votre habilitation réelle."}
+              ? "Accès de direction : toutes les sections vous sont ouvertes, quel que soit votre grade."
+              : "Ces accès découlent de votre grade. Les transmissions sont filtrées selon votre habilitation."}
           </p>
         </section>
       )}
@@ -360,7 +360,7 @@ export function IntranetTerminal() {
             Déposer un rapport RP
           </h3>
           <p className="mb-4 text-sm text-gray-400">
-            Incidents, demandes d&apos;autorisation, mémos ou réquisitions — le staff traite
+            Incidents, demandes d&apos;autorisation, mémos ou réquisitions — la direction traite
             ces dossiers en jeu et sur Discord.
           </p>
           <form onSubmit={submitReport} className="space-y-4">

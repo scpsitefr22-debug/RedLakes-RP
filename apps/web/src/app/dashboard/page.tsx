@@ -7,12 +7,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   User,
-  Award,
-  Package,
   LogOut,
   RefreshCw,
-  MessageCircle,
-  Lock,
 } from "lucide-react";
 import { apiFetch, checkApiAvailable } from "@/lib/api";
 import { type PaginatedResult, buildQueryString } from "@/lib/platform-types";
@@ -355,15 +351,6 @@ export default function DashboardPage() {
                 ) : (
                   <p className="font-display truncate text-4xl font-bold leading-none text-[#ece8de]">{displayName}</p>
                 )}
-                <p className="mt-2 font-mono text-xs text-gray-500">
-                  {player.user.minecraftUsername}
-                  {player.user.discordLinked && (
-                    <span className="ml-3 inline-flex items-center gap-1 text-[#aab1ff]">
-                      <MessageCircle className="h-3 w-3" />
-                      {player.user.discordUsername ?? "Discord vérifié"}
-                    </span>
-                  )}
-                </p>
                 <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
                   {fields.map((f) => (
                     <div key={f.label} className="min-w-0">
@@ -427,8 +414,8 @@ export default function DashboardPage() {
         const meta = player.gradeInfo ?? findGradeMeta(player.grade);
         if (!meta?.siteSections.length) return null;
         return (
-          <section className="mb-8 panel-flat rounded-lg p-6">
-            <h3 className="mb-4 font-bold text-white">Accès site selon votre grade</h3>
+          <section className="mb-8 border-t border-line-strong pt-5">
+            <h3 className="mb-3 text-[15px] font-semibold text-gray-100">Accès selon votre grade</h3>
             <div className="flex flex-wrap gap-2">
               {meta.siteSections.map((s) => (
                 <span
@@ -441,17 +428,79 @@ export default function DashboardPage() {
             </div>
             {meta.accessZones.length > 0 && (
               <p className="mt-4 font-mono text-xs text-gray-600">
-                Zones du site : {meta.accessZones.map(getAccessZoneLabel).join(", ")}
+                Zones autorisées : {meta.accessZones.map(getAccessZoneLabel).join(", ")}
               </p>
             )}
           </section>
         );
       })()}
 
-      <section className="mb-8 panel-flat rounded-lg p-6">
-        <h3 className="mb-4 flex items-center gap-2 font-bold text-white">
-          <User className="h-5 w-5 text-redlake-glow" />
-          Identité RP
+      <dl className="mb-8 grid grid-cols-2 border-y border-line-strong sm:grid-cols-4">
+        {[
+          { label: "Temps de service", value: formatPlaytime(player.playtime) },
+          { label: "Ancienneté", value: formatSeniority(player.seniority) },
+          { label: "Réputation", value: `${player.reputation} / 100`, term: "reputation" as const },
+          { label: "Sanctions", value: String(player.sanctions), term: "sanction" as const },
+        ].map((m) => (
+          <div key={m.label} className="border-line px-4 py-3 [&:not(:first-child)]:sm:border-l [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0">
+            <dt className="flex items-center gap-1 text-xs text-gray-500">
+              {m.label} {m.term && <JargonTooltip term={m.term} />}
+            </dt>
+            <dd className="mt-1 font-mono text-xl tabular-nums text-[#ece8de]">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <MissionsWidget />
+
+      <CareerTimeline />
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="border-t border-line-strong pt-5">
+          <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-gray-100"> Distinctions
+          </h3>
+          <div className="space-y-2">
+            {player.achievements.length === 0 ? (
+              <p className="text-sm text-gray-600">Aucune distinction enregistrée.</p>
+            ) : (
+              player.achievements.map((a) => (
+                <div key={a.name} className="border-b border-line py-2">
+                  <p className="text-sm text-white">{a.name}</p>
+                  <p className="font-mono text-xs text-gray-600">{a.date}</p>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        <section className="border-t border-line-strong pt-5">
+          <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-gray-100"> Médailles
+          </h3>
+          <div className="space-y-2">
+            {player.medals.length === 0 ? (
+              <p className="text-sm text-gray-600">Aucune médaille attribuée.</p>
+            ) : (
+              player.medals.map((m) => (
+                <div key={m} className="border-b border-line py-2">
+                  <p className="text-sm text-white">{m}</p>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+
+      <section className="mt-16 border-t border-dashed border-line-strong pt-6" aria-labelledby="hors-rp">
+        <p className="font-mono text-xs text-gray-500">Hors RP</p>
+        <h2 id="hors-rp" className="mt-1 font-sans text-xl font-semibold tracking-normal text-gray-100">
+          Compte et réglages
+        </h2>
+        <p className="mb-8 mt-2 max-w-2xl text-sm text-gray-400">
+          Ces réglages concernent votre compte de joueur (connexion, Discord, candidatures), pas votre personnage.
+        </p>
+      <section className="mb-8 border-t border-line-strong pt-5">
+        <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-gray-100">
+          Nom du personnage
         </h3>
         <p className="mb-4 text-sm text-gray-500">
           Utilisée pour ton pseudo Discord :{" "}
@@ -501,9 +550,8 @@ export default function DashboardPage() {
         </p>
       </section>
 
-      <section className="mb-8 panel-flat rounded-lg p-6">
-        <h3 className="mb-2 flex items-center gap-2 font-bold text-white">
-          <MessageCircle className="h-5 w-5 text-[#aab1ff]" />
+      <section className="mb-8 border-t border-line-strong pt-5">
+        <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-gray-100">
           Liaison Discord
         </h3>
         {player.user.discordLinked ? (
@@ -559,9 +607,8 @@ export default function DashboardPage() {
         </button>
       </section>
 
-      <section className="mb-8 panel-flat rounded-lg p-6">
-        <h3 className="mb-2 flex items-center gap-2 font-bold text-white">
-          <Lock className="h-5 w-5 text-redlake-glow" />
+      <section className="mb-8 border-t border-line-strong pt-5">
+        <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-gray-100">
           {player.user.hasPassword ? "Changer mon mot de passe" : "Définir mon mot de passe"}
         </h3>
         <p className="mb-3 text-sm text-gray-500">
@@ -610,66 +657,9 @@ export default function DashboardPage() {
         )}
       </section>
 
-      <dl className="mb-8 grid grid-cols-2 border-y border-line-strong sm:grid-cols-4">
-        {[
-          { label: "Temps de service", value: formatPlaytime(player.playtime) },
-          { label: "Ancienneté", value: formatSeniority(player.seniority) },
-          { label: "Réputation", value: `${player.reputation} / 100`, term: "reputation" as const },
-          { label: "Sanctions", value: String(player.sanctions), term: "sanction" as const },
-        ].map((m) => (
-          <div key={m.label} className="border-line px-4 py-3 [&:not(:first-child)]:sm:border-l [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0">
-            <dt className="flex items-center gap-1 text-xs text-gray-500">
-              {m.label} {m.term && <JargonTooltip term={m.term} />}
-            </dt>
-            <dd className="mt-1 font-mono text-xl tabular-nums text-[#ece8de]">{m.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <MissionsWidget />
-
-      <CareerTimeline />
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <section className="panel-flat rounded-lg p-6">
-          <h3 className="mb-4 flex items-center gap-2 font-bold text-white">
-            <Award className="h-5 w-5 text-redlake-glow" /> Distinctions
-          </h3>
-          <div className="space-y-2">
-            {player.achievements.length === 0 ? (
-              <p className="text-sm text-gray-600">Aucune distinction enregistrée.</p>
-            ) : (
-              player.achievements.map((a) => (
-                <div key={a.name} className="rounded border border-metal/50 p-3">
-                  <p className="text-sm text-white">{a.name}</p>
-                  <p className="font-mono text-xs text-gray-600">{a.date}</p>
-                </div>
-              ))
-            )}
-          </div>
-        </section>
-
-        <section className="panel-flat rounded-lg p-6">
-          <h3 className="mb-4 flex items-center gap-2 font-bold text-white">
-            <Package className="h-5 w-5 text-redlake-glow" /> Médailles
-          </h3>
-          <div className="space-y-2">
-            {player.medals.length === 0 ? (
-              <p className="text-sm text-gray-600">Aucune médaille attribuée.</p>
-            ) : (
-              player.medals.map((m) => (
-                <div key={m} className="rounded border border-metal/50 p-3">
-                  <p className="text-sm text-white">{m}</p>
-                </div>
-              ))
-            )}
-          </div>
-        </section>
-      </div>
-
       {myApplications.length > 0 && (
-        <section className="mb-8 panel-flat rounded-lg p-6">
-          <h3 className="mb-4 font-bold text-white">Mes candidatures</h3>
+        <section className="mb-8 border-t border-line-strong pt-5">
+          <h3 className="mb-3 text-[15px] font-semibold text-gray-100">Mes candidatures</h3>
           <ul className="space-y-2 font-mono text-sm">
             {myApplications.map((app) => (
               <li
@@ -703,6 +693,7 @@ export default function DashboardPage() {
           Soumettre une candidature
         </Link>
       </p>
+      </section>
     </div>
   );
 }

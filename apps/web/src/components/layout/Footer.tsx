@@ -6,8 +6,8 @@ const COLUMNS = [
   {
     title: "Encyclopédie",
     links: [
-      { label: "Wiki SCP", href: "/wiki" },
-      { label: "Lore", href: "/lore" },
+      { label: "Registre des anomalies", href: "/wiki" },
+      { label: "Archives historiques", href: "/lore" },
       { label: "Chronologie", href: "/chronologie" },
     ],
   },
@@ -17,15 +17,14 @@ const COLUMNS = [
       { label: "Fondation SCP", href: "/factions/fondation" },
       { label: "A.E.G.I.S.", href: "/factions/aegis" },
       { label: "Départements", href: "/departements" },
-      { label: "Grades", href: "/grades" },
+      { label: "Grille des grades", href: "/grades" },
     ],
   },
   {
-    title: "Systèmes",
+    title: "Hors RP",
     links: [
-      { label: "Candidatures", href: "/candidatures" },
-      { label: "Tableau de bord", href: "/dashboard" },
-      { label: "Archives classifiées", href: "/archives" },
+      { label: "Mon compte", href: "/dashboard#hors-rp" },
+      { label: "Candidatures staff", href: "/candidatures" },
     ],
   },
 ];

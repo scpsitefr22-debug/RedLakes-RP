@@ -95,7 +95,7 @@ export function TransmissionsFeed({
         <EmptyState
           icon={Radio}
           title="Aucune transmission captée"
-          hint="Le relais s'active dès que le bot du Site-12 capte une activité sur les canaux surveillés."
+          hint="Le relais s'active dès qu'une activité est captée sur les canaux surveillés."
         />
       ) : (
         <ol className="border-t border-line">

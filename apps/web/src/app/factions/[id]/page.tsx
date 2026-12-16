@@ -253,7 +253,7 @@ export default async function FactionDetailPage({ params }: Props) {
               {faction.slug === "fondation"
                 ? "Organigramme Site-12. Promotions au mérite RP — pas de niveaux auto. Elite/Prestige = titres en plus, pas des grades."
                 : faction.slug === "crime"
-                  ? "Organisations illégales créées librement par les joueurs (gang, mafia, MC, cartel…). Pas de rôles fixes à prendre."
+                  ? "Les joueurs fondent leur organisation en RP (gang, mafia, club de motards, cartel), sans rôle par nom. Sur Discord, les rôles sont fixes par type : le staff attribue le grade et le ping Réunion CRIME."
                   : city
                     ? "Hiérarchie et rôles de cette faction, avec leurs missions."
                     : "Hiérarchie et rôles de cette faction, avec missions et accès site."}

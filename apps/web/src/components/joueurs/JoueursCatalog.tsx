@@ -2,11 +2,11 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { User, Award } from "lucide-react";
-import { PlayerAvatar } from "@/components/ui/PlayerAvatar";
+import { isFoundationFaction } from "@/lib/matricule";
 
 interface ApiPlayer {
   id: string;
+  matricule?: string | null;
   grade: string;
   faction: string;
   teamName?: string | null;
@@ -49,6 +49,7 @@ export function JoueursCatalog({ players }: { players: ApiPlayer[] }) {
       const name = [p.rpFirstName, p.rpLastName].filter(Boolean).join(" ");
       return (
         name.toLowerCase().includes(q) ||
+        (p.matricule ?? "").toLowerCase().includes(q) ||
         identifierOf(p).toLowerCase().includes(q) ||
         p.grade.toLowerCase().includes(q)
       );
@@ -71,7 +72,7 @@ export function JoueursCatalog({ players }: { players: ApiPlayer[] }) {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher un nom, un pseudo, un grade…"
+          placeholder="Rechercher un matricule, un nom, un grade…"
           className="min-w-[240px] flex-1 rounded border border-metal/50 bg-black/40 px-3 py-2 font-mono text-sm text-white outline-none placeholder:text-gray-600 focus:border-redlake"
         />
         {factions.length > 1 && (
@@ -102,57 +103,50 @@ export function JoueursCatalog({ players }: { players: ApiPlayer[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="hologram-border rounded-lg p-8 text-center text-gray-500">
-          Aucun joueur ne correspond à ce filtre.
-        </div>
+        <p className="border-y border-line py-8 text-center text-gray-400">Aucun dossier ne correspond à ce filtre.</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {visible.map((player) => (
-            <Link
-              key={player.id}
-              href={`/joueurs/${encodeURIComponent(identifierOf(player))}`}
-              className="hologram-border block rounded-lg p-5 transition-colors hover:border-redlake/40"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                {player.user.avatarUrl || player.user.minecraftUsername ? (
-                  <PlayerAvatar
-                    avatarUrl={player.user.avatarUrl}
-                    minecraftUsername={player.user.minecraftUsername}
-                    alt={identifierOf(player)}
-                    className="h-12 w-12 rounded-full border border-redlake/30"
-                  />
-                ) : (
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-redlake/30 bg-redlake/10">
-                    <User className="h-6 w-6 text-redlake-glow" />
-                  </div>
-                )}
-                <div>
-                  <h3 className="font-bold text-white">
-                    {[player.rpFirstName, player.rpLastName].filter(Boolean).join(" ") ||
-                      identifierOf(player)}
-                  </h3>
-                  <p className="text-xs text-gray-500">{player.grade}</p>
-                  {(player.rpFirstName || player.rpLastName) && (
-                    <p className="font-mono text-[10px] text-gray-600">
-                      MC : {player.user.minecraftUsername ?? "— (compte non lié)"}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <div className="space-y-1 font-mono text-xs text-gray-600">
-                <p>Faction : <span className="text-gray-400">{player.faction}</span></p>
-                {player.teamName && (
-                  <p>Équipe : <span className="text-gray-400">{player.teamName}</span></p>
-                )}
-                <p>Réputation : <span className="text-gray-400">{player.reputation}/100</span></p>
-                <p className="flex items-center gap-1">
-                  <Award className="h-3 w-3" />
-                  {player.medals.length} médaille(s)
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <table className="w-full border-collapse text-left text-[15px]">
+          <thead className="sticky top-16 z-10 bg-[#07090c]">
+            <tr className="border-b border-line-strong font-mono text-xs text-gray-500">
+              <th className="py-2 pr-4 font-normal">Matricule / nom</th>
+              <th className="py-2 pr-4 font-normal">Grade</th>
+              <th className="hidden py-2 pr-4 font-normal md:table-cell">Organisation</th>
+              <th className="hidden py-2 text-right font-normal sm:table-cell">Réputation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {visible.map((player) => {
+              const name = [player.rpFirstName, player.rpLastName].filter(Boolean).join(" ") || "Sans nom";
+              const foundation = isFoundationFaction(player.faction) && player.matricule;
+              return (
+                <tr key={player.id} className="border-b border-line odd:bg-white/[0.02] hover:bg-white/[0.05]">
+                  <td className="py-2.5 pr-4">
+                    <Link href={`/joueurs/${encodeURIComponent(identifierOf(player))}`} className="group block">
+                      {foundation ? (
+                        <>
+                          <span className="font-mono font-medium tracking-wide text-gray-100 group-hover:text-white">
+                            {player.matricule}
+                          </span>
+                          <span className="ml-3 text-sm text-gray-500">{name}</span>
+                        </>
+                      ) : (
+                        <span className="font-medium text-gray-100 group-hover:text-white">{name}</span>
+                      )}
+                    </Link>
+                  </td>
+                  <td className="py-2.5 pr-4 text-gray-300">{player.grade}</td>
+                  <td className="hidden py-2.5 pr-4 text-gray-400 md:table-cell">
+                    {player.faction}
+                    {player.teamName && <span className="text-gray-500"> · {player.teamName}</span>}
+                  </td>
+                  <td className="hidden py-2.5 text-right font-mono tabular-nums text-gray-400 sm:table-cell">
+                    {player.reputation} / 100
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </>
   );

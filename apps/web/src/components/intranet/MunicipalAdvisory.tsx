@@ -53,7 +53,7 @@ export function MunicipalAdvisory() {
         ))}
       </div>
       <p className="mt-4 font-mono text-xs text-gray-600">
-        Communiqué généré depuis l&apos;état officiel du serveur.
+        Communiqué officiel de la préfecture de RedLakes.
       </p>
     </section>
   );

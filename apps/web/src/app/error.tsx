@@ -22,7 +22,7 @@ export default function Error({
           Cette page n&apos;a pas pu s&apos;afficher
         </h1>
         <p className="mt-5 max-w-xl leading-relaxed text-gray-400">
-          Le serveur a rencontré un problème en préparant cette page. Réessayez : s&apos;il vient de
+          Le terminal n&apos;a pas pu ouvrir ce dossier. Réessayez : s&apos;il vient de
           démarrer, quelques secondes suffisent souvent.
         </p>
         {error.digest && (

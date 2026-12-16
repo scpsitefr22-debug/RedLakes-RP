@@ -1,7 +1,7 @@
 import { API_URL } from "@/lib/api";
 import { ActualitesCatalog } from "@/components/actualites/ActualitesCatalog";
 
-export const metadata = { title: "Actualités" };
+export const metadata = { title: "Bulletin" };
 
 interface ApiNewsArticle {
   id: string;
@@ -30,11 +30,11 @@ export default async function ActualitesPage() {
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8">
         <p className="mb-3 flex items-center gap-2 font-mono text-xs text-gray-500">
-          Fil d&apos;information
+          Bulletin du Site-12
         </p>
-        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Actualités</h1>
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Bulletin</h1>
         <p className="mt-4 max-w-2xl text-gray-400">
-          Ce qui se passe en RP, les nouveaux dossiers SCP et les annonces du serveur.
+          Notes de service, nouveaux confinements et communiqués. Les annonces du réseau REDLAKES, hors RP, sont rangées à part.
         </p>
       </div>
 

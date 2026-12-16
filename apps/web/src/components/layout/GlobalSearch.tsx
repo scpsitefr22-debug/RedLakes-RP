@@ -86,7 +86,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
             <input
               autoFocus
               type="text"
-              placeholder="Rechercher SCP, factions, lore, joueurs..."
+              placeholder="Rechercher une anomalie, une organisation, un dossier…"
               value={query}
               onChange={(e) => handleSearch(e.target.value)}
               className="flex-1 bg-transparent font-mono text-sm text-white outline-none placeholder:text-gray-600"

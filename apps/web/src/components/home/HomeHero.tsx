@@ -44,10 +44,10 @@ export function HomeHero() {
     { label: "Dossiers au registre", value: scps ? scps.length : "…" },
     { label: "Objets Keter", value: keter ?? "…" },
     {
-      label: "Serveur Minecraft",
-      value: status.maintenance ? "Maintenance" : status.serverOpen ? "Ouvert" : "Ouverture prochaine",
+      label: "État du site",
+      value: status.maintenance ? "Travaux en cours" : status.serverOpen ? "Opérationnel" : "Mise en service prochaine",
     },
-    { label: "Recrutement", value: "En jeu uniquement" },
+    { label: "Recrutement", value: "Sur place uniquement" },
   ];
 
   return (
@@ -65,15 +65,15 @@ export function HomeHero() {
             la ville continue de vivre sans rien savoir.
           </p>
           <p className="mt-5 max-w-[52ch] text-[15px] leading-relaxed text-gray-400">
-            Serveur Minecraft Java de jeu de rôle SCP. Chaque membre du personnel y porte un matricule, un
-            grade et une habilitation. Les grades se gagnent en jeu, au mérite, jamais en payant.
+            Chaque membre du personnel y porte un matricule, un grade et une habilitation. On ne monte qu&apos;au
+            mérite, sur rapport de ses supérieurs. Personne n&apos;achète sa place.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/wiki"
               className="bg-[#c4322b] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#d63b33]"
             >
-              Lire l&apos;encyclopédie
+              Consulter le registre
             </Link>
             <a
               href={siteConfig.discordInvite}
@@ -81,7 +81,7 @@ export function HomeHero() {
               rel="noreferrer"
               className="border border-line-strong px-6 py-3.5 text-[15px] font-medium text-gray-200 transition-colors hover:border-gray-400 hover:text-white"
             >
-              Rejoindre le Discord
+              Canal de liaison (Discord)
             </a>
           </div>
         </div>

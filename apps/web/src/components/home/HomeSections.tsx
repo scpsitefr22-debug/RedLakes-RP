@@ -16,7 +16,7 @@ export function PresentationSection() {
           </p>
           <p>
             On y entre comme Classe D, agent de sécurité, chercheur ou médecin. On y monte en grade par ce
-            qu&apos;on fait en jeu. Les dossiers des anomalies, les rapports et les ordres circulent sur ce réseau,
+            qu&apos;on fait sur le terrain. Les dossiers des anomalies, les rapports et les ordres circulent sur ce réseau,
             sous votre matricule.
           </p>
         </div>
