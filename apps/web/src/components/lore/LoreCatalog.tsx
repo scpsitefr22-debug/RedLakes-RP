@@ -29,27 +29,20 @@ export function LoreCatalog() {
         <div className="space-y-12">
           {featured.length > 0 && (
             <section>
-              <h2 className="label-mono mb-4 flex items-center gap-3 text-[11px] text-gray-400">
-                À lire en premier
-                <span className="h-px flex-1 bg-line" aria-hidden />
-              </h2>
-              <div className="grid gap-4 md:grid-cols-2">
+              <h2 className="mb-3 font-mono text-xs font-normal tracking-normal text-gray-400">À lire en premier</h2>
+              <ul className="border-t border-line-strong">
                 {featured.map((section) => (
-                  <Link
-                    key={section.slug}
-                    href={`/lore/${section.slug}`}
-                    className="group relative flex flex-col overflow-hidden border border-line bg-[#0d1117] p-6 transition-colors hover:border-line-strong"
-                  >
-                    <span className="absolute inset-x-0 top-0 h-1 bg-redlake-glow" aria-hidden />
-                    <p className="label-mono text-[10px] text-redlake-glow">{section.categoryLabel}</p>
-                    <h3 className="font-display mt-2 text-3xl font-extrabold uppercase leading-none text-white">{section.title}</h3>
-                    <p className="mt-3 line-clamp-3 flex-1 leading-relaxed text-gray-400">{section.excerpt}</p>
-                    <p className="font-display mt-5 text-sm font-bold uppercase tracking-[0.12em] text-gray-400 transition-colors group-hover:text-white">
-                      Lire →
-                    </p>
-                  </Link>
+                  <li key={section.slug} className="border-b border-line">
+                    <Link href={`/lore/${section.slug}`} className="group flex flex-col gap-1 py-5 sm:flex-row sm:gap-8">
+                      <p className="shrink-0 font-mono text-xs leading-7 text-gray-500 sm:w-44">{section.categoryLabel}</p>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-3xl font-bold leading-none text-[#ece8de] group-hover:text-white">{section.title}</h3>
+                        <p className="mt-2 max-w-[65ch] font-serif text-[1.05rem] leading-relaxed text-[#d6d2c8]">{section.excerpt}</p>
+                      </div>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
 
@@ -58,9 +51,9 @@ export function LoreCatalog() {
             const label = loreCategories[cat as keyof typeof loreCategories] ?? cat;
             return (
               <section key={cat}>
-                <h2 className="mb-4 flex items-end justify-between gap-3 border-b border-line pb-2">
-                  <span className="font-display text-2xl font-bold uppercase text-white">{label}</span>
-                  <span className="label-mono text-[10px] tabular-nums text-gray-500">
+                <h2 className="mb-1 flex items-end justify-between gap-3 border-b border-line-strong pb-2 font-sans tracking-normal">
+                  <span className="text-lg font-semibold text-gray-100">{label}</span>
+                  <span className="font-mono text-xs tabular-nums text-gray-500">
                     {sections.length} article{sections.length > 1 ? "s" : ""}
                   </span>
                 </h2>
@@ -68,9 +61,8 @@ export function LoreCatalog() {
                   {sections.map((section) => (
                     <li key={section.slug} className="border-b border-line/60">
                       <Link href={`/lore/${section.slug}`} className="group flex items-start gap-4 py-4">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-redlake-glow" aria-hidden />
                         <span className="min-w-0 flex-1">
-                          <span className="block font-semibold text-white transition-colors group-hover:text-redlake-glow">
+                          <span className="block font-medium text-gray-100 transition-colors group-hover:text-white">
                             {section.title}
                           </span>
                           <span className="mt-1 line-clamp-2 block text-sm text-gray-400">{section.excerpt}</span>

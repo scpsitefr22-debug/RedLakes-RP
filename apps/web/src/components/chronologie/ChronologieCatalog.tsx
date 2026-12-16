@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { clearanceBadgeClass } from "@/lib/clearance";
 import type { TimelineEvent } from "@/data/timeline";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +48,7 @@ export function ChronologieCatalog({ events }: { events: TimelineEvent[] }) {
 
   return (
     <>
-      <div className="panel-flat mb-10 flex flex-wrap items-center gap-3 p-4">
+      <div className="mb-8 flex flex-wrap items-center gap-3">
         <label className="relative block min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
           <input
@@ -57,7 +56,7 @@ export function ChronologieCatalog({ events }: { events: TimelineEvent[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher une date, un événement…"
             aria-label="Rechercher dans la chronologie"
-            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-redlake-glow"
+            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-gray-400"
           />
         </label>
         <div className="flex flex-wrap gap-2" aria-label="Type d'événement">
@@ -74,7 +73,6 @@ export function ChronologieCatalog({ events }: { events: TimelineEvent[] }) {
                 aria-pressed={activeType === t}
                 className={chip(activeType === t)}
               >
-                <span className="h-2 w-2" style={{ background: TYPE_HEX[t] }} aria-hidden />
                 {TYPE_LABELS[t]} <span className="tabular-nums text-gray-500">{counts.get(t)}</span>
               </button>
             ))}
@@ -82,43 +80,21 @@ export function ChronologieCatalog({ events }: { events: TimelineEvent[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="hologram-border p-8 text-center text-gray-400">Aucun événement ne correspond à ce filtre.</div>
+        <div className="border-y border-line py-8 text-center text-gray-400">Aucun événement ne correspond à ce filtre.</div>
       ) : (
-        <ol className="relative">
-          <span className="absolute bottom-0 left-[7.25rem] top-0 hidden w-px bg-line-strong sm:block" aria-hidden />
-          {visible.map((event) => {
-            const color = TYPE_HEX[event.type];
-            return (
-              <li key={event.id} className="relative grid gap-3 pb-8 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-10">
-                <p
-                  className={cn(
-                    "font-display font-extrabold leading-none tabular-nums text-white sm:pt-4 sm:text-right",
-                    // « 1950-1970 » ou « Aujourd'hui » : plus petit pour tenir dans la colonne.
-                    event.year.length > 4 ? "text-3xl sm:text-xl" : "text-4xl sm:text-[2.6rem]",
-                  )}
-                >
-                  {event.year}
+        <ol className="border-t border-line-strong">
+          {visible.map((event) => (
+            <li key={event.id} className="grid gap-2 border-b border-line py-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10">
+              <p className="font-mono text-2xl tabular-nums leading-none text-[#ece8de]">{event.year}</p>
+              <article className="min-w-0">
+                <p className="font-mono text-xs text-gray-500">
+                  <span style={{ color: TYPE_HEX[event.type] }}>{TYPE_LABELS[event.type]}</span> · Habilitation {event.clearance}
                 </p>
-                <span
-                  className="absolute left-[7.25rem] top-6 hidden h-3 w-3 -translate-x-1/2 rotate-45 border-2 bg-[#07090c] sm:block"
-                  style={{ borderColor: color }}
-                  aria-hidden
-                />
-                <article className="border border-line bg-[#0d1117] p-5" style={{ boxShadow: `inset 3px 0 0 ${color}` }}>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="label-mono text-[10px]" style={{ color }}>
-                      {TYPE_LABELS[event.type]}
-                    </span>
-                    <span className={cn("label-mono ml-auto border px-1.5 py-0.5 text-[9px]", clearanceBadgeClass(event.clearance))}>
-                      Hab. {event.clearance}
-                    </span>
-                  </div>
-                  <h2 className="font-display mt-2 text-2xl font-bold uppercase leading-tight text-white">{event.title}</h2>
-                  <p className="mt-2 leading-relaxed text-gray-400">{event.description}</p>
-                </article>
-              </li>
-            );
-          })}
+                <h2 className="mt-1 font-sans text-lg font-semibold tracking-normal text-gray-100">{event.title}</h2>
+                <p className="mt-1 max-w-[70ch] font-serif text-[1.02rem] leading-relaxed text-[#d6d2c8]">{event.description}</p>
+              </article>
+            </li>
+          ))}
         </ol>
       )}
     </>

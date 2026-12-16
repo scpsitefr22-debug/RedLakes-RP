@@ -54,7 +54,7 @@ export function EvenementsCatalog({ gameEvents }: { gameEvents: ApiGameEvent[] }
 
   return (
     <>
-      <div className="panel-flat mb-8 flex flex-wrap items-center gap-3 p-4">
+      <div className="mb-8 flex flex-wrap items-center gap-3">
         <label className="relative block min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
           <input
@@ -62,7 +62,7 @@ export function EvenementsCatalog({ gameEvents }: { gameEvents: ApiGameEvent[] }
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher un événement…"
             aria-label="Rechercher un événement"
-            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-redlake-glow"
+            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-gray-400"
           />
         </label>
         <div className="flex flex-wrap gap-2" aria-label="Type d'événement">
@@ -71,7 +71,6 @@ export function EvenementsCatalog({ gameEvents }: { gameEvents: ApiGameEvent[] }
           </button>
           {[...types, ...extraTypes].map((t) => (
             <button key={t} type="button" onClick={() => setActiveType(activeType === t ? null : t)} aria-pressed={activeType === t} className={chip(activeType === t)}>
-              <span className="h-2 w-2" style={{ background: eventTypeHex(t) }} aria-hidden />
               {eventTypeLabel(t)} <span className="tabular-nums text-gray-500">{counts.get(t)}</span>
             </button>
           ))}
@@ -79,31 +78,25 @@ export function EvenementsCatalog({ gameEvents }: { gameEvents: ApiGameEvent[] }
       </div>
 
       {visible.length === 0 ? (
-        <div className="hologram-border p-8 text-center text-gray-400">
+        <div className="border-y border-line py-8 text-center text-gray-400">
           {gameEvents.length === 0 ? "Aucun événement disponible pour le moment." : "Aucun événement ne correspond à ce filtre."}
         </div>
       ) : (
-        <ol className="space-y-3">
+        <ol className="border-t border-line-strong">
           {visible.map((event) => {
-            const color = eventTypeHex(event.type);
             const when = dateParts(event.date);
             return (
-              <li key={event.id}>
-                <Link
-                  href={`/evenements/${event.slug}`}
-                  className="group grid grid-cols-[5rem_minmax(0,1fr)] overflow-hidden border border-line bg-[#0d1117] transition-colors hover:border-line-strong sm:grid-cols-[6.5rem_minmax(0,1fr)]"
-                >
-                  <div className="flex flex-col items-center justify-center border-r border-line px-2 py-4 text-center" style={{ background: `${color}14` }}>
-                    <span className="font-display text-4xl font-extrabold leading-none tabular-nums text-white">{when.day}</span>
-                    <span className="label-mono mt-1 text-[10px] text-gray-300">{when.month}</span>
-                    <span className="label-mono text-[10px] text-gray-500">{when.year}</span>
-                  </div>
-                  <div className="min-w-0 p-5" style={{ boxShadow: `inset 3px 0 0 ${color}` }}>
-                    <span className="label-mono text-[10px]" style={{ color }}>
+              <li key={event.id} className="border-b border-line">
+                <Link href={`/evenements/${event.slug}`} className="group grid gap-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10">
+                  <p className="font-mono text-sm tabular-nums text-gray-300">
+                    {when.day} {when.month} {when.year}
+                  </p>
+                  <div className="min-w-0">
+                    <p className="font-mono text-xs" style={{ color: eventTypeHex(event.type) }}>
                       {eventTypeLabel(event.type)}
-                    </span>
-                    <h2 className="font-display mt-1 text-2xl font-bold uppercase leading-tight text-white">{event.title}</h2>
-                    <p className="mt-1 line-clamp-2 text-sm text-gray-400">{event.description}</p>
+                    </p>
+                    <h2 className="mt-1 font-sans text-lg font-semibold tracking-normal text-gray-100 group-hover:text-white">{event.title}</h2>
+                    <p className="mt-1 line-clamp-2 max-w-[70ch] text-[15px] text-gray-400">{event.description}</p>
                   </div>
                 </Link>
               </li>

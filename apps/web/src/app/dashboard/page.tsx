@@ -7,14 +7,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   User,
-  Clock,
   Award,
-  AlertTriangle,
   Package,
   LogOut,
   RefreshCw,
   MessageCircle,
-  CalendarDays,
   Lock,
 } from "lucide-react";
 import { apiFetch, checkApiAvailable } from "@/lib/api";
@@ -23,7 +20,6 @@ import { siteConfig } from "@/config/site";
 import { findGradeMeta } from "@/data/rp-grades";
 import { SITE_SECTION_LABELS, type SiteSection } from "@/lib/grade-access";
 import { getAccessZoneLabel } from "@/lib/grade-labels";
-import { MetricCard } from "@/components/ui/MetricCard";
 import { JargonTooltip } from "@/components/ui/JargonTooltip";
 import { CareerTimeline } from "@/components/dashboard/CareerTimeline";
 import { MissionsWidget } from "@/components/dashboard/MissionsWidget";
@@ -614,13 +610,21 @@ export default function DashboardPage() {
         )}
       </section>
 
-      <div className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-5">
-        <MetricCard icon={Clock} label="Temps de service" value={formatPlaytime(player.playtime)} />
-        <MetricCard icon={CalendarDays} label="Ancienneté" value={formatSeniority(player.seniority)} />
-        <MetricCard icon={User} label="Statut" value={player.grade} />
-        <MetricCard icon={Award} label="Réputation" value={`${player.reputation}/100`} tooltip="reputation" />
-        <MetricCard icon={AlertTriangle} label="Sanctions" value={player.sanctions} tooltip="sanction" />
-      </div>
+      <dl className="mb-8 grid grid-cols-2 border-y border-line-strong sm:grid-cols-4">
+        {[
+          { label: "Temps de service", value: formatPlaytime(player.playtime) },
+          { label: "Ancienneté", value: formatSeniority(player.seniority) },
+          { label: "Réputation", value: `${player.reputation} / 100`, term: "reputation" as const },
+          { label: "Sanctions", value: String(player.sanctions), term: "sanction" as const },
+        ].map((m) => (
+          <div key={m.label} className="border-line px-4 py-3 [&:not(:first-child)]:sm:border-l [&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0">
+            <dt className="flex items-center gap-1 text-xs text-gray-500">
+              {m.label} {m.term && <JargonTooltip term={m.term} />}
+            </dt>
+            <dd className="mt-1 font-mono text-xl tabular-nums text-[#ece8de]">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       <MissionsWidget />
 
