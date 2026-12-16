@@ -17,6 +17,11 @@ export interface FactionRoleEntry {
   siteAccess?: string[];
   pay?: number | null;
   quota?: number | null;
+  /**
+   * Rythme de service (AEGIS) : « permanent » = à plein temps ; « active » =
+   * vie civile en ville, rôle revêtu seulement lors des activations.
+   */
+  rhythm?: "permanent" | "active";
 }
 
 export interface FactionRoleCategory {
@@ -208,58 +213,99 @@ const STATIC_CATALOG: Record<string, FactionRoleCategory[]> = {
     {
       id: "directoire",
       label: "Directoire",
-      summary: "Décisions globales et audits majeurs. Ne se déplace jamais sur site.",
+      summary: "Les têtes pensantes de l'AEGIS. Seuls membres à plein temps et salariés ; ils ne viennent jamais sur site. Ils examinent chaque dossier de recrutement.",
       color: "#c0c0c0",
       roles: [
         {
           name: "Président du Directoire",
-          description: "Autorité suprême AEGIS. Valide les interventions et les rapports classifiés.",
-          missions: ["Décider", "Auditer", "Sanctionner"],
+          description: "Autorité suprême de l'AEGIS. Décide des activations et valide les rapports classifiés.",
+          missions: ["Décider", "Activer", "Sanctionner"],
           clearance: 5,
           siteAccess: ["Vue d'ensemble", "Transmissions classifiées"],
+          rhythm: "permanent",
         },
         {
           name: "Membre du Directoire",
-          description: "Vote et supervision des opérations inter-sites.",
-          missions: ["Superviser", "Conseiller", "Garantir"],
+          description: "Vote les décisions et supervise les opérations entre les sites.",
+          missions: ["Voter", "Superviser", "Garantir"],
           clearance: 5,
           siteAccess: ["Direction", "Transmissions classifiées"],
+          rhythm: "permanent",
+        },
+        {
+          name: "Secrétaire du Directoire",
+          description: "Tient les registres du Directoire et transmet ses ordres d'activation.",
+          missions: ["Tenir les registres", "Transmettre les ordres"],
+          clearance: 4,
+          rhythm: "permanent",
         },
       ],
     },
     {
-      id: "inspecteurs",
-      label: "Inspecteurs",
-      summary: "Visage public d'AEGIS sur le terrain. L'arme principale : le rapport.",
+      id: "inspection",
+      label: "Inspection",
+      summary: "Le visage public de l'AEGIS au Site-12. Activés pour les audits ; le reste du temps, une vie ordinaire en ville.",
       color: "#9ca3af",
       roles: [
         {
+          name: "Inspecteur général",
+          description: "Dirige l'Inspection et mène les audits majeurs du Site-12.",
+          missions: ["Diriger les audits", "Avertir", "Rendre compte au Directoire"],
+          clearance: 4,
+          rhythm: "active",
+        },
+        {
           name: "Inspecteur principal",
-          description: "Mène les audits sur Site-12. Accès zones limitées.",
-          missions: ["Contrôler", "Avertir", "Rédiger rapports"],
+          description: "Mène les audits sur le Site-12. L'arme, c'est le rapport.",
+          missions: ["Contrôler", "Avertir", "Rédiger les rapports"],
           clearance: 4,
           siteAccess: ["Départements", "Matrice d'accès"],
+          rhythm: "active",
         },
         {
           name: "Inspecteur adjoint",
           description: "Assiste les audits et collecte les preuves.",
-          missions: ["Enquêter", "Conseiller"],
+          missions: ["Enquêter", "Collecter les preuves"],
           clearance: 3,
           siteAccess: ["Départements"],
+          rhythm: "active",
+        },
+      ],
+    },
+    {
+      id: "renseignement",
+      label: "Renseignement & analyse",
+      summary: "Travaillent depuis la ville, sous une couverture civile : chiffres, flux d'argent, recoupements.",
+      color: "#8b93a1",
+      roles: [
+        {
+          name: "Chef du renseignement",
+          description: "Coordonne les analystes et le réseau en ville.",
+          missions: ["Coordonner", "Recouper", "Alerter le Directoire"],
+          clearance: 4,
+          rhythm: "active",
         },
         {
           name: "Analyste AEGIS",
-          description: "Traitement des données et corrélation d'incidents.",
+          description: "Traite les données et relie les incidents entre eux.",
           missions: ["Analyser", "Archiver"],
           clearance: 3,
           siteAccess: ["Transmissions restreintes"],
+          rhythm: "active",
+        },
+        {
+          name: "Auditeur financier",
+          description: "Épluche les budgets et les flux d'argent liés à la Fondation, depuis un bureau en ville.",
+          missions: ["Éplucher les budgets", "Suivre l'argent"],
+          clearance: 3,
+          rhythm: "active",
         },
       ],
     },
     {
       id: "cellules",
       label: "Cellules d'application",
-      summary: "Déploiement ponctuel. Jamais permanentes, toujours traumatisantes.",
+      summary: "Dormantes. Réveillées sur ordre du Directoire, jamais permanentes, toujours traumatisantes.",
       color: "#6b7280",
       roles: [
         {
@@ -268,13 +314,44 @@ const STATIC_CATALOG: Record<string, FactionRoleCategory[]> = {
           missions: ["Diriger", "Contenir", "Extraire"],
           clearance: 4,
           siteAccess: ["Sécurité", "Intervention"],
+          rhythm: "active",
         },
         {
           name: "Agent d'application",
-          description: "Exécution terrain sous mandat AEGIS.",
+          description: "Exécute les interventions sous mandat AEGIS.",
           missions: ["Appliquer", "Sécuriser"],
           clearance: 3,
           siteAccess: ["Sécurité"],
+          rhythm: "active",
+        },
+        {
+          name: "Agent dormant",
+          description: "Vit en ville comme n'importe qui. Peut être réveillé à tout moment pour rejoindre une cellule.",
+          missions: ["Mener sa vie", "Répondre à l'activation"],
+          clearance: 2,
+          rhythm: "active",
+        },
+      ],
+    },
+    {
+      id: "reseau",
+      label: "Réseau en ville",
+      summary: "Gardent leur métier en ville et deviennent les yeux et les oreilles de l'AEGIS.",
+      color: "#4b5563",
+      roles: [
+        {
+          name: "Agent de liaison",
+          description: "Fait passer les messages entre le Directoire et les membres en ville, sans attirer l'attention.",
+          missions: ["Transmettre", "Rester discret"],
+          clearance: 3,
+          rhythm: "active",
+        },
+        {
+          name: "Correspondant",
+          description: "Informateur placé en ville (mairie, police, presse) qui rapporte ce qu'il voit.",
+          missions: ["Observer", "Rapporter"],
+          clearance: 2,
+          rhythm: "active",
         },
       ],
     },
@@ -915,6 +992,7 @@ function buildFromLive(factionId: string, live: LiveGradeValues[]): FactionRoleC
           : match?.role.siteAccess,
       pay: grade.pay,
       quota: grade.quota,
+      rhythm: match?.role.rhythm,
     };
     if (!match) {
       others.push(entry);

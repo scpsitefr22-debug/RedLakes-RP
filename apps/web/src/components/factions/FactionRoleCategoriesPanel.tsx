@@ -92,9 +92,15 @@ function RoleCard({
           </Badge>
         )}
         {role.pay != null && (
-          <Badge>{role.pay.toLocaleString("fr-FR")} $/sem.</Badge>
+          <Badge>
+            {role.rhythm === "active"
+              ? `Prime ${role.pay.toLocaleString("fr-FR")} $ / activation`
+              : `${role.pay.toLocaleString("fr-FR")} $/sem.`}
+          </Badge>
         )}
         {role.quota != null && <Badge>Quota {role.quota}</Badge>}
+        {role.rhythm === "permanent" && <Badge>Plein temps</Badge>}
+        {role.rhythm === "active" && <Badge>Vie en ville · payé par son métier</Badge>}
       </div>
 
       {role.missions && role.missions.length > 0 && (

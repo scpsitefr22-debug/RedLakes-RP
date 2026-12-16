@@ -182,7 +182,13 @@ export default async function FactionDetailPage({ params }: Props) {
     factionGrades.length > 0 && { icon: Layers, value: String(factionGrades.length), label: "Grades" },
     // La ville ne connaît pas la Fondation : pas d'habilitation affichée.
     !city && clearance > 0 && { icon: ShieldCheck, value: `Niv. ${clearance}`, label: "Habilitation max." },
-    pay && { icon: Banknote, value: formatPayRange(pay), label: "Salaires / semaine" },
+    // AEGIS : ses membres vivent de leur métier en ville ; hors Directoire,
+    // l'AEGIS ne verse que des primes d'activation.
+    pay && {
+      icon: Banknote,
+      value: formatPayRange(pay),
+      label: faction.slug === "aegis" ? "Salaires et primes" : "Salaires / semaine",
+    },
     faction.departments.length > 1 && { icon: Building2, value: String(faction.departments.length), label: "Départements" },
     relations.length > 0 && { icon: Swords, value: `${allyCount} / ${hostileCount}`, label: "Alliées / Hostiles" },
     (faction.budget ?? 0) > 0 && { icon: Coins, value: formatDollars(faction.budget ?? 0), label: "Budget" },
