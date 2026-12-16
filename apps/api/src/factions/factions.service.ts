@@ -1,3 +1,4 @@
+import { matriculeFromUuid } from '../common/matricule';
 import { Injectable } from '@nestjs/common';
 import {
   ClassifiedDocumentStatus,
@@ -284,9 +285,4 @@ export class FactionsService {
     const factions = await this.prisma.faction.findMany();
     return factions.find((f) => normalizeGradeName(f.name) === key) ?? null;
   }
-}
-
-function matriculeFromUuid(uuid: string | null | undefined): string | null {
-  const clean = (uuid ?? '').replace(/[^a-z0-9]/gi, '').slice(-6).toUpperCase();
-  return clean.length === 6 ? clean : null;
 }

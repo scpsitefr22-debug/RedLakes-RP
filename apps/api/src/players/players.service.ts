@@ -1,3 +1,4 @@
+import { matriculeFromUuid } from '../common/matricule';
 import {
   BadRequestException,
   Injectable,
@@ -181,6 +182,8 @@ export class PlayersService {
           select: {
             minecraftUsername: true,
 
+            minecraftUuid: true,
+
             username: true,
 
             avatarUrl: true,
@@ -197,6 +200,8 @@ export class PlayersService {
 
     return players.map((p) => ({
       id: p.id,
+
+      matricule: matriculeFromUuid(p.user.minecraftUuid),
 
       grade: p.grade,
 
@@ -220,7 +225,13 @@ export class PlayersService {
 
       roleUpdatedAt: p.roleUpdatedAt,
 
-      user: p.user,
+      // Sans l'UUID complet : seul le matricule derive est public.
+      user: {
+        minecraftUsername: p.user.minecraftUsername,
+        username: p.user.username,
+        avatarUrl: p.user.avatarUrl,
+        discordId: p.user.discordId,
+      },
     }));
   }
 
@@ -435,7 +446,7 @@ export class PlayersService {
     const profile = this.formatProfile(player);
     const { discordUsername, minecraftUuid, hasPassword, createdAt, ...publicUser } =
       profile.user;
-    return { ...profile, user: publicUser };
+    return { ...profile, matricule: matriculeFromUuid(minecraftUuid), user: publicUser };
   }
 
   async getDashboard(userId: string) {
