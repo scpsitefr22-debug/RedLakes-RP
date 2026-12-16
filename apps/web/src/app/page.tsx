@@ -1,32 +1,27 @@
 import { SiteIntro } from "@/components/home/SiteIntro";
-import { HeroBanner } from "@/components/home/HeroBanner";
-import { ComingSoonSection } from "@/components/home/ComingSoonSection";
-import { ConceptSection } from "@/components/home/ConceptSection";
-import { NewsSection } from "@/components/home/NewsSection";
+import { HomeHero } from "@/components/home/HomeHero";
+import {
+  PresentationSection,
+  RegistreSection,
+  OrganisationsSection,
+} from "@/components/home/HomeSections";
 import { TransmissionsPreview } from "@/components/home/TransmissionsPreview";
-import { TimelinePreview } from "@/components/home/TimelinePreview";
-import { SCPPreview } from "@/components/home/SCPPreview";
-import { FactionsPreview } from "@/components/home/FactionsPreview";
-import { GradesPreview } from "@/components/home/GradesPreview";
-import { QuickAccess } from "@/components/home/QuickAccess";
-import { RecrutementSection } from "@/components/home/RecrutementSection";
+import { ActualitesSection } from "@/components/home/ActualitesSection";
 
+/**
+ * Accueil mis en page comme un document de la Fondation : sections
+ * numérotées, filets, données réelles. Les candidatures se font en jeu,
+ * donc aucun formulaire ni appel à « postuler » ici.
+ */
 export default function HomePage() {
   return (
     <SiteIntro>
-      <HeroBanner />
-      <div id="ouverture">
-        <ComingSoonSection />
-      </div>
-      <ConceptSection />
-      <NewsSection />
+      <HomeHero />
+      <PresentationSection />
+      <RegistreSection />
+      <OrganisationsSection />
       <TransmissionsPreview />
-      <TimelinePreview />
-      <SCPPreview />
-      <FactionsPreview />
-      <GradesPreview />
-      <RecrutementSection />
-      <QuickAccess />
+      <ActualitesSection />
     </SiteIntro>
   );
 }

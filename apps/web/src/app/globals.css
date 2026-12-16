@@ -44,6 +44,7 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-code);
   --font-display: var(--font-signage);
+  --font-serif: var(--font-reading);
 }
 
 /* Gris de Tailwind éclaircis et teintés acier : sur ce fond très sombre,

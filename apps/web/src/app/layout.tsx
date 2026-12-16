@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { RouteChrome } from "@/components/layout/RouteChrome";
 
@@ -24,6 +24,15 @@ const code = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+// Police à empattements pour la lecture longue (dossiers, présentation) :
+// le site se lit comme un vrai rapport, pas comme une interface.
+const reading = Source_Serif_4({
+  variable: "--font-reading",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: {
     default: "REDLAKES RP — Encyclopédie SCP Officielle",
@@ -42,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${signage.variable} ${body.variable} ${code.variable} h-full antialiased`}
+      className={`${signage.variable} ${body.variable} ${code.variable} ${reading.variable} h-full antialiased`}
     >
       <body className="scanlines crt-noise min-h-full flex flex-col bg-background text-foreground">
         <RouteChrome>{children}</RouteChrome>
