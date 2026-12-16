@@ -32,18 +32,12 @@ import { EditableText } from "@/components/staff/EditableText";
 import { OptionalSection } from "@/components/staff/OptionalSection";
 import {
   Building2,
-  Handshake,
-  Target,
-  Users,
   UserCheck,
   Banknote,
   Coins,
   Swords,
   ShieldCheck,
   Layers,
-  FileLock2,
-  Radio,
-  BookOpen,
 } from "lucide-react";
 import { PlayerAvatar } from "@/components/ui/PlayerAvatar";
 
@@ -205,26 +199,53 @@ export default async function FactionDetailPage({ params }: Props) {
       />
 
       {stats.length > 0 && (
-        // Cases de taille fixe, centrées : un seul chiffre ne s'étire pas sur toute la largeur.
-        <div className="mb-8 flex flex-wrap justify-center gap-3">
+        <dl className="mb-12 grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] border-l border-t border-line">
           {stats.map((stat) => (
-            <div key={stat.label} className="faction-card w-[calc(50%-0.375rem)] p-4 text-center sm:w-44">
-              <stat.icon className="mx-auto mb-2 h-5 w-5 faction-accent" />
-              <p className="whitespace-nowrap text-2xl font-bold text-white">{stat.value}</p>
-              <p className="font-mono text-[10px] uppercase tracking-wide text-gray-400">{stat.label}</p>
+            <div key={stat.label} className="border-b border-r border-line px-4 py-3.5">
+              <dt className="text-xs text-gray-500">{stat.label}</dt>
+              <dd className="mt-1 whitespace-nowrap font-mono text-[15px] text-gray-100">{stat.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       )}
 
-      <div className="prose-redlake space-y-8">
+      <div className="prose-redlake space-y-12">
+        <OptionalSection show={!!faction.description}>
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">Description</h2>
+            <EditableText
+              value={faction.description}
+              endpoint={`/factions/${faction.id}`}
+              field="description"
+              className="font-serif text-[1.075rem] leading-[1.75] text-[#d6d2c8]"
+              multiline
+              markdown
+              placeholder="Cliquer pour ajouter une description…"
+            />
+          </section>
+        </OptionalSection>
+
+        <OptionalSection show={!!faction.history}>
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">Historique</h2>
+            <EditableText
+              value={faction.history}
+              endpoint={`/factions/${faction.id}`}
+              field="history"
+              className="font-serif text-[1.075rem] leading-[1.75] text-[#d6d2c8]"
+              multiline
+              markdown
+              placeholder="Cliquer pour ajouter un historique…"
+            />
+          </section>
+        </OptionalSection>
+
         {roleCategories.length > 0 && (
-          <section className="faction-card p-6">
-            <p className="mb-1 font-mono text-[10px] uppercase tracking-widest text-gray-600">
+          <section className="border-t border-line-strong pt-5">
+            <p className="mb-1 font-mono text-xs text-gray-500">
               Guide pratique — hors RP
             </p>
-            <h2 className="faction-heading mb-2 flex items-center gap-2 text-xl font-bold text-white">
-              <Users className="h-5 w-5 faction-accent" />
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Ce que tu fais dans cette faction
             </h2>
             <p className="mb-6 text-sm text-gray-500">
@@ -241,9 +262,8 @@ export default async function FactionDetailPage({ params }: Props) {
         )}
 
         {events.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <Radio className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Activité récente
             </h2>
             <ul className="space-y-2">
@@ -251,7 +271,7 @@ export default async function FactionDetailPage({ params }: Props) {
                 <li key={e.id}>
                   <Link
                     href={`/evenements/${e.slug}`}
-                    className="flex items-center justify-between gap-3 rounded border border-metal/40 p-3 transition-colors hover:border-redlake/30"
+                    className="flex items-center justify-between gap-3 border-b border-line py-3 transition-colors hover:bg-white/[0.02]"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-white">{e.title}</p>
@@ -272,38 +292,9 @@ export default async function FactionDetailPage({ params }: Props) {
           </section>
         )}
 
-        <OptionalSection show={!!faction.description}>
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 text-xl font-bold text-white">Description</h2>
-            <EditableText
-              value={faction.description}
-              endpoint={`/factions/${faction.id}`}
-              field="description"
-              multiline
-              markdown
-              placeholder="Cliquer pour ajouter une description…"
-            />
-          </section>
-        </OptionalSection>
-
-        <OptionalSection show={!!faction.history}>
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 text-xl font-bold text-white">Historique</h2>
-            <EditableText
-              value={faction.history}
-              endpoint={`/factions/${faction.id}`}
-              field="history"
-              multiline
-              markdown
-              placeholder="Cliquer pour ajouter un historique…"
-            />
-          </section>
-        </OptionalSection>
-
         {faction.objectives.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <Target className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Objectifs
             </h2>
             <ul className="space-y-2">
@@ -317,9 +308,8 @@ export default async function FactionDetailPage({ params }: Props) {
         )}
 
         {relations.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <Handshake className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Relations diplomatiques
             </h2>
             <ul className="flex flex-wrap gap-2">
@@ -342,9 +332,8 @@ export default async function FactionDetailPage({ params }: Props) {
         )}
 
         {faction.departments.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <Building2 className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Départements
             </h2>
             <FactionDepartmentsGrid departments={faction.departments} />
@@ -352,9 +341,8 @@ export default async function FactionDetailPage({ params }: Props) {
         )}
 
         {members.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <UserCheck className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Membres ({members.length})
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -362,7 +350,7 @@ export default async function FactionDetailPage({ params }: Props) {
                 const identifier = m.minecraftUsername ?? m.username;
                 const name = [m.rpFirstName, m.rpLastName].filter(Boolean).join(" ") || identifier || "Agent";
                 const card = (
-                  <div className="flex items-center gap-3 rounded border border-metal/40 p-3 transition-colors hover:border-redlake/30">
+                  <div className="flex items-center gap-3 border-b border-line py-3 transition-colors hover:bg-white/[0.02]">
                     {(m.avatarUrl || m.minecraftUsername) && (
                       <PlayerAvatar
                         avatarUrl={m.avatarUrl}
@@ -390,9 +378,8 @@ export default async function FactionDetailPage({ params }: Props) {
         )}
 
         {documents.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <FileLock2 className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               Documents classifiés
             </h2>
             <div className="space-y-2">
@@ -400,7 +387,7 @@ export default async function FactionDetailPage({ params }: Props) {
                 <Link
                   key={doc.id}
                   href={`/documents/${doc.slug}`}
-                  className="block rounded border border-metal/40 p-3 transition-colors hover:border-redlake/30"
+                  className="block border-b border-line py-3 transition-colors hover:bg-white/[0.02]"
                 >
                   <p className="text-sm font-bold text-white">{doc.title}</p>
                   {doc.excerpt && <p className="line-clamp-1 text-xs text-gray-500">{doc.excerpt}</p>}
@@ -411,9 +398,8 @@ export default async function FactionDetailPage({ params }: Props) {
         )}
 
         {scpObjects.length > 0 && (
-          <section className="faction-card p-6">
-            <h2 className="faction-heading mb-4 flex items-center gap-2 text-xl font-bold text-white">
-              <BookOpen className="h-5 w-5 faction-accent" />
+          <section className="border-t border-line-strong pt-5">
+            <h2 className="mb-4 font-sans text-[15px] font-semibold tracking-normal text-gray-100">
               SCP associés
             </h2>
             <div className="space-y-2">
@@ -421,7 +407,7 @@ export default async function FactionDetailPage({ params }: Props) {
                 <Link
                   key={scp.id}
                   href={`/wiki/${scp.slug}`}
-                  className="flex items-center justify-between gap-3 rounded border border-metal/40 p-3 transition-colors hover:border-redlake/30"
+                  className="flex items-center justify-between gap-3 border-b border-line py-3 transition-colors hover:bg-white/[0.02]"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-white">

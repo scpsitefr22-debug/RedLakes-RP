@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import { type FactionRoleCategory, type FactionRoleEntry } from "@/data/faction-role-catalog";
-import { Badge } from "@/components/ui/Badge";
 import { CLEARANCE_LABELS } from "@/lib/clearance";
 import { missionsHeading } from "@/lib/grade-labels";
-import { Shield, Target, Globe } from "lucide-react";
 
 interface Props {
   /** Construites côté serveur, avec les valeurs en base (grille des accès) pour la Fondation. */
@@ -14,7 +12,7 @@ interface Props {
   accentColor?: string;
 }
 
-export function FactionRoleCategoriesPanel({ categories, accentColor }: Props) {
+export function FactionRoleCategoriesPanel({ categories }: Props) {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? "");
 
   if (!categories.length) {
@@ -26,7 +24,6 @@ export function FactionRoleCategoriesPanel({ categories, accentColor }: Props) {
   }
 
   const active = categories.find((c) => c.id === activeId) ?? categories[0];
-  const accent = accentColor ?? active.color;
 
   return (
     <div className="space-y-6">
@@ -36,16 +33,12 @@ export function FactionRoleCategoriesPanel({ categories, accentColor }: Props) {
             key={cat.id}
             type="button"
             onClick={() => setActiveId(cat.id)}
-            className={`rounded border px-4 py-2 font-mono text-xs transition-all ${
+            aria-pressed={active.id === cat.id}
+            className={`border px-3 py-1.5 text-sm transition-colors ${
               active.id === cat.id
-                ? "border-redlake text-white"
-                : "border-metal/50 text-gray-500 hover:border-metal"
+                ? "border-gray-300 text-white"
+                : "border-line text-gray-400 hover:border-line-strong hover:text-white"
             }`}
-            style={
-              active.id === cat.id
-                ? { borderColor: cat.color, color: cat.color }
-                : undefined
-            }
           >
             {cat.label}
             <span className="ml-1 text-gray-600">({cat.roles.length})</span>
@@ -55,84 +48,57 @@ export function FactionRoleCategoriesPanel({ categories, accentColor }: Props) {
 
       <p className="text-sm text-gray-500">{active.summary}</p>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="border-t border-line-strong">
         {active.roles.map((role) => (
-          <RoleCard key={role.name} role={role} color={active.color} accent={accent} />
+          <RoleCard key={role.name} role={role} />
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
-function RoleCard({
-  role,
-  color,
-  accent,
-}: {
-  role: FactionRoleEntry;
-  color: string;
-  accent: string;
-}) {
+function RoleCard({ role }: { role: FactionRoleEntry }) {
+  const terms: string[] = [];
+  if (role.clearance != null) terms.push(CLEARANCE_LABELS[role.clearance]);
+  if (role.pay != null)
+    terms.push(
+      role.rhythm === "active"
+        ? `Prime ${role.pay.toLocaleString("fr-FR")} $ / activation`
+        : `${role.pay.toLocaleString("fr-FR")} $ / semaine`,
+    );
+  if (role.quota != null) terms.push(`Quota ${role.quota}`);
+  if (role.rhythm === "permanent") terms.push("Plein temps");
+  if (role.rhythm === "active") terms.push("Vie en ville, payé par son métier");
+
   return (
-    <article
-      className="faction-card p-5"
-      style={{ borderLeftColor: color, borderLeftWidth: 3 }}
-    >
-      <div className="mb-2 flex items-start justify-between gap-2">
-        <h3 className="font-bold text-white">{role.name}</h3>
-        <Shield className="h-4 w-4 shrink-0" style={{ color: accent }} />
-      </div>
-
-      <p className="mb-3 text-sm text-gray-500">{role.description}</p>
-
-      <div className="mb-3 flex flex-wrap gap-2">
-        {role.clearance != null && (
-          <Badge variant="classified">
-            {CLEARANCE_LABELS[role.clearance]}
-          </Badge>
-        )}
-        {role.pay != null && (
-          <Badge>
-            {role.rhythm === "active"
-              ? `Prime ${role.pay.toLocaleString("fr-FR")} $ / activation`
-              : `${role.pay.toLocaleString("fr-FR")} $/sem.`}
-          </Badge>
-        )}
-        {role.quota != null && <Badge>Quota {role.quota}</Badge>}
-        {role.rhythm === "permanent" && <Badge>Plein temps</Badge>}
-        {role.rhythm === "active" && <Badge>Vie en ville · payé par son métier</Badge>}
-      </div>
-
-      {role.missions && role.missions.length > 0 && (
-        <div className="mb-2">
-          <p className="mb-1 flex items-center gap-1 font-mono text-xs text-redlake-glow">
-            <Target className="h-3 w-3" /> {missionsHeading(role.missions)}
-          </p>
-          <ul className="space-y-1 text-xs text-gray-500">
-            {role.missions.map((m) => (
-              <li key={m}>▸ {m}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {role.siteAccess && role.siteAccess.length > 0 && (
-        <div className="mt-2">
-          <p className="mb-1 flex items-center gap-1 font-mono text-xs text-gray-600">
-            <Globe className="h-3 w-3" /> Accès site
-          </p>
-          <div className="flex flex-wrap gap-1">
-            {role.siteAccess.map((s) => (
-              <span
-                key={s}
-                className="rounded bg-metal/30 px-2 py-0.5 font-mono text-[10px] text-gray-500"
-              >
-                {s}
-              </span>
-            ))}
+    <li className="flex flex-col gap-3 border-b border-line py-5 md:flex-row md:gap-10">
+      <div className="min-w-0 flex-1">
+        <h3 className="font-sans text-base font-semibold tracking-normal text-gray-100">{role.name}</h3>
+        <p className="mt-1 text-[15px] text-gray-400">{role.description}</p>
+        {role.missions && role.missions.length > 0 && (
+          <div className="mt-3">
+            <p className="font-mono text-xs text-gray-500">{missionsHeading(role.missions)}</p>
+            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-gray-400 marker:text-gray-600">
+              {role.missions.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
           </div>
-        </div>
+        )}
+        {role.siteAccess && role.siteAccess.length > 0 && (
+          <p className="mt-3 text-sm text-gray-500">
+            <span className="font-mono text-xs">Accès site : </span>
+            {role.siteAccess.join(", ")}
+          </p>
+        )}
+      </div>
+      {terms.length > 0 && (
+        <ul className="shrink-0 space-y-1 font-mono text-[13px] text-gray-300 md:w-60 md:text-right">
+          {terms.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       )}
-    </article>
+    </li>
   );
 }

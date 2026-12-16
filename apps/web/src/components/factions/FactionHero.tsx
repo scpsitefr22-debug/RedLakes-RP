@@ -5,7 +5,6 @@ import { motion, type Variants } from "framer-motion";
 import { Badge } from "@/components/ui/Badge";
 import type { FactionTheme } from "@/lib/faction-themes";
 import type { ApiFaction } from "@/lib/faction-api";
-import { cn } from "@/lib/utils";
 import { EditableText } from "@/components/staff/EditableText";
 
 const HERO_VARIANTS: Record<FactionTheme["motion"], Variants> = {
@@ -54,17 +53,13 @@ interface Props {
   roleCategoryCount: number;
 }
 
-export function FactionHero({ faction, theme, icon, totalRoles, roleCategoryCount }: Props) {
+export function FactionHero({ faction, theme, totalRoles, roleCategoryCount }: Props) {
   return (
     <motion.header
       initial="hidden"
       animate="show"
-      variants={HERO_VARIANTS[theme.motion]}
-      className={cn(
-        "faction-card mb-8 p-8",
-        theme.motion === "siren" && "faction-siren-pulse",
-        theme.motion === "ceremonial" && "faction-glow-pulse"
-      )}
+      variants={HERO_VARIANTS.formal}
+      className="faction-card mb-8 p-8"
     >
       <p className="faction-kicker mb-3 text-xs">{theme.kicker}</p>
 
@@ -72,26 +67,17 @@ export function FactionHero({ faction, theme, icon, totalRoles, roleCategoryCoun
         {faction.slug === "aegis" && (
           <img src="/logo-aegis.svg" alt="A.E.G.I.S." className="h-16 w-16 shrink-0" />
         )}
-        <span
-          className={cn(
-            "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border",
-            theme.motion === "flicker" && "faction-neon-flicker"
-          )}
-          style={{ borderColor: theme.colors.primary, color: theme.colors.accent }}
-        >
-          {icon}
-        </span>
         <div>
           <EditableText
             as="h1"
-            className="faction-heading text-4xl font-bold text-white"
+            className="faction-heading text-5xl font-bold normal-case text-white"
             value={faction.name}
             endpoint={`/factions/${faction.id}`}
             field="name"
           />
           <EditableText
             as="p"
-            className="italic text-gray-400"
+            className="mt-1 font-serif text-lg italic text-gray-300"
             value={faction.tagline}
             endpoint={`/factions/${faction.id}`}
             field="tagline"
@@ -102,9 +88,7 @@ export function FactionHero({ faction, theme, icon, totalRoles, roleCategoryCoun
 
       <div className="flex flex-wrap gap-2">
         {faction.playable && (
-          <span className="inline-flex items-center rounded border border-green-400/30 bg-green-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-green-400">
-            Jouable
-          </span>
+          <Badge>Jouable</Badge>
         )}
         {faction.departments.length > 1 && (
           <Badge>

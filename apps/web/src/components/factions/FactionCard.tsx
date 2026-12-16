@@ -2,72 +2,34 @@ import Link from "next/link";
 import { getFactionTheme } from "@/lib/faction-themes";
 import type { ApiFaction } from "@/lib/faction-api";
 import { FactionThemeScope } from "@/components/factions/FactionThemeScope";
-import { cn } from "@/lib/utils";
 
 interface Props {
   faction: ApiFaction;
-  index: number;
   /** Nombre de grades de la faction (réglés dans Grades & accès). */
   gradeCount: number;
 }
 
 /**
- * Carte d'aperçu pour l'index /factions — chaque carte se thématise
- * elle-même (police, texture, couleurs) pour donner un avant-goût de
- * l'identité de la faction avant même le clic.
+ * Ligne du registre /factions : le nom dans la police propre à la faction,
+ * sa devise, et deux chiffres réels. Pas de carte, pas d'icône.
  */
-export function FactionCard({ faction, index, gradeCount }: Props) {
+export function FactionCard({ faction, gradeCount }: Props) {
   const theme = getFactionTheme(faction.slug);
-  const Icon = theme.icon;
 
   return (
-    <FactionThemeScope theme={theme} as="article">
+    <FactionThemeScope theme={theme} as="li" className="border-b border-line">
       <Link
         href={`/factions/${faction.slug}`}
-        className={cn(
-          "faction-card faction-card-reveal group block h-full p-6 transition-transform duration-300 hover:-translate-y-0.5",
-          theme.motion === "siren" && "faction-siren-pulse",
-          theme.motion === "ceremonial" && "faction-glow-pulse"
-        )}
-        style={{
-          animationDelay: `${index * 40}ms`,
-          borderLeftColor: theme.colors.primary,
-          borderLeftWidth: 4,
-        }}
+        className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-8"
       >
-        <p className="faction-kicker mb-2 text-[10px]">{theme.kicker}</p>
-
-        <div className="mb-3 flex items-center gap-3">
-          <Icon
-            className={cn("h-6 w-6 shrink-0", theme.motion === "flicker" && "faction-neon-flicker")}
-            style={{ color: theme.colors.accent }}
-          />
-          <h2 className="faction-heading text-2xl font-bold text-white group-hover:text-[var(--f-accent)]">
-            {faction.name}
-          </h2>
-        </div>
-
-        {faction.tagline && <p className="mb-3 italic text-gray-400">{faction.tagline}</p>}
-        {faction.description && (
-          <p className="line-clamp-3 text-sm text-gray-500">{faction.description}</p>
-        )}
-
-        <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs">
-          {faction.playable && <span className="text-green-400">JOUABLE</span>}
-          {gradeCount > 0 && (
-            <span className="text-gray-400">
-              {gradeCount} grade{gradeCount > 1 ? "s" : ""}
-            </span>
-          )}
-          {faction.memberCount > 0 && (
-            <span className="text-gray-400">
-              {faction.memberCount} membre{faction.memberCount > 1 ? "s" : ""}
-            </span>
-          )}
-          <span className="ml-auto text-gray-500 transition-colors group-hover:text-[var(--f-accent)]">
-            Voir la faction →
-          </span>
-        </div>
+        <span className="faction-heading text-2xl font-semibold text-gray-100 group-hover:text-white sm:w-64 sm:shrink-0">
+          {faction.name}
+        </span>
+        <span className="min-w-0 flex-1 font-serif italic text-gray-400">{faction.tagline}</span>
+        <span className="shrink-0 font-mono text-xs text-gray-500">
+          {gradeCount > 0 ? `${gradeCount} grade${gradeCount > 1 ? "s" : ""}` : ""}
+          {faction.memberCount > 0 ? ` · ${faction.memberCount} membre${faction.memberCount > 1 ? "s" : ""}` : ""}
+        </span>
       </Link>
     </FactionThemeScope>
   );

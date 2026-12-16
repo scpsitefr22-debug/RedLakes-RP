@@ -7,7 +7,7 @@ interface Props {
   children: ReactNode;
   className?: string;
   /** Passe en `<section>`/`<article>` etc. — défaut `div` */
-  as?: "div" | "article" | "section";
+  as?: "div" | "article" | "section" | "li";
 }
 
 /**

@@ -46,48 +46,39 @@ export default async function FactionsPage() {
   ].filter((section) => section.factions.length > 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12">
-      <div className="mb-10">
-        <p className="label-mono mb-3 flex items-center gap-2 text-redlake-glow">
-          <span className="h-px w-8 bg-redlake-glow" aria-hidden />
-          Organisations recensées
-        </p>
-        <h1 className="font-display text-5xl font-extrabold text-white">Factions</h1>
-        <p className="mt-4 max-w-2xl text-gray-400">
-          Toutes les organisations actives sur REDLAKES : gouvernementales, anomales, criminelles
-          et occultes. Le recrutement se fait en jeu.
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10">
+      <p className="border-b border-line pb-3 font-mono text-xs text-gray-500">Registre des organisations · RedLakes</p>
+      <div className="border-b border-line pb-10 pt-8">
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Organisations</h1>
+        <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-[#d6d2c8]">
+          Les institutions de la ville, la Fondation sous la base militaire, et ceux qui rôdent autour. On rejoint
+          une organisation en jeu, jamais par un formulaire.
         </p>
       </div>
 
       {factions.length === 0 ? (
-        <div className="hologram-border p-8 text-center text-gray-400">
-          <p>Catalogue indisponible pour le moment. Réessayez plus tard.</p>
-        </div>
+        <p className="border-b border-line py-8 text-center text-gray-400">
+          Registre indisponible pour le moment. Réessayez plus tard.
+        </p>
       ) : (
-        <div className="space-y-14">
+        <>
           {featured && <FeaturedFaction faction={featured} gradeCount={gradeCount(featured)} />}
 
-          {sections.map((section) => (
-            <section key={section.title}>
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-line pb-3">
-                <h2 className="font-display text-3xl font-extrabold uppercase text-white">
-                  {section.title}
-                </h2>
-                {section.subtitle && <p className="text-sm text-gray-400">{section.subtitle}</p>}
+          {sections.map((section, si) => (
+            <section key={section.title} className="flex flex-col gap-6 border-b border-line py-12 md:flex-row md:gap-12">
+              <div className="shrink-0 font-mono text-[13px] leading-relaxed text-gray-500 md:w-48">
+                <p>§ {si + 2}</p>
+                <h2 className="font-mono text-[13px] font-medium tracking-normal text-gray-200">{section.title}</h2>
+                {section.subtitle && <p className="mt-2 font-sans text-sm text-gray-500">{section.subtitle}</p>}
               </div>
-              <div className="grid gap-6 md:grid-cols-2">
-                {section.factions.map((faction, i) => (
-                  <FactionCard
-                    key={faction.id}
-                    faction={faction}
-                    index={i}
-                    gradeCount={gradeCount(faction)}
-                  />
+              <ul className="min-w-0 flex-1 border-t border-line-strong">
+                {section.factions.map((faction) => (
+                  <FactionCard key={faction.id} faction={faction} gradeCount={gradeCount(faction)} />
                 ))}
-              </div>
+              </ul>
             </section>
           ))}
-        </div>
+        </>
       )}
     </div>
   );
