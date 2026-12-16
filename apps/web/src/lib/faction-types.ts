@@ -46,6 +46,8 @@ export interface ApiFaction {
 
 export interface FactionMember {
   rpFirstName: string | null;
+  /** Matricule RP (Fondation), derive de l'UUID Minecraft par l'API. */
+  matricule?: string | null;
   rpLastName: string | null;
   grade: string;
   minecraftUsername: string | null;

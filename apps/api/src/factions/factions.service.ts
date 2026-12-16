@@ -130,10 +130,15 @@ export class FactionsService {
       orderBy: { seniority: 'asc' },
       include: {
         gradeInfo: { select: { name: true } },
-        user: { select: { minecraftUsername: true, username: true, avatarUrl: true } },
+        user: {
+          select: { minecraftUsername: true, minecraftUuid: true, username: true, avatarUrl: true },
+        },
       },
     });
     return players.map((p) => ({
+      // Matricule RP : 6 derniers caracteres de l'UUID Minecraft (meme regle que le site).
+      // L'UUID complet n'est pas expose.
+      matricule: matriculeFromUuid(p.user.minecraftUuid),
       rpFirstName: p.rpFirstName,
       rpLastName: p.rpLastName,
       grade: p.gradeInfo?.name ?? p.grade,
@@ -279,4 +284,9 @@ export class FactionsService {
     const factions = await this.prisma.faction.findMany();
     return factions.find((f) => normalizeGradeName(f.name) === key) ?? null;
   }
+}
+
+function matriculeFromUuid(uuid: string | null | undefined): string | null {
+  const clean = (uuid ?? '').replace(/[^a-z0-9]/gi, '').slice(-6).toUpperCase();
+  return clean.length === 6 ? clean : null;
 }

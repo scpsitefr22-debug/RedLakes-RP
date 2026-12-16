@@ -164,6 +164,7 @@ export default async function FactionDetailPage({ params }: Props) {
   );
   const city = isCityFaction(faction.slug);
   const totalRoles = roleCategories.reduce((n, c) => n + c.roles.length, 0);
+  const isFoundation = faction.slug === "fondation";
   const documents = allDocuments.filter((d) => d.faction?.slug === faction.slug);
   const allyCount = relations.filter((r) => r.status === "ALLIE").length;
   const hostileCount = relations.filter((r) => r.status === "HOSTILE").length;
@@ -360,8 +361,19 @@ export default async function FactionDetailPage({ params }: Props) {
                       />
                     )}
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-white">{name}</p>
-                      <p className="truncate font-mono text-xs text-gray-500">{m.grade}</p>
+                      {isFoundation && m.matricule ? (
+                        <>
+                          <p className="truncate font-mono text-sm font-medium tracking-wide text-gray-100">{m.matricule}</p>
+                          <p className="truncate text-xs text-gray-500">
+                            {m.grade} · {name}
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="truncate text-sm font-bold text-white">{name}</p>
+                          <p className="truncate font-mono text-xs text-gray-500">{m.grade}</p>
+                        </>
+                      )}
                     </div>
                   </div>
                 );
