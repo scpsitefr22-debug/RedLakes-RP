@@ -19,6 +19,7 @@ import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 import { UpdatePlayerProfileDto } from './dto/update-player-profile.dto';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
+import { SetMatriculeDto } from './dto/set-matricule.dto';
 import { AssignGradeDto } from './dto/assign-grade.dto';
 import { SyncService } from '../sync/sync.service';
 
@@ -210,5 +211,18 @@ export class PlayersController {
     const actorLabel =
       req.user.discordUsername ?? req.user.minecraftUsername ?? 'Staff';
     return this.players.assignGrade(username, dto.gradeId, req.user.id, actorLabel);
+  }
+
+  @Patch(':username/matricule')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRole.STAFF, UserRole.ADMIN)
+  setMatricule(
+    @Req() req: Request & { user: { id: string; minecraftUsername?: string; discordUsername?: string } },
+    @Param('username') username: string,
+    @Body() dto: SetMatriculeDto,
+  ) {
+    const actorLabel =
+      req.user.discordUsername ?? req.user.minecraftUsername ?? 'Staff';
+    return this.players.setMatricule(username, dto.matricule, req.user.id, actorLabel);
   }
 }

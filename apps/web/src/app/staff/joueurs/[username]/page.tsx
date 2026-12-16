@@ -12,6 +12,7 @@ interface PlayerProfile {
   teamName: string | null;
   rpFirstName: string | null;
   rpLastName: string | null;
+  matricule?: string | null;
   sanctions: number;
   gradeInfo: { id: string; name: string } | null;
   user: {
@@ -104,6 +105,10 @@ export default function StaffPlayerPage() {
   const [gradeSaving, setGradeSaving] = useState(false);
   const [gradeMessage, setGradeMessage] = useState("");
 
+  const [matriculeValue, setMatriculeValue] = useState("");
+  const [matriculeSaving, setMatriculeSaving] = useState(false);
+  const [matriculeMessage, setMatriculeMessage] = useState("");
+
   const load = useCallback(async () => {
     try {
       const [prof, { id }] = await Promise.all([
@@ -172,6 +177,28 @@ export default function StaffPlayerPage() {
   };
 
   const gradeUnchanged = !!profile && gradeValue === (profile.gradeInfo?.id ?? "");
+
+  const matriculeTrimmed = matriculeValue.trim().toUpperCase();
+  const matriculeUnchanged = !matriculeTrimmed || matriculeTrimmed === (profile?.matricule ?? "");
+
+  const saveMatricule = async () => {
+    if (matriculeUnchanged) return;
+    setMatriculeSaving(true);
+    setMatriculeMessage("");
+    try {
+      await apiFetch(`/players/${username}/matricule`, {
+        method: "PATCH",
+        body: JSON.stringify({ matricule: matriculeTrimmed }),
+      });
+      setMatriculeMessage(`Matricule enregistré : ${matriculeTrimmed}.`);
+      setMatriculeValue("");
+      await load();
+    } catch (err) {
+      setMatriculeMessage(err instanceof Error ? err.message : "Échec de l'enregistrement du matricule");
+    } finally {
+      setMatriculeSaving(false);
+    }
+  };
 
   const assignGrade = async () => {
     if (!profile || gradeUnchanged || !gradeValue) return;
@@ -398,6 +425,35 @@ export default function StaffPlayerPage() {
             le seul autre chemin aujourd&apos;hui passe par la synchronisation Discord/Minecraft.
           </p>
           {gradeMessage && <p className="mt-2 font-mono text-xs text-gray-500">{gradeMessage}</p>}
+        </section>
+      )}
+
+      {/* Matricule RP — STAFF+ADMIN */}
+      {(viewerRole === "STAFF" || viewerRole === "ADMIN") && (
+        <section className="mb-10 border-t border-line-strong pt-5">
+          <h2 className="mb-2 text-[15px] font-semibold text-gray-100">Matricule</h2>
+          <p className="mb-4 text-sm text-gray-400">
+            Matricule actuel : <span className="font-mono text-white">{profile.matricule ?? "aucun"}</span>. Attribué
+            automatiquement à la création du compte ; à corriger seulement en cas d&apos;erreur.
+          </p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
+            <input
+              className={inputClass}
+              value={matriculeValue}
+              onChange={(e) => setMatriculeValue(e.target.value)}
+              placeholder="Nouveau matricule, ex. S12-0451"
+              maxLength={20}
+              aria-label="Nouveau matricule"
+            />
+            <button
+              onClick={saveMatricule}
+              disabled={matriculeSaving || matriculeUnchanged}
+              className="border border-line-strong px-4 text-sm text-gray-100 hover:border-gray-400 disabled:opacity-50"
+            >
+              Enregistrer
+            </button>
+          </div>
+          {matriculeMessage && <p className="mt-2 font-mono text-xs text-gray-400">{matriculeMessage}</p>}
         </section>
       )}
 

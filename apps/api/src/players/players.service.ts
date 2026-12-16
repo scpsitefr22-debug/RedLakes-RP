@@ -1,6 +1,6 @@
-import { matriculeFromUuid } from '../common/matricule';
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -69,6 +69,8 @@ export class PlayersService {
 
     rpLastName: string | null;
 
+    matricule: string | null;
+
     playtime: number;
 
     reputation: number;
@@ -128,6 +130,8 @@ export class PlayersService {
 
       rpLastName: player.rpLastName,
 
+      matricule: player.matricule,
+
       playtime: player.playtime,
 
       reputation: player.reputation,
@@ -182,8 +186,6 @@ export class PlayersService {
           select: {
             minecraftUsername: true,
 
-            minecraftUuid: true,
-
             username: true,
 
             avatarUrl: true,
@@ -201,7 +203,7 @@ export class PlayersService {
     return players.map((p) => ({
       id: p.id,
 
-      matricule: matriculeFromUuid(p.user.minecraftUuid),
+      matricule: p.matricule,
 
       grade: p.grade,
 
@@ -446,7 +448,7 @@ export class PlayersService {
     const profile = this.formatProfile(player);
     const { discordUsername, minecraftUuid, hasPassword, createdAt, ...publicUser } =
       profile.user;
-    return { ...profile, matricule: matriculeFromUuid(minecraftUuid), user: publicUser };
+    return { ...profile, user: publicUser };
   }
 
   async getDashboard(userId: string) {
@@ -876,6 +878,55 @@ export class PlayersService {
    * Synchronise aussi les champs texte legacy (grade/faction) et factionId
    * pour rester coherent avec tout le code qui lit encore ces chaines.
    */
+  /**
+   * Le staff corrige un matricule. Unique : refuse un matricule deja porte.
+   * Si la valeur suit le format automatique (S12-0451) et depasse le compteur,
+   * le compteur est avance pour qu'aucun nouveau compte ne la recoive aussi.
+   */
+  async setMatricule(
+    username: string,
+    matricule: string,
+    actorId: string,
+    actorLabel: string,
+  ) {
+    const user = await this.prisma.user.findFirst({
+      where: { OR: [{ minecraftUsername: username }, { username }] },
+      select: { activeCharacterId: true },
+    });
+    if (!user?.activeCharacterId) {
+      throw new BadRequestException(`${username} n'a pas de personnage actif`);
+    }
+    const taken = await this.prisma.player.findUnique({
+      where: { matricule },
+      select: { id: true },
+    });
+    if (taken && taken.id !== user.activeCharacterId) {
+      throw new ConflictException(`Le matricule ${matricule} est déjà attribué`);
+    }
+    const previous = await this.prisma.player.findUnique({
+      where: { id: user.activeCharacterId },
+      select: { matricule: true },
+    });
+    const updated = await this.prisma.player.update({
+      where: { id: user.activeCharacterId },
+      data: { matricule },
+    });
+    const auto = /^S12-(\d+)$/.exec(matricule);
+    if (auto) {
+      const n = Number(auto[1]);
+      await this.prisma.$executeRaw`SELECT setval('player_matricule_seq', GREATEST((SELECT last_value FROM player_matricule_seq), ${n}::bigint))`;
+    }
+    await this.audit.log({
+      entityType: PlatformEntityType.PLAYER,
+      entityId: updated.id,
+      action: 'UPDATED',
+      actorId,
+      actorLabel,
+      summary: `Matricule de ${username} : ${previous?.matricule ?? '—'} → ${matricule}`,
+    });
+    return { matricule: updated.matricule };
+  }
+
   async assignGrade(
     username: string,
     gradeId: string,

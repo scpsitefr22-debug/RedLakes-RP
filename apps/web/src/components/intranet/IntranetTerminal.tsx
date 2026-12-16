@@ -27,7 +27,6 @@ import {
   type SiteSection,
 } from "@/lib/grade-access";
 import { getFactionTheme, type FactionTheme } from "@/lib/faction-theme";
-import { matriculeFromUuid } from "@/lib/matricule";
 import { cn } from "@/lib/utils";
 
 type ReportType = "INCIDENT" | "AUTHORIZATION" | "MEMO" | "EQUIPMENT";
@@ -39,7 +38,8 @@ interface PlayerProfile {
   gradeInfo?: { siteSections?: string[]; departmentRef?: { name: string } | null } | null;
   rpFirstName?: string | null;
   rpLastName?: string | null;
-  user: { minecraftUsername: string; minecraftUuid?: string | null; role: string };
+  matricule?: string | null;
+  user: { minecraftUsername: string; role: string };
 }
 
 const REPORT_ICONS: Record<ReportType, typeof FileText> = {
@@ -219,7 +219,7 @@ export function IntranetTerminal() {
   const factionSlug = player.factionInfo?.slug ?? null;
   const theme = getFactionTheme(factionSlug);
   const isFondation = factionSlug === "fondation";
-  const matricule = matriculeFromUuid(player.user.minecraftUuid);
+  const matricule = player.matricule ?? null;
 
   return (
     <div className="space-y-8">

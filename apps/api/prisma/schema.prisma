@@ -143,6 +143,9 @@ model Player {
   missions           Mission[]
   rpFirstName        String?
   rpLastName         String?
+  /// Matricule RP (S12-0001…) : attribué par la base à la création du personnage,
+  /// conservé à la liaison Discord/Minecraft, modifiable par le staff.
+  matricule          String?             @unique @default(dbgenerated("('S12-'::text || lpad((nextval('player_matricule_seq'::regclass))::text, 4, '0'::text))"))
   playtime           Int                 @default(0)
   seniority          DateTime            @default(now())
   reputation         Int                 @default(50)

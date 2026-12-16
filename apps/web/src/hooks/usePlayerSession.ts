@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
-import { matriculeFromUuid, isFoundationFaction } from "@/lib/matricule";
+import { isFoundationFaction } from "@/lib/matricule";
 
 export interface PlayerSession {
   loading: boolean;
@@ -60,7 +60,7 @@ export function usePlayerSession(): PlayerSession {
           const profile = await apiFetch<{
             faction?: string | null;
             clearanceLevel?: number | null;
-            user?: { minecraftUuid?: string | null } | null;
+            matricule?: string | null;
             gradeInfo?: {
               departmentRefId: string | null;
               departmentRef?: { name: string } | null;
@@ -69,7 +69,7 @@ export function usePlayerSession(): PlayerSession {
           departmentId = profile.gradeInfo?.departmentRefId ?? null;
           departmentName = profile.gradeInfo?.departmentRef?.name ?? null;
           if (isFoundationFaction(profile.faction)) {
-            matricule = matriculeFromUuid(profile.user?.minecraftUuid);
+            matricule = profile.matricule ?? null;
             clearanceLevel = profile.clearanceLevel ?? null;
           }
         } catch {

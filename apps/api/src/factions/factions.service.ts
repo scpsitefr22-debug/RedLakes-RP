@@ -1,4 +1,3 @@
-import { matriculeFromUuid } from '../common/matricule';
 import { Injectable } from '@nestjs/common';
 import {
   ClassifiedDocumentStatus,
@@ -132,14 +131,12 @@ export class FactionsService {
       include: {
         gradeInfo: { select: { name: true } },
         user: {
-          select: { minecraftUsername: true, minecraftUuid: true, username: true, avatarUrl: true },
+          select: { minecraftUsername: true, username: true, avatarUrl: true },
         },
       },
     });
     return players.map((p) => ({
-      // Matricule RP : 6 derniers caracteres de l'UUID Minecraft (meme regle que le site).
-      // L'UUID complet n'est pas expose.
-      matricule: matriculeFromUuid(p.user.minecraftUuid),
+      matricule: p.matricule,
       rpFirstName: p.rpFirstName,
       rpLastName: p.rpLastName,
       grade: p.gradeInfo?.name ?? p.grade,

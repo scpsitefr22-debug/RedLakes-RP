@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { matriculeFromUuid } from "@/lib/matricule";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -40,6 +39,7 @@ interface PlayerData {
   teamName?: string | null;
   rpFirstName?: string | null;
   rpLastName?: string | null;
+  matricule?: string | null;
   playtime: number;
   reputation: number;
   sanctions: number;
@@ -49,7 +49,6 @@ interface PlayerData {
   seniority?: string;
   user: {
     minecraftUsername: string;
-    minecraftUuid: string;
     avatarUrl: string;
     role: string;
     discordLinked?: boolean;
@@ -313,7 +312,7 @@ export default function DashboardPage() {
         const displayName = rpName || player.user.discordUsername || player.user.minecraftUsername;
         const level = Math.min(5, Math.max(1, player.clearanceLevel ?? 1));
         const levelColor = ["#9ca3af", "#60a5fa", "#fcd34d", "#fb923c", "#ef4444"][level - 1];
-        const matricule = matriculeFromUuid(player.user.minecraftUuid) ?? "------";
+        const matricule = player.matricule ?? "------";
         const description = player.gradeInfo?.description ?? findGradeMeta(player.grade)?.description;
         const fields = [
           { label: "Grade", value: player.grade, term: "grade" as const },
