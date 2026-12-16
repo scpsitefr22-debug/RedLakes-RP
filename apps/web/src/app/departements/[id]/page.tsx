@@ -81,8 +81,8 @@ export default async function DepartmentDetailPage({ params }: Props) {
 
       {dept.budget != null && (
         <section className="hologram-border mb-6 rounded-lg p-6">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white">
-            <Banknote className="h-4 w-4 text-redlake-glow" />
+          <h2 className="mb-3 flex items-center gap-2 border-b border-line-strong pb-2 text-[15px] font-semibold text-gray-100">
+            <Banknote className="h-4 w-4 text-gray-500" />
             Budget
           </h2>
           <p className="text-2xl font-bold text-white">{dept.budget.toLocaleString("fr-FR")} $</p>
@@ -91,7 +91,7 @@ export default async function DepartmentDetailPage({ params }: Props) {
       )}
 
       <div className="space-y-6">
-        <section className="hologram-border rounded-lg p-6">
+        <section className="border-t border-line-strong pt-6">
           <h2 className="mb-4 text-xl font-bold text-white">Utilités</h2>
           <div className="flex flex-wrap gap-2">
             {dept.utilities.map((u) => (
@@ -103,7 +103,7 @@ export default async function DepartmentDetailPage({ params }: Props) {
         </section>
 
         {dept.teams.length > 0 && (
-          <section className="hologram-border rounded-lg p-6">
+          <section className="border-t border-line-strong pt-6">
             <h2 className="mb-1 text-xl font-bold text-white">Équipes</h2>
             <p className="mb-4 text-xs text-yellow-500/80">
               Les noms d&apos;équipes sont des modèles. En jeu, les directeurs et
@@ -124,7 +124,7 @@ export default async function DepartmentDetailPage({ params }: Props) {
         )}
 
         {dept.grades.length > 0 && (
-          <section className="hologram-border rounded-lg p-6">
+          <section className="border-t border-line-strong pt-6">
             <h2 className="mb-4 text-xl font-bold text-white">Hiérarchie & Effectifs</h2>
             <div className="overflow-x-auto">
               <table className="w-full font-mono text-sm">
@@ -152,7 +152,7 @@ export default async function DepartmentDetailPage({ params }: Props) {
         )}
 
         {staticExtras?.chambers && staticExtras.chambers.length > 0 && (
-          <section className="hologram-border rounded-lg p-6">
+          <section className="border-t border-line-strong pt-6">
             <h2 className="mb-1 text-xl font-bold text-white">Chambres de détention</h2>
             <p className="mb-4 text-xs text-gray-600">
               Emplacements — le nom du SCP assigné est choisi in-game.
@@ -178,7 +178,7 @@ export default async function DepartmentDetailPage({ params }: Props) {
         )}
 
         {staticExtras?.experiences && staticExtras.experiences.length > 0 && (
-          <section className="hologram-border rounded-lg p-6">
+          <section className="border-t border-line-strong pt-6">
             <h2 className="mb-1 text-xl font-bold text-white">Expériences</h2>
             <p className="mb-4 text-xs text-gray-600">
               Le superviseur renomme l&apos;expérience avec le SCP concerné.

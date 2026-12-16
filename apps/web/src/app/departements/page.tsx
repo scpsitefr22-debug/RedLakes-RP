@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Building2 } from "lucide-react";
 import { API_URL } from "@/lib/api";
 
 export const metadata = { title: "Départements" };
@@ -28,62 +27,53 @@ export default async function DepartementsPage() {
   const departments = await getDepartments();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12">
-      <div className="mb-12">
-        <p className="mb-2 font-mono text-xs tracking-widest text-redlake-glow">
-          STRUCTURE SITE-12
-        </p>
-        <h1 className="text-4xl font-bold text-white">Départements</h1>
-        <p className="mt-4 max-w-2xl text-gray-500">
-          Recherche, Sécurité, Médical, Ingénierie, Logistique et Renseignement —
-          chaque département avec effectifs, hiérarchie et missions.
-        </p>
-      </div>
-
-      <div className="mb-8">
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10">
+      <p className="mb-8 border-b border-line pb-3 font-mono text-xs text-gray-500">Structure du Site-12</p>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h1 className="font-display text-6xl font-bold text-[#ece8de]">Départements</h1>
+          <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-[#d6d2c8]">
+            Recherche, sécurité, médical, ingénierie, logistique et renseignement : chaque département avec ses
+            effectifs, sa hiérarchie et ses missions.
+          </p>
+        </div>
         <Link
           href="/departements/site-12"
-          className="inline-flex items-center gap-2 hologram-border rounded-lg px-6 py-4 transition-colors hover:border-redlake/40"
+          className="text-sm font-medium text-gray-200 underline decoration-line-strong underline-offset-4 hover:text-white"
         >
-          <Building2 className="h-5 w-5 text-redlake-glow" />
-          <span className="font-bold text-white">Voir l&apos;organigramme complet Site-12</span>
+          Organigramme complet du Site-12
         </Link>
       </div>
 
       {departments.length === 0 ? (
-        <div className="hologram-border rounded-lg p-8 text-center text-gray-500">
-          Aucun département disponible pour le moment.
-        </div>
+        <p className="border-y border-line py-8 text-center text-gray-400">Aucun département disponible pour le moment.</p>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <ul className="border-t border-line-strong">
           {departments.map((dept) => (
-            <Link
-              key={dept.id}
-              href={`/departements/${dept.slug}`}
-              className="group hologram-border rounded-lg p-6 transition-all hover:border-redlake/40"
-            >
-              <h2 className="mb-2 text-2xl font-bold text-white group-hover:text-redlake-glow">
-                {dept.name}
-              </h2>
-              <p className="mb-3 text-sm text-gray-500">
-                Directeur : {dept.directorGradeName ?? "Non assigné"}
-              </p>
-              <div className="flex flex-wrap gap-1">
-                {(dept.objectives.length ? dept.objectives : dept.utilities).slice(0, 4).map((obj) => (
-                  <span
-                    key={obj}
-                    className="rounded border border-metal/50 px-2 py-0.5 font-mono text-[10px] text-gray-500"
-                  >
-                    {obj}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-3 font-mono text-xs text-gray-600">
-                {dept._count.grades} grades • {dept._count.teams} équipes
-              </p>
-            </Link>
+            <li key={dept.id} className="border-b border-line">
+              <Link
+                href={`/departements/${dept.slug}`}
+                className="group grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-10"
+              >
+                <div className="min-w-0">
+                  <h2 className="font-sans text-lg font-semibold tracking-normal text-gray-100 group-hover:text-white">
+                    {dept.name}
+                  </h2>
+                  {(dept.objectives.length ? dept.objectives : dept.utilities).length > 0 && (
+                    <p className="mt-1 text-[15px] text-gray-400">
+                      {(dept.objectives.length ? dept.objectives : dept.utilities).slice(0, 4).join(" · ")}
+                    </p>
+                  )}
+                </div>
+                <p className="font-mono text-xs leading-6 text-gray-500 sm:text-right">
+                  Direction : {dept.directorGradeName ?? "non assignée"}
+                  <br />
+                  {dept._count.grades} grades · {dept._count.teams} équipes
+                </p>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

@@ -93,24 +93,24 @@ export default async function Site12Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8">
-        <p className="mb-2 font-mono text-xs tracking-widest text-redlake-glow">
+        <p className="mb-2 font-mono text-xs text-gray-500">
           BRANCHE PRINCIPALE REDLAKES
         </p>
-        <h1 className="text-4xl font-bold text-white">Site-12</h1>
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Site-12</h1>
         <p className="mt-4 max-w-3xl text-gray-500">
           Organigramme complet : Conseil Oméga, {departments.length} départements, grades, équipes,
           chambres et matrice d&apos;accès. Source : archives internes Site-12.
         </p>
       </div>
 
-      <div className="mb-10 rounded border border-yellow-400/30 bg-yellow-400/10 px-5 py-4 text-sm text-yellow-300">
+      <div className="mb-10 border-l border-line-strong pl-4 text-sm text-gray-300">
         <p className="font-bold">Noms personnalisables in-game</p>
-        <p className="mt-2 text-yellow-300/80">{site12Meta.note}</p>
+        <p className="mt-2 text-gray-400">{site12Meta.note}</p>
       </div>
 
       {/* Conseil Oméga */}
-      <section className="mb-12 hologram-border rounded-lg p-6">
-        <h2 className="mb-2 text-2xl font-bold text-redlake-glow">Conseil Oméga</h2>
+      <section className="mb-12 border-t border-line-strong pt-6">
+        <h2 className="mb-2 text-2xl font-bold text-gray-100">Conseil Oméga</h2>
         <p className="mb-6 text-sm text-gray-600">
           Budget salarial hebdomadaire total :{" "}
           <span className="font-mono text-white">
@@ -139,7 +139,7 @@ export default async function Site12Page() {
           ))}
         </div>
 
-        <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-gray-500">
+        <h3 className="mb-4 text-[15px] font-semibold text-gray-200">
           Branches Oméga O2 → O5
         </h3>
         <div className="grid gap-3 md:grid-cols-2">
@@ -161,7 +161,7 @@ export default async function Site12Page() {
       {departments.map((dept) => {
         const staticExtras = staticBySlug.get(dept.slug);
         return (
-          <section key={dept.id} className="mb-12 hologram-border rounded-lg p-6">
+          <section key={dept.id} className="mb-12 border-t border-line-strong pt-6">
             <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-xs text-gray-600">Oméga {dept.omegaTier ?? "—"}</p>
@@ -170,7 +170,7 @@ export default async function Site12Page() {
               </div>
               <Link
                 href={`/departements/${dept.slug}`}
-                className="font-mono text-xs text-redlake-glow hover:underline"
+                className="text-sm text-gray-300 underline underline-offset-4 hover:text-white"
               >
                 Voir la fiche →
               </Link>
@@ -178,7 +178,7 @@ export default async function Site12Page() {
 
             {dept.leadership.length > 0 && (
               <div className="mb-6">
-                <h3 className="mb-3 font-mono text-xs uppercase tracking-widest text-gray-600">
+                <h3 className="mb-3 text-[15px] font-semibold text-gray-200">
                   Direction & postes clés
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -196,7 +196,7 @@ export default async function Site12Page() {
 
             {dept.grades.length > 0 && (
               <div className="mb-6">
-                <h3 className="mb-3 font-mono text-xs uppercase tracking-widest text-gray-600">
+                <h3 className="mb-3 text-[15px] font-semibold text-gray-200">
                   Grades & salaires
                 </h3>
                 <div className="overflow-x-auto">
@@ -226,7 +226,7 @@ export default async function Site12Page() {
 
             {dept.teams.length > 0 && (
               <div className="mb-6">
-                <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-gray-600">
+                <h3 className="mb-1 text-[15px] font-semibold text-gray-200">
                   Équipes <span className="text-yellow-500">(noms exemples)</span>
                 </h3>
                 <p className="mb-3 text-xs text-gray-600">
@@ -254,7 +254,7 @@ export default async function Site12Page() {
 
             {staticExtras?.chambers && staticExtras.chambers.length > 0 && (
               <div className="mb-6">
-                <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-gray-600">
+                <h3 className="mb-1 text-[15px] font-semibold text-gray-200">
                   Chambres de détention <span className="text-yellow-500">(emplacements)</span>
                 </h3>
                 <p className="mb-3 text-xs text-gray-600">
@@ -283,7 +283,7 @@ export default async function Site12Page() {
 
             {staticExtras?.experiences && staticExtras.experiences.length > 0 && (
               <div>
-                <h3 className="mb-1 font-mono text-xs uppercase tracking-widest text-gray-600">
+                <h3 className="mb-1 text-[15px] font-semibold text-gray-200">
                   Expériences <span className="text-yellow-500">(noms exemples)</span>
                 </h3>
                 <p className="mb-3 text-xs text-gray-600">
@@ -317,7 +317,7 @@ export default async function Site12Page() {
       })}
 
       {/* Matrice d'accès */}
-      <section className="hologram-border rounded-lg p-6">
+      <section className="border-t border-line-strong pt-6">
         <h2 className="mb-2 text-2xl font-bold text-white">Matrice d&apos;accès</h2>
         <p className="mb-6 text-sm text-gray-500">
           Chaque grade possède des droits Inspecteur sur certaines zones. La

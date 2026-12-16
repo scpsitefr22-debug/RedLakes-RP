@@ -20,11 +20,11 @@ export default async function GradesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8">
-        <p className="mb-2 font-mono text-xs tracking-widest text-redlake-glow">
+        <p className="mb-2 font-mono text-xs text-gray-500">
           ORGANIGRAMME COMPLET
         </p>
-        <h1 className="text-4xl font-bold text-white">Catalogue des grades</h1>
-        <p className="mt-4 text-gray-500">
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Catalogue des grades</h1>
+        <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-[#d6d2c8]">
           {grades.length > 0
             ? `${grades.length} grades référencés sur Site-12`
             : "Organigramme"}{" "}
@@ -34,7 +34,7 @@ export default async function GradesPage() {
       </div>
 
       {grades.length === 0 ? (
-        <div className="hologram-border rounded-lg p-8 text-center text-gray-500">
+        <div className="border-y border-line py-8 text-center text-gray-400">
           <p>Catalogue indisponible pour le moment. Réessayez plus tard.</p>
         </div>
       ) : (

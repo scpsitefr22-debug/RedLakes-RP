@@ -9,15 +9,12 @@ import {
   Send,
   AlertTriangle,
   Wrench,
-  ClipboardList,
-  Terminal,
   Siren,
   Eye,
   Radio,
   Globe,
   Sparkles,
   Skull,
-  MessageCircle,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { MyReportsPanel } from "@/components/intranet/MyReportsPanel";
@@ -30,6 +27,7 @@ import {
   type SiteSection,
 } from "@/lib/grade-access";
 import { getFactionTheme, type FactionTheme } from "@/lib/faction-theme";
+import { matriculeFromUuid } from "@/lib/matricule";
 import { cn } from "@/lib/utils";
 
 type ReportType = "INCIDENT" | "AUTHORIZATION" | "MEMO" | "EQUIPMENT";
@@ -41,7 +39,7 @@ interface PlayerProfile {
   gradeInfo?: { siteSections?: string[]; departmentRef?: { name: string } | null } | null;
   rpFirstName?: string | null;
   rpLastName?: string | null;
-  user: { minecraftUsername: string; role: string };
+  user: { minecraftUsername: string; minecraftUuid?: string | null; role: string };
 }
 
 const REPORT_ICONS: Record<ReportType, typeof FileText> = {
@@ -122,10 +120,10 @@ const SECTION_LINKS: Partial<Record<SiteSection, string>> = {
 };
 
 const SECTION_TITLE =
-  "font-display mb-4 flex items-center gap-2 text-xl font-bold uppercase tracking-wide text-white";
+  "mb-4 flex items-center gap-2 border-b border-line-strong pb-2 text-[15px] font-semibold text-gray-100";
 
 const FIELD =
-  "w-full border border-line bg-black/40 px-3 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600 focus:border-redlake-glow";
+  "w-full border border-line bg-black/40 px-3 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600 focus:border-gray-400";
 
 interface FactionGrade {
   slug: string;
@@ -221,32 +219,36 @@ export function IntranetTerminal() {
   const factionSlug = player.factionInfo?.slug ?? null;
   const theme = getFactionTheme(factionSlug);
   const isFondation = factionSlug === "fondation";
+  const matricule = matriculeFromUuid(player.user.minecraftUuid);
 
   return (
     <div className="space-y-8">
-      <div className="panel-elevated overflow-hidden">
-        <div className="h-1" style={{ background: theme.color }} aria-hidden />
+      <div className="overflow-hidden border border-line-strong bg-surface" style={{ borderTop: `2px solid ${theme.color}` }}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-6 py-2.5">
-          <p className="label-mono flex items-center gap-2 text-[10px]" style={{ color: theme.color }}>
-            <Terminal className="h-3 w-3" />
-            {theme.network}
-          </p>
-          <p className="label-mono text-[10px] text-gray-500">Session ouverte</p>
+          <p className="font-mono text-xs text-gray-400">{theme.network}</p>
+          <p className="font-mono text-xs text-gray-500">Session ouverte</p>
         </div>
         <div className="grid gap-6 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <div className="min-w-0">
-            <h2 className="font-display truncate text-4xl font-extrabold uppercase leading-none text-white">
-              {rpName || player.user.minecraftUsername}
-            </h2>
+            {isFondation && matricule ? (
+              <>
+                <h2 className="font-mono text-4xl font-medium leading-none tracking-wide text-[#ece8de]">{matricule}</h2>
+                <p className="mt-2 truncate text-lg text-gray-300">{rpName || player.user.minecraftUsername}</p>
+              </>
+            ) : (
+              <h2 className="truncate font-display text-4xl font-bold leading-none text-[#ece8de]">
+                {rpName || player.user.minecraftUsername}
+              </h2>
+            )}
             <p className="mt-2 text-gray-300">
               {player.grade} <span className="text-gray-500">— {theme.label}</span>
             </p>
             <p className="mt-2 max-w-md text-sm text-gray-500">{theme.tagline}</p>
           </div>
           {departmentName && (
-            <div className="border-l-2 pl-4" style={{ borderColor: theme.color }}>
-              <p className="label-mono text-[9px] text-gray-500">Département</p>
-              <p className="font-display text-2xl font-bold uppercase leading-tight text-white">
+            <div className="border-l border-line-strong pl-4">
+              <p className="text-xs text-gray-500">Département</p>
+              <p className="text-lg font-semibold leading-tight text-gray-100">
                 {departmentName}
               </p>
             </div>
@@ -255,19 +257,17 @@ export function IntranetTerminal() {
         <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line px-6 py-3">
           <Link
             href="/messagerie"
-            className="font-display inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:text-redlake-glow"
+            className="text-sm font-medium text-gray-200 underline decoration-line-strong underline-offset-4 transition-colors hover:text-white"
           >
-            <MessageCircle className="h-4 w-4" style={{ color: theme.color }} />
-            Ouvrir la messagerie →
+            Ouvrir la messagerie
           </Link>
           <ManageFactionLink />
         </div>
       </div>
 
       {isFondation && (
-        <section className="hologram-border p-6">
+        <section>
           <h3 className={SECTION_TITLE}>
-            <Shield className="h-5 w-5 text-redlake-glow" />
             Secteurs accessibles
             <span className="label-mono ml-auto text-[10px] font-normal text-gray-500">
               {sections.length} ouverts
@@ -285,9 +285,8 @@ export function IntranetTerminal() {
                   <Link
                     key={s}
                     href={href}
-                    className={cn(chip, "transition-colors hover:border-redlake-glow hover:text-white")}
+                    className={cn(chip, "transition-colors hover:border-line-strong hover:text-white")}
                   >
-                    <span className="h-1.5 w-1.5 bg-redlake-glow" aria-hidden />
                     {label}
                     <span className="text-gray-500" aria-hidden>→</span>
                   </Link>
@@ -295,7 +294,6 @@ export function IntranetTerminal() {
               }
               return (
                 <span key={s} className={chip}>
-                  <span className="h-1.5 w-1.5 bg-redlake-glow" aria-hidden />
                   {label}
                 </span>
               );
@@ -310,7 +308,7 @@ export function IntranetTerminal() {
       )}
 
       {!isFondation && factionGrades.length > 0 && (
-        <section className="hologram-border p-6">
+        <section>
           <h3 className={SECTION_TITLE}>
             <Shield className="h-5 w-5" style={{ color: theme.color }} />
             Hiérarchie — {theme.label}
@@ -357,9 +355,8 @@ export function IntranetTerminal() {
       {factionSlug && <FactionLog color={theme.color} />}
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <section className="hologram-border p-6">
+        <section>
           <h3 className={SECTION_TITLE}>
-            <Send className="h-5 w-5 text-redlake-glow" />
             Déposer un rapport RP
           </h3>
           <p className="mb-4 text-sm text-gray-400">
@@ -427,9 +424,8 @@ export function IntranetTerminal() {
           </form>
         </section>
 
-        <section className="hologram-border p-6">
+        <section>
           <h3 className={SECTION_TITLE}>
-            <ClipboardList className="h-5 w-5 text-redlake-glow" />
             Mes rapports
           </h3>
           <MyReportsPanel refreshKey={reportsRefresh} />

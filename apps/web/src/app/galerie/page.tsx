@@ -62,10 +62,10 @@ export default function GaleriePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <div className="mb-8">
-        <p className="mb-2 font-mono text-xs tracking-widest text-redlake-glow">
+        <p className="mb-2 font-mono text-xs text-gray-500">
           ARCHIVES VISUELLES
         </p>
-        <h1 className="text-4xl font-bold text-white">Galerie</h1>
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Galerie</h1>
       </div>
 
       <div className="mb-8 flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export default function GaleriePage() {
             onClick={() => setFilter(f)}
             className={`rounded border px-4 py-1 font-mono text-xs capitalize transition-colors ${
               filter === f
-                ? "border-redlake bg-redlake/20 text-redlake-glow"
+                ? "border-white/60 bg-white/10 text-white"
                 : "border-metal text-gray-500 hover:text-white"
             }`}
           >
@@ -85,7 +85,7 @@ export default function GaleriePage() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="hologram-border rounded-lg p-8 text-center text-gray-500">
+        <div className="border-y border-line py-8 text-center text-gray-400">
           Aucune image dans cette catégorie pour le moment.
         </div>
       ) : (
@@ -106,7 +106,7 @@ export default function GaleriePage() {
                     className="object-cover opacity-80 transition-opacity group-hover:opacity-100"
                   />
                 ) : (
-                  <ImageIcon className="h-12 w-12 text-gray-700 group-hover:text-redlake-glow" />
+                  <ImageIcon className="h-12 w-12 text-gray-700 group-hover:text-gray-500" />
                 )}
               </div>
               <div className="p-4">

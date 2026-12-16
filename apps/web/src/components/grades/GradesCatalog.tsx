@@ -42,16 +42,16 @@ export function GradesCatalog({ grades }: { grades: ApiGrade[] }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un grade..."
-            className="w-full rounded border border-metal bg-black py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-redlake"
+            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-gray-400"
           />
         </div>
         <div className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setBranch("all")}
-            className={`rounded border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+            className={`border px-3 py-1.5 text-sm transition-colors ${
               branch === "all"
-                ? "border-redlake bg-redlake/10 text-redlake-glow"
+                ? "border-white/60 bg-white/10 text-white"
                 : "border-metal text-gray-500 hover:border-redlake/40"
             }`}
           >
@@ -62,9 +62,9 @@ export function GradesCatalog({ grades }: { grades: ApiGrade[] }) {
               type="button"
               key={b}
               onClick={() => setBranch(b)}
-              className={`rounded border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+              className={`border px-3 py-1.5 text-sm transition-colors ${
                 branch === b
-                  ? "border-redlake bg-redlake/10 text-redlake-glow"
+                  ? "border-white/60 bg-white/10 text-white"
                   : "border-metal text-gray-500 hover:border-redlake/40"
               }`}
             >
@@ -75,41 +75,43 @@ export function GradesCatalog({ grades }: { grades: ApiGrade[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="hologram-border rounded-lg p-8 text-center text-gray-500">
+        <div className="border-y border-line py-8 text-center text-gray-400">
           <p>Aucun grade ne correspond à cette recherche.</p>
         </div>
       ) : (
         <div className="space-y-10">
           {BRANCH_ORDER.filter((b) => grouped.has(b)).map((b) => (
             <section key={b}>
-              <h2 className="mb-4 flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-redlake-glow">
+              <h2 className="mb-1 flex items-baseline gap-2 font-sans text-lg font-semibold tracking-normal text-gray-100">
                 {BRANCH_LABELS[b] ?? b}
-                <span className="text-gray-600">({grouped.get(b)!.length})</span>
+                <span className="font-mono text-xs font-normal text-gray-500">{grouped.get(b)!.length} grades</span>
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {grouped.get(b)!.map((grade) => (
-                  <Link
-                    key={grade.id}
-                    href={`/grades/${grade.slug}`}
-                    className="hologram-border block rounded-lg p-4 transition-colors hover:border-redlake/40"
-                  >
-                    <div className="mb-2 flex items-start justify-between gap-2">
-                      <h3 className="font-bold text-white">{grade.name}</h3>
-                    </div>
-                    {grade.departmentRef && (
-                      <p className="mb-1 text-xs text-gray-500">
-                        {grade.departmentRef.name}
-                      </p>
-                    )}
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-gray-600">
-                      {grade.pay != null && (
-                        <span>{grade.pay.toLocaleString("fr-FR")} $/sem.</span>
-                      )}
-                      {grade.quota != null && <span>Quota : {grade.quota}</span>}
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              <table className="w-full border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-line-strong font-mono text-xs text-gray-500">
+                    <th className="py-2 pr-4 font-normal">Grade</th>
+                    <th className="hidden py-2 pr-4 font-normal sm:table-cell">Département</th>
+                    <th className="py-2 pr-4 text-right font-normal">Paie / sem.</th>
+                    <th className="hidden py-2 text-right font-normal md:table-cell">Quota</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {grouped.get(b)!.map((grade) => (
+                    <tr key={grade.id} className="border-b border-line odd:bg-white/[0.02] hover:bg-white/[0.05]">
+                      <td className="py-2.5 pr-4">
+                        <Link href={`/grades/${grade.slug}`} className="font-medium text-gray-100 hover:text-white hover:underline">
+                          {grade.name}
+                        </Link>
+                      </td>
+                      <td className="hidden py-2.5 pr-4 text-gray-400 sm:table-cell">{grade.departmentRef?.name ?? "—"}</td>
+                      <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-gray-300">
+                        {grade.pay != null ? `${grade.pay.toLocaleString("fr-FR")} $` : "—"}
+                      </td>
+                      <td className="hidden py-2.5 text-right font-mono tabular-nums text-gray-400 md:table-cell">{grade.quota ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </section>
           ))}
         </div>
