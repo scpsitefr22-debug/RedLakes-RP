@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Shield, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 const COLUMNS = [
@@ -33,28 +33,20 @@ const COLUMNS = [
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-line bg-[#05070a]">
-      <div className="hazard-stripes h-1 opacity-80" aria-hidden />
       <div className="mx-auto max-w-[1440px] px-6 py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center border border-redlake/60 bg-redlake/10">
-                <Shield className="h-4 w-4 text-redlake-glow" />
-              </span>
-              <span className="font-display text-2xl font-bold uppercase tracking-[0.08em] text-white">
-                Redlakes RP
-              </span>
-            </div>
+            <p className="mb-4 font-display text-2xl font-bold tracking-[0.06em] text-[#ece8de]">REDLAKES RP</p>
             <p className="max-w-sm text-sm leading-relaxed text-gray-400">
-              Sécuriser. Contenir. Protéger. L&apos;encyclopédie officielle du serveur SCP / DarkRP
-              du Site-12.
+              Serveur Minecraft Java de jeu de rôle SCP. Le Site-12, sous une base militaire de
+              RedLakes. Univers SCP sous licence CC BY-SA 3.0.
             </p>
             {siteConfig.discordInvite && (
               <a
                 href={siteConfig.discordInvite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 border border-[#5865F2]/50 bg-[#5865F2]/10 px-4 py-2 text-sm text-[#c3c8ff] transition-colors hover:border-[#5865F2] hover:bg-[#5865F2]/20 hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 border border-line-strong px-4 py-2 text-sm text-gray-200 transition-colors hover:border-gray-400 hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 {siteConfig.discordLabel}
@@ -63,7 +55,7 @@ export function Footer() {
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h4 className="label-mono mb-4 text-redlake-glow">{col.title}</h4>
+              <h4 className="mb-4 font-mono text-xs text-gray-500">{col.title}</h4>
               <ul className="space-y-2.5 text-sm">
                 {col.links.map((link) => (
                   <li key={link.href}>
@@ -77,10 +69,8 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <p className="label-mono text-[10px] text-gray-600">
-            © 2026 Redlakes RP — Site-12 // Classification : interne
-          </p>
-          <p className="label-mono text-[10px] text-gray-600">SCP RP × DarkRP × univers original</p>
+          <p className="font-mono text-xs text-gray-600">© 2026 REDLAKES RP</p>
+          <p className="font-mono text-xs text-gray-600">Réf. S12-PUB</p>
         </div>
       </div>
     </footer>

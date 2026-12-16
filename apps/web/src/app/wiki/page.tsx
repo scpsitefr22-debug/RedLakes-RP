@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { classHex, type SCPClass } from "@/data/scp";
+import { type SCPClass } from "@/data/scp";
 import { API_URL } from "@/lib/api";
 import { WikiCatalog } from "@/components/wiki/WikiCatalog";
 import { RecentlyViewed } from "@/components/wiki/RecentlyViewed";
@@ -52,34 +52,35 @@ export default async function WikiPage() {
 
   const keter = scpObjects.filter((s) => s.class === "Keter").length;
   const stats = [
-    { label: "Dossiers", value: scpObjects.length, color: "#e6eaf0" },
-    { label: "Classe Keter", value: keter, color: classHex.Keter },
+    { label: "Dossiers au registre", value: scpObjects.length },
+    { label: "Classe Keter", value: keter },
   ].filter((s) => s.value > 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p className="label-mono mb-3 flex items-center gap-2 text-redlake-glow">
-            <span className="h-px w-8 bg-redlake-glow" aria-hidden />
-            Base de données des anomalies
-          </p>
-          <h1 className="font-display text-5xl font-extrabold text-white">Wiki SCP</h1>
-          <p className="mt-4 text-gray-400">
-            Objets, entités et phénomènes confinés. Chaque fiche contient l&apos;historique, les
-            protocoles, les journaux d&apos;incidents et les addendums.
-          </p>
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10">
+      <div className="mb-10 border-b border-line pb-8">
+        <p className="border-b border-line pb-3 font-mono text-xs text-gray-500">
+          Fondation SCP · Site-12 · Archives des anomalies
+        </p>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <h1 className="font-display text-6xl font-bold text-[#ece8de]">Registre des anomalies</h1>
+            <p className="mt-4 font-serif text-lg leading-relaxed text-[#d6d2c8]">
+              Objets, entités et phénomènes confinés au Site-12. Chaque dossier contient les procédures de
+              confinement, l&apos;historique, les journaux d&apos;incidents et les addendums.
+            </p>
+          </div>
+          {stats.length > 0 && (
+            <dl className="font-mono text-sm">
+              {stats.map((s) => (
+                <div key={s.label} className="flex justify-between gap-10 border-b border-line py-1.5">
+                  <dt className="font-sans text-gray-400">{s.label}</dt>
+                  <dd className="text-gray-100">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-        {stats.length > 0 && (
-          <dl className="flex gap-8">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse border-l-2 pl-4" style={{ borderColor: s.color }}>
-                <dt className="label-mono mt-1 text-[10px] text-gray-400">{s.label}</dt>
-                <dd className="font-display text-5xl font-extrabold leading-none tabular-nums text-white">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
       </div>
 
       <RecentlyViewed />

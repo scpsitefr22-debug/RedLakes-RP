@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
+import { matriculeFromUuid, isFoundationFaction } from "@/lib/matricule";
 
 export interface PlayerSession {
   loading: boolean;
@@ -12,6 +13,9 @@ export interface PlayerSession {
   displayName: string | null;
   role: string | null;
   discordLinked: boolean;
+  /** Matricule affiché (membres de la Fondation uniquement), sinon null. */
+  matricule: string | null;
+  clearanceLevel: number | null;
 }
 
 const GUEST_STATE: PlayerSession = {
@@ -23,6 +27,8 @@ const GUEST_STATE: PlayerSession = {
   displayName: null,
   role: null,
   discordLinked: false,
+  matricule: null,
+  clearanceLevel: null,
 };
 
 export function usePlayerSession(): PlayerSession {
@@ -48,8 +54,13 @@ export function usePlayerSession(): PlayerSession {
 
         let departmentId: string | null = null;
         let departmentName: string | null = null;
+        let matricule: string | null = null;
+        let clearanceLevel: number | null = null;
         try {
           const profile = await apiFetch<{
+            faction?: string | null;
+            clearanceLevel?: number | null;
+            user?: { minecraftUuid?: string | null } | null;
             gradeInfo?: {
               departmentRefId: string | null;
               departmentRef?: { name: string } | null;
@@ -57,6 +68,10 @@ export function usePlayerSession(): PlayerSession {
           }>("/players/me");
           departmentId = profile.gradeInfo?.departmentRefId ?? null;
           departmentName = profile.gradeInfo?.departmentRef?.name ?? null;
+          if (isFoundationFaction(profile.faction)) {
+            matricule = matriculeFromUuid(profile.user?.minecraftUuid);
+            clearanceLevel = profile.clearanceLevel ?? null;
+          }
         } catch {
           /* pas de fiche joueur — accès public uniquement */
         }
@@ -70,6 +85,8 @@ export function usePlayerSession(): PlayerSession {
           displayName: auth.user.displayName,
           role: auth.user.role,
           discordLinked: auth.user.discordLinked,
+          matricule,
+          clearanceLevel,
         });
       } catch {
         setState({ ...GUEST_STATE, loading: false });

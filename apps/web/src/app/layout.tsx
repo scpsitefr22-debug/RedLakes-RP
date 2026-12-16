@@ -53,7 +53,7 @@ export default function RootLayout({
       lang="fr"
       className={`${signage.variable} ${body.variable} ${code.variable} ${reading.variable} h-full antialiased`}
     >
-      <body className="scanlines crt-noise min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <RouteChrome>{children}</RouteChrome>
       </body>
     </html>

@@ -1,17 +1,12 @@
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { classColors, SCPClass } from "@/data/scp";
-import { cn, formatDate } from "@/lib/utils";
-import { AlertTriangle, FlaskConical, FileText, ChevronRight, FileLock2, Radio } from "lucide-react";
+import { classHex, SCPClass } from "@/data/scp";
+import { formatDate } from "@/lib/utils";
 import { API_URL } from "@/lib/api";
-import { ThreatGauge } from "@/components/wiki/ThreatGauge";
-import { ClassificationStamp } from "@/components/wiki/ClassificationStamp";
 import { ScpAccessDenied } from "@/components/wiki/ScpAccessDenied";
 import { ClassifiedPlaceholder } from "@/components/wiki/ClassifiedPlaceholder";
-import { DeclassificationOverlay } from "@/components/wiki/DeclassificationOverlay";
 import { RecordScpView } from "@/components/wiki/RecordScpView";
-import { DangerComparison } from "@/components/wiki/DangerComparison";
 import { OfficialReportView } from "@/components/wiki/OfficialReportView";
 import { DiscordMarkdown } from "@/components/ui/DiscordMarkdown";
 import { EditableText } from "@/components/staff/EditableText";
@@ -53,20 +48,6 @@ type ScpFetchResult =
   | { status: "denied" }
   | { status: "not-found" };
 
-async function getThreatPercentile(currentSlug: string, currentLevel: number): Promise<number | null> {
-  try {
-    const res = await fetch(`${API_URL}/scp`, { cache: "no-store" });
-    if (!res.ok) return null;
-    const list: { slug: string; threatLevel: number }[] = await res.json();
-    const others = list.filter((s) => s.slug !== currentSlug);
-    if (others.length === 0) return null;
-    const lowerOrEqual = others.filter((s) => s.threatLevel <= currentLevel).length;
-    return Math.round((lowerOrEqual / others.length) * 100);
-  } catch {
-    return null;
-  }
-}
-
 async function getScpObject(slug: string): Promise<ScpFetchResult> {
   const cookieStore = await cookies();
   const token = cookieStore.get("redlakes_token")?.value;
@@ -104,65 +85,135 @@ export default async function SCPDetailPage({ params }: Props) {
   if (result.status === "denied") return <ScpAccessDenied />;
 
   const scp = result.scp;
-  const percentile = await getThreatPercentile(scp.number.toLowerCase(), scp.threatLevel);
-
   const ref = scp.number.toLowerCase();
-  const classText = classColors[scp.class].split(" ")[0];
+  const classColor = classHex[scp.class] ?? "#cdd4dd";
   const restricted = scp.restrictedDepartmentIds.length > 0;
-  const sectionTitle = "mb-4 flex items-center gap-2 text-2xl font-bold uppercase tracking-[0.03em] text-white";
+  const h2 = "mb-3 font-sans text-[15px] font-semibold tracking-normal text-gray-100";
+  const facts: { label: string; value: React.ReactNode }[] = [
+    { label: "Classe", value: <span style={{ color: classColor }}>{scp.class}</span> },
+    { label: "Menace", value: `${scp.threatLevel} sur 5` },
+    { label: "Personnel affecté", value: scp.personnelAssigned != null ? `${scp.personnelAssigned} agents` : "—" },
+    { label: "Coût de confinement", value: scp.containmentCost ?? "—" },
+    { label: "Brèches recensées", value: scp.breachCount ?? "—" },
+    { label: "Diffusion", value: restricted ? "Restreinte (département)" : "Interne" },
+  ];
+  let n = 0;
+  const num = () => ++n;
 
   return (
-    <div className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6">
-      <DeclassificationOverlay number={scp.number} />
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10">
       <RecordScpView slug={ref} number={scp.number} name={scp.name} scpClass={scp.class} />
-      <nav className="label-mono mb-5 flex items-center gap-1.5 text-[10px] text-gray-500">
-        <Link href="/wiki" className="hover:text-white">
-          Encyclopédie
-        </Link>
-        <ChevronRight className="h-3 w-3" />
-        <Link href="/wiki" className="hover:text-white">
-          Wiki SCP
-        </Link>
-        <ChevronRight className="h-3 w-3" />
-        <span className="text-gray-300">{scp.number}</span>
-      </nav>
 
-      {/* En-tête du dossier */}
-      <header className="relative overflow-hidden border border-line bg-[#0b0f15]">
-        <div className="hazard-stripes h-1.5" aria-hidden />
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-2.5">
-          <p className="label-mono text-[10px] text-gray-500">Fondation SCP — Dossier d&apos;objet — Site-12</p>
-          <p className={cn("label-mono text-[10px]", restricted ? "text-redlake-glow" : "text-gray-500")}>
-            {restricted ? "Accès restreint — département" : "Diffusion interne"}
-          </p>
-        </div>
-        <div className="relative px-6 pb-8 pt-7 sm:px-8">
-          <ClassificationStamp scpClass={scp.class} restricted={restricted} />
-          <p className="font-display text-6xl font-extrabold leading-none text-redlake-glow sm:text-7xl">
+      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-line pb-3 font-mono text-xs text-gray-500">
+        <nav aria-label="Fil d'Ariane">
+          <Link href="/wiki" className="hover:text-white">
+            Encyclopédie
+          </Link>{" "}
+          / {scp.number}
+        </nav>
+        <span>Fondation SCP · Site-12 · Archives des anomalies</span>
+      </div>
+
+      <header className="flex flex-wrap items-end justify-between gap-6 pb-8 pt-10">
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-sm text-gray-400">Objet n°</p>
+          <p className="mt-1 font-display text-[clamp(3.75rem,15vw,6.5rem)] font-bold leading-[0.9] text-[#ece8de]">
             {scp.number}
           </p>
           <EditableText
             as="h1"
-            className="font-display mt-3 max-w-[85%] text-4xl font-bold text-white sm:text-5xl"
+            className="mt-3 font-serif text-[1.75rem] font-normal italic normal-case leading-snug text-[#d6d2c8]"
             value={scp.name}
             endpoint={`/scp/${scp.id}`}
             field="name"
           />
-          <EditableText
-            value={scp.description}
-            endpoint={`/scp/${scp.id}`}
-            field="description"
-            multiline
-            markdown
-            className="mt-4 max-w-3xl text-lg leading-relaxed text-gray-300"
-            scpRefsSlug={ref}
-          />
+        </div>
+        <div
+          className="-rotate-[4deg] select-none border-2 px-5 py-2 font-display text-3xl font-bold tracking-[0.12em]"
+          style={{ borderColor: classColor, color: classColor }}
+        >
+          {scp.class.toUpperCase()}
         </div>
       </header>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        {/* Rapport */}
-        <div className="min-w-0 space-y-8">
+      <dl className="mb-14 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] border-l border-t border-line">
+        {facts.map((f) => (
+          <div key={f.label} className="border-b border-r border-line px-4 py-3.5">
+            <dt className="text-xs text-gray-500">{f.label}</dt>
+            <dd className="mt-1 font-mono text-[15px] text-gray-100">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
+        <article className="prose-redlake min-w-0 flex-1 space-y-10 font-serif text-[1.075rem] leading-[1.75] text-[#d6d2c8]">
+          <section>
+            <h2 className={h2}>§ {num()} — Procédures de confinement spéciales</h2>
+            <EditableText value={scp.containment} endpoint={`/scp/${scp.id}`} field="containment" multiline markdown scpRefsSlug={ref} />
+          </section>
+
+          <section>
+            <h2 className={h2}>§ {num()} — Description</h2>
+            <EditableText value={scp.description} endpoint={`/scp/${scp.id}`} field="description" multiline markdown scpRefsSlug={ref} />
+          </section>
+
+          <section>
+            <h2 className={h2}>§ {num()} — Historique</h2>
+            <EditableText value={scp.history} endpoint={`/scp/${scp.id}`} field="history" multiline markdown scpRefsSlug={ref} />
+          </section>
+
+          {(scp.incidents.length > 0 || scp.tests.length > 0) && (
+            <section>
+              <h2 className={h2}>§ {num()} — Journal des incidents et des tests</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse font-sans text-[15px] leading-relaxed">
+                  <thead>
+                    <tr className="border-y border-line-strong text-left font-mono text-xs text-gray-500">
+                      <th className="w-28 px-3 py-2.5 font-medium">Date</th>
+                      <th className="w-24 px-3 py-2.5 font-medium">Type</th>
+                      <th className="px-3 py-2.5 font-medium">Compte rendu</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ...scp.incidents.map((i) => ({ date: i.date, kind: "Incident", text: i.summary, by: null as string | null })),
+                      ...scp.tests.map((t) => ({ date: t.date, kind: "Test", text: t.result, by: t.researcher })),
+                    ]
+                      .sort((a, b) => a.date.localeCompare(b.date))
+                      .map((row, i) => (
+                        <tr key={`${row.kind}-${row.date}-${i}`} className="border-b border-line align-top">
+                          <td className="whitespace-nowrap px-3 py-3 font-mono text-gray-400">{formatDate(row.date)}</td>
+                          <td className={row.kind === "Incident" ? "px-3 py-3 text-[#ef5b52]" : "px-3 py-3 text-gray-400"}>
+                            {row.kind}
+                          </td>
+                          <td className="px-3 py-3 text-gray-300">
+                            <DiscordMarkdown text={row.text} scpRefsSlug={ref} />
+                            {row.by && <p className="mt-1 text-sm text-gray-500">— {row.by}</p>}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {scp.addendums.map((add, i) => (
+            <section key={i}>
+              <h2 className={h2}>
+                Addendum {scp.number.replace("SCP-", "")}-{i + 1}
+              </h2>
+              <blockquote className="border border-line bg-surface px-6 py-5 italic">
+                {add.redacted ? (
+                  <ClassifiedPlaceholder />
+                ) : (
+                  <DiscordMarkdown text={add.content!} scpRefsSlug={ref} />
+                )}
+                <footer className="mt-3 font-mono text-[13px] not-italic text-gray-500">— {add.author}</footer>
+              </blockquote>
+            </section>
+          ))}
+
           <OfficialReportView
             number={scp.number}
             scpClass={scp.class}
@@ -171,158 +222,55 @@ export default async function SCPDetailPage({ params }: Props) {
             history={scp.history}
             addendums={scp.addendums}
           />
+        </article>
 
-          <div className="prose-redlake space-y-8">
-            <section className="hologram-border p-6 sm:p-7">
-              <h2 className={sectionTitle}>
-                <AlertTriangle className="h-5 w-5 text-redlake-glow" />
-                Protocole de confinement
-              </h2>
-              <EditableText
-                value={scp.containment}
-                endpoint={`/scp/${scp.id}`}
-                field="containment"
-                multiline
-                markdown
-                scpRefsSlug={ref}
-              />
-            </section>
-
-            <section className="hologram-border p-6 sm:p-7">
-              <h2 className={sectionTitle}>Historique</h2>
-              <EditableText
-                value={scp.history}
-                endpoint={`/scp/${scp.id}`}
-                field="history"
-                multiline
-                markdown
-                scpRefsSlug={ref}
-              />
-            </section>
-
-            {scp.incidents.length > 0 && (
-              <section className="hologram-border p-6 sm:p-7">
-                <h2 className={sectionTitle}>
-                  <FileText className="h-5 w-5 text-redlake-glow" />
-                  Journal des incidents
-                </h2>
-                <ol className="space-y-4">
-                  {scp.incidents.map((inc) => (
-                    <li key={inc.date} className="border-l-2 border-redlake-glow/50 pl-4">
-                      <p className="label-mono text-[10px] text-redlake-glow">{formatDate(inc.date)}</p>
-                      <DiscordMarkdown text={inc.summary} className="mt-1 text-gray-300" scpRefsSlug={ref} />
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            {scp.tests.length > 0 && (
-              <section className="hologram-border p-6 sm:p-7">
-                <h2 className={sectionTitle}>
-                  <FlaskConical className="h-5 w-5 text-redlake-glow" />
-                  Journal des tests
-                </h2>
-                <div className="space-y-3">
-                  {scp.tests.map((test) => (
-                    <div key={test.date} className="border border-line bg-black/30 p-4">
-                      <p className="label-mono text-[10px] text-gray-500">
-                        {formatDate(test.date)} — {test.researcher}
-                      </p>
-                      <DiscordMarkdown text={test.result} className="mt-1 text-gray-300" scpRefsSlug={ref} />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {scp.addendums.length > 0 && (
-              <section className="hologram-border p-6 sm:p-7">
-                <h2 className={sectionTitle}>Addendums</h2>
-                <div className="space-y-4">
-                  {scp.addendums.map((add, i) => (
-                    <div key={i} className="border-l-2 border-hazard/50 pl-4">
-                      <p className="label-mono text-[10px] text-hazard">{add.author}</p>
-                      {add.redacted ? (
-                        <ClassifiedPlaceholder />
-                      ) : (
-                        <DiscordMarkdown text={add.content!} className="mt-1 text-gray-300" scpRefsSlug={ref} />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        </div>
-
-        {/* Fiche signalétique */}
-        <aside className="order-first space-y-6 lg:sticky lg:top-28 lg:order-none lg:self-start">
-          <div className="hologram-border p-5">
-            <p className="label-mono text-[10px] text-gray-500">Classe d&apos;objet</p>
-            <p className={cn("font-display mt-1 text-5xl font-extrabold uppercase leading-none", classText)}>
-              {scp.class}
+        <aside className="space-y-8 lg:w-72 lg:shrink-0">
+          <div className="border-t border-line-strong pt-3 text-sm">
+            <p className="mb-2 font-mono text-xs text-gray-200">Circulation du dossier</p>
+            <p className="flex justify-between gap-3 py-1 text-gray-400">
+              <span>Habilitation</span>
+              <span className="font-mono text-gray-200">{restricted ? "Département" : "Interne"}</span>
             </p>
-            <div className="mt-5 border-t border-line pt-4">
-              <ThreatGauge level={scp.threatLevel} scpClass={scp.class} />
-              {percentile !== null && <DangerComparison percentile={percentile} level={scp.threatLevel} />}
-            </div>
+            <p className="flex justify-between gap-3 py-1 text-gray-400">
+              <span>Documents liés</span>
+              <span className="font-mono text-gray-200">{scp.linkedDocuments.length || "aucun"}</span>
+            </p>
+            <p className="flex justify-between gap-3 py-1 text-gray-400">
+              <span>Événements liés</span>
+              <span className="font-mono text-gray-200">{scp.linkedEvents.length || "aucun"}</span>
+            </p>
           </div>
-
-          <dl className="hologram-border grid grid-cols-1 divide-y divide-line p-5">
-            {[
-              { label: "Coût de confinement", value: scp.containmentCost },
-              { label: "Personnel affecté", value: scp.personnelAssigned },
-              { label: "Brèches recensées", value: scp.breachCount },
-            ].map((row) => (
-              <div key={row.label} className="py-3 first:pt-0 last:pb-0">
-                <dt className="label-mono text-[10px] text-gray-500">{row.label}</dt>
-                <dd className="font-display mt-1 text-2xl font-bold tabular-nums text-white">{row.value ?? "—"}</dd>
-              </div>
-            ))}
-          </dl>
 
           {scp.linkedDocuments.length > 0 && (
-            <div className="hologram-border p-5">
-              <h2 className="label-mono mb-3 flex items-center gap-2 text-redlake-glow">
-                <FileLock2 className="h-3.5 w-3.5" />
-                Documents classifiés liés
-              </h2>
-              <div className="space-y-2">
+            <div className="border-t border-line-strong pt-3">
+              <p className="mb-2 font-mono text-xs text-gray-200">Documents classifiés liés</p>
+              <ul className="divide-y divide-line">
                 {scp.linkedDocuments.map((doc) => (
-                  <Link
-                    key={doc.id}
-                    href={`/documents/${doc.slug}`}
-                    className="block border border-line p-3 transition-colors hover:border-line-strong"
-                  >
-                    <p className="text-sm font-semibold text-white">{doc.title}</p>
-                    {doc.excerpt && <p className="line-clamp-2 text-xs text-gray-500">{doc.excerpt}</p>}
-                  </Link>
+                  <li key={doc.id}>
+                    <Link href={`/documents/${doc.slug}`} className="block py-2.5 text-sm text-gray-200 hover:text-white">
+                      {doc.title}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
 
           {scp.linkedEvents.length > 0 && (
-            <div className="hologram-border p-5">
-              <h2 className="label-mono mb-3 flex items-center gap-2 text-redlake-glow">
-                <Radio className="h-3.5 w-3.5" />
-                Événements liés
-              </h2>
-              <div className="space-y-2">
+            <div className="border-t border-line-strong pt-3">
+              <p className="mb-2 font-mono text-xs text-gray-200">Événements liés</p>
+              <ul className="divide-y divide-line">
                 {scp.linkedEvents.map((event) => (
-                  <Link
-                    key={event.id}
-                    href={`/evenements/${event.slug}`}
-                    className="block border border-line p-3 transition-colors hover:border-line-strong"
-                  >
-                    <p className="text-sm font-semibold text-white">{event.title}</p>
-                    <p className="label-mono mt-1 text-[9px] text-gray-500">
-                      {EVENT_TYPE_LABELS[event.type] ?? event.type} — {new Date(event.date).toLocaleDateString("fr-FR")}
-                    </p>
-                  </Link>
+                  <li key={event.id}>
+                    <Link href={`/evenements/${event.slug}`} className="block py-2.5 text-sm text-gray-200 hover:text-white">
+                      {event.title}
+                      <span className="mt-0.5 block font-mono text-xs text-gray-500">
+                        {EVENT_TYPE_LABELS[event.type] ?? event.type} · {new Date(event.date).toLocaleDateString("fr-FR")}
+                      </span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )}
         </aside>

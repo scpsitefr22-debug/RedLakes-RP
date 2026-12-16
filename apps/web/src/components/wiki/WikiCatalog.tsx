@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { classHex, type SCPClass } from "@/data/scp";
-import { ThreatBars } from "@/components/wiki/ThreatBars";
-import { TerminalSearch } from "@/components/wiki/TerminalSearch";
 import { cn } from "@/lib/utils";
 
 interface ApiScpObject {
@@ -71,9 +69,8 @@ export function WikiCatalog({ scpObjects }: { scpObjects: ApiScpObject[] }) {
 
   return (
     <>
-      <div className="panel-flat mb-6 space-y-4 p-4">
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
-          <TerminalSearch />
+      <div className="mb-6 space-y-4">
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
           <label className="relative block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
             <input
@@ -81,14 +78,14 @@ export function WikiCatalog({ scpObjects }: { scpObjects: ApiScpObject[] }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filtrer par numéro, nom ou description…"
               aria-label="Filtrer les dossiers"
-              className="w-full border border-line bg-black/40 py-2.5 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-redlake-glow"
+              className="w-full border border-line bg-black/40 py-2.5 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-gray-400"
             />
           </label>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortMode)}
             aria-label="Trier les dossiers"
-            className="border border-line bg-black/40 px-3 py-2.5 text-sm text-gray-200 outline-none focus:border-redlake-glow"
+            className="border border-line bg-black/40 px-3 py-2.5 text-sm text-gray-200 outline-none focus:border-gray-400"
           >
             {(Object.entries(SORT_LABELS) as [SortMode, string][]).map(([value, label]) => (
               <option key={value} value={value}>
@@ -110,7 +107,6 @@ export function WikiCatalog({ scpObjects }: { scpObjects: ApiScpObject[] }) {
               aria-pressed={activeClass === c}
               className={chip(activeClass === c)}
             >
-              <span className="h-2 w-2" style={{ background: classHex[c] }} aria-hidden />
               {c} <span className="tabular-nums text-gray-500">{counts.get(c)}</span>
             </button>
           ))}
@@ -118,53 +114,44 @@ export function WikiCatalog({ scpObjects }: { scpObjects: ApiScpObject[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="hologram-border p-8 text-center text-gray-400">
+        <p className="border-y border-line py-8 text-center text-gray-400">
           {query.trim() ? "Aucun objet ne correspond à ce filtre." : "Aucun objet dans cette classe pour le moment."}
-        </div>
+        </p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {visible.map((scp) => {
-            const color = classHex[scp.class] ?? "#e6eaf0";
-            return (
-              <Link
-                key={scp.id}
-                href={`/wiki/${scp.slug}`}
-                className="group relative flex flex-col overflow-hidden border border-line bg-[#0d1117] transition-colors hover:border-line-strong"
-              >
-                <span className="h-1" style={{ background: color }} aria-hidden />
-                <span
-                  className="font-display pointer-events-none absolute -right-1 top-2 select-none text-7xl font-extrabold leading-none text-transparent"
-                  style={{ WebkitTextStroke: `1px ${color}33` }}
-                  aria-hidden
-                >
-                  {scp.number.replace(/^SCP-/i, "")}
-                </span>
-                <div className="relative flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="label-mono border px-1.5 py-0.5 text-[10px]" style={{ color, borderColor: `${color}66` }}>
-                      {scp.class}
-                    </span>
-                  </div>
-                  <p className="font-display mt-3 text-3xl font-extrabold uppercase leading-none text-white">{scp.number}</p>
-                  <h2 className="font-display mt-1 text-lg font-bold uppercase tracking-wide text-gray-200 transition-colors group-hover:text-white">
-                    {scp.name}
-                  </h2>
-                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-400">{plain(scp.description)}</p>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-3">
-                    <span className="flex items-center gap-2">
-                      <span className="label-mono text-[9px] text-gray-500">Menace</span>
-                      <ThreatBars level={scp.threatLevel} scpClass={scp.class} />
-                    </span>
-                    {scp.personnelAssigned != null && (
-                      <span className="label-mono text-[10px] tabular-nums text-gray-500">
-                        {scp.personnelAssigned} agent{scp.personnelAssigned > 1 ? "s" : ""}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div>
+          <table className="w-full border-collapse text-[15px]">
+            <thead className="sticky top-16 z-10 bg-background">
+              <tr className="border-y border-line-strong text-left font-mono text-xs text-gray-500">
+                <th className="px-3 py-2.5 font-medium">Objet</th>
+                <th className="px-3 py-2.5 font-medium">Désignation</th>
+                <th className="px-3 py-2.5 font-medium">Classe</th>
+                <th className="hidden px-3 py-2.5 font-medium sm:table-cell">Menace</th>
+                <th className="hidden px-3 py-2.5 text-right font-medium md:table-cell">Personnel</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((scp, i) => (
+                <tr key={scp.id} className={cn("border-b border-line align-top", i % 2 && "bg-white/[0.02]")}>
+                  <td className="whitespace-nowrap px-3 py-3 font-mono text-gray-300">{scp.number}</td>
+                  <td className="px-3 py-3">
+                    <Link href={`/wiki/${scp.slug}`} className="font-medium text-gray-100 hover:text-white hover:underline">
+                      {scp.name}
+                    </Link>
+                    <p className="mt-0.5 hidden max-w-[70ch] truncate text-sm text-gray-500 lg:block">{plain(scp.description)}</p>
+                  </td>
+                  <td className="px-3 py-3" style={{ color: classHex[scp.class] ?? "#cdd4dd" }}>
+                    {scp.class}
+                  </td>
+                  <td className="hidden whitespace-nowrap px-3 py-3 font-mono text-gray-400 sm:table-cell">
+                    {scp.threatLevel} / 5
+                  </td>
+                  <td className="hidden whitespace-nowrap px-3 py-3 text-right font-mono text-gray-400 md:table-cell">
+                    {scp.personnelAssigned ?? "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </>

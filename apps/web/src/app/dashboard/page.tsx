@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { matriculeFromUuid } from "@/lib/matricule";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -324,7 +325,7 @@ export default function DashboardPage() {
         const displayName = rpName || player.user.discordUsername || player.user.minecraftUsername;
         const level = Math.min(5, Math.max(1, player.clearanceLevel ?? 1));
         const levelColor = ["#9ca3af", "#60a5fa", "#fcd34d", "#fb923c", "#ef4444"][level - 1];
-        const matricule = (player.user.minecraftUuid ?? "").replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase() || "------";
+        const matricule = matriculeFromUuid(player.user.minecraftUuid) ?? "------";
         const description = player.gradeInfo?.description ?? findGradeMeta(player.grade)?.description;
         const fields = [
           { label: "Grade", value: player.grade, term: "grade" as const },

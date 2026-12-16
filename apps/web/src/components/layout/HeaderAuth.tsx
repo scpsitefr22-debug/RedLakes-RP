@@ -9,7 +9,7 @@ import { NotificationBell } from "@/components/platform/NotificationBell";
 
 export function HeaderAuth() {
   const router = useRouter();
-  const { loading, authenticated, displayName, username, role } = usePlayerSession();
+  const { loading, authenticated, displayName, username, role, matricule, clearanceLevel } = usePlayerSession();
   const isStaff = role === "STAFF" || role === "ADMIN";
 
   const logout = async () => {
@@ -47,26 +47,30 @@ export function HeaderAuth() {
     <div className="hidden items-center gap-2 sm:flex">
       <Link
         href="/dashboard"
-        className="flex h-9 max-w-[150px] items-center gap-2 border border-line bg-white/[0.03] px-3 text-xs text-gray-200 transition-colors hover:border-line-strong hover:text-white"
-        title="Dossier agent"
+        className="flex h-9 max-w-[190px] items-center gap-2 border border-line px-3 font-mono text-[13px] text-gray-200 transition-colors hover:border-line-strong hover:text-white"
+        title={matricule ? `Dossier personnel — ${displayName ?? username ?? ""}` : "Mon espace"}
       >
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />
-        <span className="truncate font-mono">
-          {displayName ?? username ?? "Agent"}
-        </span>
+        {matricule ? (
+          <>
+            <span>{matricule}</span>
+            {clearanceLevel != null && <span className="text-gray-500">· Niv. {clearanceLevel}</span>}
+          </>
+        ) : (
+          <span className="truncate">{displayName ?? username ?? "Mon espace"}</span>
+        )}
       </Link>
       <Link
         href="/intranet"
         className="flex h-9 w-9 items-center justify-center border border-line text-gray-400 transition-colors hover:border-line-strong hover:text-white"
-        title="Intranet Site-12"
+        title="Intranet Site-12" aria-label="Intranet Site-12"
       >
         <Terminal className="h-4 w-4" />
       </Link>
       {isStaff && (
         <Link
           href="/staff"
-          className="flex h-9 w-9 items-center justify-center border border-redlake/50 bg-redlake/15 text-redlake-glow transition-colors hover:bg-redlake/30"
-          title="Tableau de bord staff"
+          className="flex h-9 w-9 items-center justify-center border border-line text-gray-400 transition-colors hover:border-line-strong hover:text-white"
+          title="Tableau de bord staff" aria-label="Tableau de bord staff"
         >
           <Lock className="h-4 w-4" />
         </Link>
@@ -76,7 +80,7 @@ export function HeaderAuth() {
         type="button"
         onClick={logout}
         className="flex h-9 w-9 items-center justify-center border border-line text-gray-500 transition-colors hover:border-line-strong hover:text-white"
-        title="Déconnexion"
+        title="Déconnexion" aria-label="Déconnexion"
       >
         <LogOut className="h-4 w-4" />
       </button>
