@@ -3,8 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { categoryHex, categoryLabels } from "@/data/news";
-import { NewsCategory } from "@/components/actualites/NewsCategory";
+import { categoryLabels } from "@/data/news";
 import { cn, formatDate } from "@/lib/utils";
 
 interface ApiNewsArticle {
@@ -59,8 +58,8 @@ export function ActualitesCatalog({ newsArticles }: { newsArticles: ApiNewsArtic
 
   const tab = (active: boolean) =>
     cn(
-      "font-display border-b-2 px-3 py-2 text-sm font-bold uppercase tracking-[0.1em] transition-colors",
-      active ? "border-redlake-glow text-white" : "border-transparent text-gray-500 hover:text-gray-200",
+      "border-b px-3 py-2 text-sm font-medium transition-colors",
+      active ? "border-gray-200 text-white" : "border-transparent text-gray-500 hover:text-gray-200",
     );
   const chip = (active: boolean) =>
     cn(
@@ -101,7 +100,7 @@ export function ActualitesCatalog({ newsArticles }: { newsArticles: ApiNewsArtic
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher un article…"
             aria-label="Rechercher un article"
-            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-redlake-glow"
+            className="w-full border border-line bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-gray-400"
           />
         </label>
       </div>
@@ -118,7 +117,6 @@ export function ActualitesCatalog({ newsArticles }: { newsArticles: ApiNewsArtic
             aria-pressed={activeCategory === c}
             className={chip(activeCategory === c)}
           >
-            <span className="h-2 w-2" style={{ background: categoryHex[c] ?? "#9ca3af" }} aria-hidden />
             {categoryLabels[c as keyof typeof categoryLabels] ?? c}
             <span className="tabular-nums text-gray-500">{counts.get(c)}</span>
           </button>
@@ -126,55 +124,48 @@ export function ActualitesCatalog({ newsArticles }: { newsArticles: ApiNewsArtic
       </div>
 
       {visible.length === 0 ? (
-        <div className="hologram-border p-8 text-center text-gray-400">
+        <p className="border-y border-line py-8 text-center text-gray-400">
           {newsArticles.length === 0 ? "Aucun article disponible pour le moment." : "Aucun article ne correspond à ce filtre."}
-        </div>
+        </p>
       ) : (
-        <div className="space-y-6">
+        <div>
           {lead && (
-            <Link
-              href={`/actualites/${lead.slug}`}
-              className="group relative block overflow-hidden border border-line bg-[#0d1117] p-6 transition-colors hover:border-line-strong sm:p-8"
-              style={{ boxShadow: `inset 4px 0 0 ${categoryHex[lead.category] ?? "#e5392f"}` }}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="label-mono bg-redlake-glow px-1.5 py-0.5 text-[10px] text-white">À la une</span>
-                <NewsCategory category={lead.category} />
-                <time className="label-mono text-[10px] text-gray-500" dateTime={lead.date}>
-                  {formatDate(lead.date)}
-                </time>
-              </div>
-              <h2 className="font-display mt-4 max-w-3xl text-4xl font-extrabold uppercase leading-[0.95] text-white sm:text-5xl">
+            <Link href={`/actualites/${lead.slug}`} className="group block border-y border-line-strong py-8">
+              <p className="font-mono text-xs text-gray-500">
+                À la une · <time dateTime={lead.date}>{formatDate(lead.date)}</time> ·{" "}
+                {categoryLabels[lead.category as keyof typeof categoryLabels] ?? lead.category}
+              </p>
+              <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1] text-[#ece8de] group-hover:text-white sm:text-5xl">
                 {lead.title}
               </h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-300">{lead.excerpt}</p>
-              <p className="font-display mt-6 text-sm font-bold uppercase tracking-[0.12em] text-redlake-glow transition-colors group-hover:text-white">
-                Lire l&apos;article →
-              </p>
+              <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-[#d6d2c8]">{lead.excerpt}</p>
             </Link>
           )}
 
           {rest.length > 0 && (
-            <div className="grid gap-4 md:grid-cols-2">
+            <ul>
               {rest.map((article) => (
-                <Link
-                  key={article.id}
-                  href={`/actualites/${article.slug}`}
-                  className="group flex flex-col border border-line bg-[#0d1117] p-5 transition-colors hover:border-line-strong"
-                  style={{ boxShadow: `inset 3px 0 0 ${categoryHex[article.category] ?? "#9ca3af"}` }}
-                >
-                  <div className="flex flex-wrap items-center gap-3">
-                    <NewsCategory category={article.category} />
-                    <time className="label-mono text-[10px] text-gray-500" dateTime={article.date}>
-                      {formatDate(article.date)}
-                    </time>
-                  </div>
-                  <h2 className="font-display mt-3 text-2xl font-bold uppercase leading-tight text-white">{article.title}</h2>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-400">{article.excerpt}</p>
-                  <p className="label-mono mt-4 text-[10px] text-gray-500 transition-colors group-hover:text-white">Lire →</p>
-                </Link>
+                <li key={article.id} className="border-b border-line">
+                  <Link
+                    href={`/actualites/${article.slug}`}
+                    className="group flex flex-col gap-1 py-5 sm:flex-row sm:gap-8"
+                  >
+                    <p className="shrink-0 font-mono text-xs leading-6 text-gray-500 sm:w-44">
+                      <time dateTime={article.date}>{formatDate(article.date)}</time>
+                      <br className="hidden sm:block" />
+                      <span className="sm:hidden"> · </span>
+                      {categoryLabels[article.category as keyof typeof categoryLabels] ?? article.category}
+                    </p>
+                    <div className="min-w-0">
+                      <h2 className="font-sans text-lg font-semibold tracking-normal text-gray-100 group-hover:text-white">
+                        {article.title}
+                      </h2>
+                      <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-gray-400">{article.excerpt}</p>
+                    </div>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       )}

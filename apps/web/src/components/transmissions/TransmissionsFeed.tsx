@@ -1,20 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Radio, Megaphone, UserPlus, UserMinus, Zap, FileText, Lock } from "lucide-react";
+import { Radio, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CLEARANCE_LABELS, clearanceBadgeClass, type ClearanceLevel } from "@/lib/clearance";
 import { type Transmission, type TransmissionType, TRANSMISSION_TYPE_LABELS } from "@/lib/transmissions";
 import { EmptyState } from "@/components/ui/EmptyState";
-
-const TYPE_ICONS: Record<TransmissionType, typeof Radio> = {
-  MESSAGE: Radio,
-  ANNOUNCE: Megaphone,
-  MEMBER_JOIN: UserPlus,
-  MEMBER_LEAVE: UserMinus,
-  EVENT: FileText,
-  BOOST: Zap,
-};
 
 /** Couleur de chaque type de transmission (pastille et liseré). */
 const TYPE_HEX: Record<TransmissionType, string> = {
@@ -59,7 +50,7 @@ export function TransmissionsFeed({
 
   return (
     <div className="space-y-6">
-      <div className="panel-flat flex flex-wrap items-center justify-between gap-4 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
         {useRealClearance ? (
           <div>
             <p className="label-mono text-[10px] text-gray-500">Votre habilitation (selon votre grade)</p>
@@ -111,7 +102,6 @@ export function TransmissionsFeed({
           {transmissions.map((t) => {
             const required = clampLevel(t.clearance);
             const accessible = userLevel >= required;
-            const Icon = TYPE_ICONS[t.type] ?? Radio;
             const color = TYPE_HEX[t.type] ?? "#9ca3af";
             const when = stamp(t.occurredAt);
 
@@ -124,13 +114,12 @@ export function TransmissionsFeed({
                   <p className="text-sm text-gray-300">{when.time}</p>
                   <p>{when.date}</p>
                 </div>
-                <div className={cn("min-w-0 border-l-2 pl-4", !accessible && "opacity-70")} style={{ borderColor: accessible ? color : "#374151" }}>
+                <div className={cn("min-w-0", !accessible && "opacity-70")}>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="label-mono inline-flex items-center gap-1.5 text-[10px]" style={{ color }}>
-                      <Icon className="h-3.5 w-3.5" />
+                    <span className="font-mono text-xs" style={{ color }}>
                       {TRANSMISSION_TYPE_LABELS[t.type]}
                     </span>
-                    <span className="label-mono text-[10px] text-gray-500">{t.channelLabel}</span>
+                    <span className="font-mono text-xs text-gray-500">· {t.channelLabel}</span>
                     <span className={cn("label-mono ml-auto border px-1.5 py-0.5 text-[9px]", clearanceBadgeClass(required))}>
                       Niv. {required}
                     </span>

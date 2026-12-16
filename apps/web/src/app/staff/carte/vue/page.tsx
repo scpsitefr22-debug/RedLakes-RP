@@ -55,11 +55,10 @@ export default function StaffCarteVuePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <div className="mb-8">
-        <p className="label-mono mb-3 flex items-center gap-2 text-redlake-glow">
-          <span className="h-px w-8 bg-redlake-glow" aria-hidden />
+        <p className="mb-3 flex items-center gap-2 font-mono text-xs text-gray-500">
           Outil staff — hors RP
         </p>
-        <h1 className="font-display text-5xl font-extrabold text-white">Carte du serveur</h1>
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Carte du serveur</h1>
         <p className="mt-4 max-w-2xl text-gray-400">
           Réservée au staff : elle ne doit pas servir en jeu ni être montrée aux joueurs.
           Cliquez sur un lieu pour afficher son histoire et sa description.

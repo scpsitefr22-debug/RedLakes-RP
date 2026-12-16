@@ -8,11 +8,11 @@ export default function MessageriePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8">
-        <p className="label-mono mb-3 flex items-center gap-2 text-redlake-glow">
+        <p className="mb-3 flex items-center gap-2 font-mono text-xs text-gray-500">
           <Terminal className="h-3.5 w-3.5" />
           Terminal — Messagerie
         </p>
-        <h1 className="font-display text-5xl font-extrabold text-white">Messagerie</h1>
+        <h1 className="font-display text-6xl font-bold text-[#ece8de]">Messagerie</h1>
         <p className="mt-4 max-w-2xl text-gray-400">
           Correspondance directe entre agents : <span className="text-gray-200">Personnel</span> pour le
           hors-RP entre joueurs, <span className="text-gray-200">Professionnel</span> pour les échanges en
