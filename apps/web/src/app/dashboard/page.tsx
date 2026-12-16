@@ -14,7 +14,6 @@ import {
   LogOut,
   RefreshCw,
   MessageCircle,
-  Terminal,
   CalendarDays,
   Lock,
 } from "lucide-react";
@@ -305,15 +304,12 @@ export default function DashboardPage() {
     <div className="mx-auto max-w-5xl px-4 py-12">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label-mono mb-3 flex items-center gap-2" style={{ color: theme.color }}>
-            <span className="h-px w-8" style={{ background: theme.color }} aria-hidden />
-            Dossier personnel — {theme.label}
-          </p>
-          <h1 className="font-display text-5xl font-extrabold text-white">Tableau de bord</h1>
+          <p className="mb-3 font-mono text-xs text-gray-500">Dossier personnel · {theme.label}</p>
+          <h1 className="font-display text-6xl font-bold text-[#ece8de]">Tableau de bord</h1>
         </div>
         <button
           onClick={logout}
-          className="label-mono flex items-center gap-2 border border-line px-4 py-2.5 text-[10px] text-gray-400 transition-colors hover:border-line-strong hover:text-white"
+          className="flex items-center gap-2 border border-line px-4 py-2.5 text-sm text-gray-400 transition-colors hover:border-line-strong hover:text-white"
         >
           <LogOut className="h-4 w-4" /> Clôturer la session
         </button>
@@ -335,6 +331,7 @@ export default function DashboardPage() {
         // La ville ignore tout de la Fondation : carte d'identité municipale, sans habilitation.
         const factionSlug = player.factionInfo?.slug ?? "civil";
         const city = isCityFaction(factionSlug);
+        const foundation = factionSlug === "fondation";
         const cardTitle =
           factionSlug === "fondation"
             ? "Fondation SCP — Carte d'accès — Site-12"
@@ -342,25 +339,27 @@ export default function DashboardPage() {
               ? "Ville de Redlakes — Carte d'identité"
               : `${theme.label} — Carte de membre`;
         return (
-          <section className="relative mb-8 overflow-hidden border border-line-strong bg-gradient-to-br from-[#121821] to-[#0a0e13] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
-            <div className="h-1.5" style={{ background: theme.color }} aria-hidden />
+          <section className="relative mb-8 overflow-hidden border border-line-strong bg-surface" style={{ borderTop: `2px solid ${theme.color}` }}>
             <div className="flex items-center justify-between border-b border-line px-6 py-2.5">
-              <p className="label-mono text-[10px] text-gray-400">{cardTitle}</p>
-              <p className="label-mono text-[10px] text-gray-500">Matricule {matricule}</p>
+              <p className="font-mono text-xs text-gray-400">{cardTitle}</p>
+              {foundation && <p className="font-mono text-xs text-gray-500">Matricule {matricule}</p>}
             </div>
 
             <div className="grid gap-6 p-6 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto]">
               <div className="relative h-28 w-28 shrink-0 border border-line-strong bg-black/50 p-1.5">
                 <AgentPhoto minecraftUsername={player.user.minecraftUsername} fallbackUrl={player.user.avatarUrl} />
-                <span className="absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2" style={{ borderColor: theme.color }} />
-                <span className="absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2" style={{ borderColor: theme.color }} />
               </div>
 
               <div className="min-w-0">
-                <p className="font-display truncate text-4xl font-extrabold uppercase leading-none text-white">
-                  {displayName}
-                </p>
-                <p className="label-mono mt-2 text-[10px] text-gray-500">
+                {foundation ? (
+                  <>
+                    <p className="font-mono text-4xl font-medium leading-none tracking-wide text-[#ece8de]">{matricule}</p>
+                    <p className="mt-2 truncate text-lg text-gray-300">{displayName}</p>
+                  </>
+                ) : (
+                  <p className="font-display truncate text-4xl font-bold leading-none text-[#ece8de]">{displayName}</p>
+                )}
+                <p className="mt-2 font-mono text-xs text-gray-500">
                   {player.user.minecraftUsername}
                   {player.user.discordLinked && (
                     <span className="ml-3 inline-flex items-center gap-1 text-[#aab1ff]">
@@ -372,7 +371,7 @@ export default function DashboardPage() {
                 <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
                   {fields.map((f) => (
                     <div key={f.label} className="min-w-0">
-                      <dt className="label-mono flex items-center gap-1 text-[9px] text-gray-500">
+                      <dt className="flex items-center gap-1 text-xs text-gray-500">
                         {f.label} <JargonTooltip term={f.term} />
                       </dt>
                       <dd className="mt-0.5 truncate text-sm font-semibold text-gray-100">{f.value}</dd>
@@ -385,11 +384,11 @@ export default function DashboardPage() {
               <div className="flex items-stretch gap-4 sm:col-span-2 lg:col-span-1 lg:flex-col lg:items-end">
                 {!city && (
                   <div className="flex min-w-[8.5rem] flex-col justify-center border px-4 py-3 text-center" style={{ borderColor: levelColor }}>
-                    <span className="label-mono text-[9px] text-gray-400">Habilitation</span>
+                    <span className="text-xs text-gray-400">Habilitation</span>
                     <span className="font-display text-5xl font-extrabold leading-none" style={{ color: levelColor }}>
                       {level}
                     </span>
-                    <span className="label-mono text-[9px]" style={{ color: levelColor }}>
+                    <span className="text-xs" style={{ color: levelColor }}>
                       sur 5
                     </span>
                   </div>
@@ -408,14 +407,13 @@ export default function DashboardPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-3">
               <Link
                 href="/intranet"
-                className="font-display inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:text-redlake-glow"
+                className="text-sm font-medium text-gray-200 underline decoration-line-strong underline-offset-4 transition-colors hover:text-white"
               >
-                <Terminal className="h-4 w-4 text-redlake-glow" />
-                Ouvrir le terminal intranet →
+                Ouvrir l&apos;intranet du Site-12
               </Link>
               <ManageFactionLink />
               {player.roleUpdatedAt && (
-                <p className="label-mono text-[9px] text-gray-600">
+                <p className="font-mono text-xs text-gray-500">
                   Grade mis à jour le {new Date(player.roleUpdatedAt).toLocaleString("fr-FR")}
                 </p>
               )}
