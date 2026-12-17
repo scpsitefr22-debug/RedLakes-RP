@@ -3,7 +3,7 @@
  *  - NNNN : numéro personnel (Player.matriculeNumero), attribué par la base à
  *    la création du personnage, gardé à vie, jamais réattribué ;
  *  - CODE : déduit du grade actuel, il change avec les mutations :
- *      O5  Conseil Oméga
+ *      O1…O5 Conseil Oméga, selon le siège (O1 = Président du Conseil)
  *      DIR Directeur du Site et directeurs de département
  *      CD  personnel détenu (Classe D)
  *      SEC / SCI / MAI / GEN selon le département.
@@ -33,7 +33,11 @@ export interface MatriculeSource {
 export function matriculeCode(p: MatriculeSource): string {
   const grade = p.gradeInfo;
   if (!grade) return 'GEN';
-  if (grade.branch === 'omega') return 'O5';
+  if (grade.branch === 'omega') {
+    // Siège au Conseil, lu dans le grade : « Président du Conseil (O1) » -> O1.
+    const seat = /\(O([1-9])\)/.exec(grade.name);
+    return seat ? `O${seat[1]}` : 'O5';
+  }
   const dept = grade.departmentRef;
   if (
     grade.branch === 'direction' ||

@@ -38,7 +38,7 @@ describe('matricule S12-CODE-NNNN', () => {
     ).toBe('S12-SCI-4827');
   });
 
-  it('O5 pour le Conseil, DIR pour les directeurs, CD pour la Classe D', () => {
+  it('siege pour le Conseil, DIR pour les directeurs, CD pour la Classe D', () => {
     expect(
       matriculeCode({
         ...fondation,
@@ -49,7 +49,7 @@ describe('matricule S12-CODE-NNNN', () => {
           departmentRef: dept('direction'),
         },
       }),
-    ).toBe('O5');
+    ).toBe('O1');
     expect(
       matriculeCode({
         ...fondation,
@@ -100,5 +100,17 @@ describe('matricule S12-CODE-NNNN', () => {
     expect(
       formatMatricule({ ...fondation, matriculeNumero: null, gradeInfo: null }),
     ).toBeNull();
+  });
+
+  it('chaque siege du Conseil a son code, O5 sans siege indique', () => {
+    const conseil = (name: string) =>
+      matriculeCode({
+        ...fondation,
+        matriculeNumero: 1,
+        gradeInfo: { name, branch: 'omega', departmentRef: dept('direction') },
+      });
+    expect(conseil('Vice-Président — Sécurité (O2)')).toBe('O2');
+    expect(conseil('Conseiller — Services (O5)')).toBe('O5');
+    expect(conseil('Conseiller')).toBe('O5');
   });
 });

@@ -437,7 +437,7 @@ export default function StaffPlayerPage() {
             Matricule actuel :{" "}
             <span className="font-mono text-white">{profile.matricule ?? "non affiché (hors Fondation)"}</span>. Format
             S12-CODE-NNNN : le numéro est attribué à la création du compte et gardé à vie ; le code (SEC, SCI, MAI,
-            GEN, DIR, O5, CD) suit le grade. Un numéro déjà émis ne peut jamais être redonné.
+            GEN, DIR, O1 à O5, CD) suit le grade. Un numéro déjà émis ne peut jamais être redonné.
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
             <input
