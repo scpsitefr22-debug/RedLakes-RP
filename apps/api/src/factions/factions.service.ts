@@ -1,3 +1,4 @@
+import { formatMatricule } from '../common/matricule';
 import { Injectable } from '@nestjs/common';
 import {
   ClassifiedDocumentStatus,
@@ -129,14 +130,21 @@ export class FactionsService {
       where: { factionId, activeForUser: { isNot: null } },
       orderBy: { seniority: 'asc' },
       include: {
-        gradeInfo: { select: { name: true } },
+        gradeInfo: {
+          select: {
+            name: true,
+            branch: true,
+            departmentRef: { select: { slug: true, directorGradeName: true } },
+          },
+        },
+        factionInfo: { select: { slug: true } },
         user: {
           select: { minecraftUsername: true, username: true, avatarUrl: true },
         },
       },
     });
     return players.map((p) => ({
-      matricule: p.matricule,
+      matricule: formatMatricule(p),
       rpFirstName: p.rpFirstName,
       rpLastName: p.rpLastName,
       grade: p.gradeInfo?.name ?? p.grade,

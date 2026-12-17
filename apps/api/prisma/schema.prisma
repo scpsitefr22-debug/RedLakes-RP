@@ -143,9 +143,10 @@ model Player {
   missions           Mission[]
   rpFirstName        String?
   rpLastName         String?
-  /// Matricule RP (S12-0001…) : attribué par la base à la création du personnage,
-  /// conservé à la liaison Discord/Minecraft, modifiable par le staff.
-  matricule          String?             @unique @default(dbgenerated("('S12-'::text || lpad((nextval('player_matricule_seq'::regclass))::text, 4, '0'::text))"))
+  /// Numéro personnel du matricule RP « S12-CODE-NNNN » : attribué à la
+  /// création, gardé à vie (mutations comprises), jamais réattribué (voir
+  /// MatriculeEmis). Le CODE est déduit du grade par l'API.
+  matriculeNumero    Int?                @unique @default(dbgenerated("emettre_matricule()"))
   playtime           Int                 @default(0)
   seniority          DateTime            @default(now())
   reputation         Int                 @default(50)
@@ -1274,4 +1275,11 @@ model RpEventAssignment {
 
   @@unique([eventId, playerId])
   @@index([playerId])
+}
+
+/// Registre de tous les numéros de matricule déjà émis. Jamais vidé : c'est
+/// ce qui garantit qu'un numéro n'est jamais redonné à quelqu'un d'autre.
+model MatriculeEmis {
+  numero Int      @id
+  emisLe DateTime @default(now())
 }

@@ -1,5 +1,5 @@
 /**
- * Matricule RP : enregistré en base (S12-0001…), attribué à la création du
+ * Matricule RP « S12-CODE-NNNN » : numéro attribué à la création du
  * compte et conservé à la liaison Discord/Minecraft ; l'API le renvoie dans
  * le champ « matricule ». Affiché pour la Fondation seulement : la ville ne
  * connaît pas la Fondation et garde les noms.

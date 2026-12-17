@@ -178,8 +178,9 @@ export default function StaffPlayerPage() {
 
   const gradeUnchanged = !!profile && gradeValue === (profile.gradeInfo?.id ?? "");
 
-  const matriculeTrimmed = matriculeValue.trim().toUpperCase();
-  const matriculeUnchanged = !matriculeTrimmed || matriculeTrimmed === (profile?.matricule ?? "");
+  const matriculeNumero = Number(matriculeValue.trim());
+  const matriculeUnchanged =
+    !matriculeValue.trim() || !Number.isInteger(matriculeNumero) || matriculeNumero < 1 || matriculeNumero > 9999;
 
   const saveMatricule = async () => {
     if (matriculeUnchanged) return;
@@ -188,9 +189,9 @@ export default function StaffPlayerPage() {
     try {
       await apiFetch(`/players/${username}/matricule`, {
         method: "PATCH",
-        body: JSON.stringify({ matricule: matriculeTrimmed }),
+        body: JSON.stringify({ numero: matriculeNumero }),
       });
-      setMatriculeMessage(`Matricule enregistré : ${matriculeTrimmed}.`);
+      setMatriculeMessage(`Numéro enregistré : ${String(matriculeNumero).padStart(4, "0")}. L'ancien est retiré à vie.`);
       setMatriculeValue("");
       await load();
     } catch (err) {
@@ -433,17 +434,20 @@ export default function StaffPlayerPage() {
         <section className="mb-10 border-t border-line-strong pt-5">
           <h2 className="mb-2 text-[15px] font-semibold text-gray-100">Matricule</h2>
           <p className="mb-4 text-sm text-gray-400">
-            Matricule actuel : <span className="font-mono text-white">{profile.matricule ?? "aucun"}</span>. Attribué
-            automatiquement à la création du compte ; à corriger seulement en cas d&apos;erreur.
+            Matricule actuel :{" "}
+            <span className="font-mono text-white">{profile.matricule ?? "non affiché (hors Fondation)"}</span>. Format
+            S12-CODE-NNNN : le numéro est attribué à la création du compte et gardé à vie ; le code (SEC, SCI, MAI,
+            GEN, DIR, O5, CD) suit le grade. Un numéro déjà émis ne peut jamais être redonné.
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
             <input
               className={inputClass}
               value={matriculeValue}
               onChange={(e) => setMatriculeValue(e.target.value)}
-              placeholder="Nouveau matricule, ex. S12-0451"
-              maxLength={20}
-              aria-label="Nouveau matricule"
+              inputMode="numeric"
+              placeholder="Nouveau numéro, ex. 4827"
+              maxLength={4}
+              aria-label="Nouveau numéro de matricule"
             />
             <button
               onClick={saveMatricule}

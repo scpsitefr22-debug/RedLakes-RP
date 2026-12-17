@@ -1,3 +1,4 @@
+import { formatMatricule } from '../common/matricule';
 import {
   BadRequestException,
   ConflictException,
@@ -55,7 +56,7 @@ export class PlayersService {
   formatProfile(player: {
     grade: string;
 
-    gradeInfo: Grade | null;
+    gradeInfo: (Grade & { departmentRef?: { slug: string; directorGradeName: string | null } | null }) | null;
 
     faction: string;
 
@@ -69,7 +70,7 @@ export class PlayersService {
 
     rpLastName: string | null;
 
-    matricule: string | null;
+    matriculeNumero: number | null;
 
     playtime: number;
 
@@ -130,7 +131,7 @@ export class PlayersService {
 
       rpLastName: player.rpLastName,
 
-      matricule: player.matricule,
+      matricule: formatMatricule(player),
 
       playtime: player.playtime,
 
@@ -203,7 +204,7 @@ export class PlayersService {
     return players.map((p) => ({
       id: p.id,
 
-      matricule: p.matricule,
+      matricule: formatMatricule(p),
 
       grade: p.grade,
 
@@ -227,7 +228,7 @@ export class PlayersService {
 
       roleUpdatedAt: p.roleUpdatedAt,
 
-      // Sans l'UUID complet : seul le matricule derive est public.
+      // Sans l'UUID complet ni les details du compte.
       user: {
         minecraftUsername: p.user.minecraftUsername,
         username: p.user.username,
@@ -879,13 +880,13 @@ export class PlayersService {
    * pour rester coherent avec tout le code qui lit encore ces chaines.
    */
   /**
-   * Le staff corrige un matricule. Unique : refuse un matricule deja porte.
-   * Si la valeur suit le format automatique (S12-0451) et depasse le compteur,
-   * le compteur est avance pour qu'aucun nouveau compte ne la recoive aussi.
+   * Le staff corrige le numéro de matricule d'un personnage. Le nouveau numéro
+   * doit n'avoir jamais été émis ; l'ancien reste inscrit dans MatriculeEmis
+   * et ne sera donc jamais redonné à personne.
    */
   async setMatricule(
     username: string,
-    matricule: string,
+    numero: number,
     actorId: string,
     actorLabel: string,
   ) {
@@ -896,35 +897,39 @@ export class PlayersService {
     if (!user?.activeCharacterId) {
       throw new BadRequestException(`${username} n'a pas de personnage actif`);
     }
-    const taken = await this.prisma.player.findUnique({
-      where: { matricule },
-      select: { id: true },
+    const characterId = user.activeCharacterId;
+    const label = String(numero).padStart(4, '0');
+
+    const updated = await this.prisma.$transaction(async (tx) => {
+      const already = await tx.matriculeEmis.findUnique({ where: { numero } });
+      if (already) {
+        throw new ConflictException(
+          `Le numéro ${label} a déjà été émis : un matricule n'est jamais réattribué`,
+        );
+      }
+      const previous = await tx.player.findUnique({
+        where: { id: characterId },
+        select: { matriculeNumero: true },
+      });
+      await tx.matriculeEmis.create({ data: { numero } });
+      const player = await tx.player.update({
+        where: { id: characterId },
+        data: { matriculeNumero: numero },
+      });
+      return { player, previous: previous?.matriculeNumero ?? null };
     });
-    if (taken && taken.id !== user.activeCharacterId) {
-      throw new ConflictException(`Le matricule ${matricule} est déjà attribué`);
-    }
-    const previous = await this.prisma.player.findUnique({
-      where: { id: user.activeCharacterId },
-      select: { matricule: true },
-    });
-    const updated = await this.prisma.player.update({
-      where: { id: user.activeCharacterId },
-      data: { matricule },
-    });
-    const auto = /^S12-(\d+)$/.exec(matricule);
-    if (auto) {
-      const n = Number(auto[1]);
-      await this.prisma.$executeRaw`SELECT setval('player_matricule_seq', GREATEST((SELECT last_value FROM player_matricule_seq), ${n}::bigint))`;
-    }
+
     await this.audit.log({
       entityType: PlatformEntityType.PLAYER,
-      entityId: updated.id,
+      entityId: updated.player.id,
       action: 'UPDATED',
       actorId,
       actorLabel,
-      summary: `Matricule de ${username} : ${previous?.matricule ?? '—'} → ${matricule}`,
+      summary: `Numéro de matricule de ${username} : ${
+        updated.previous == null ? '—' : String(updated.previous).padStart(4, '0')
+      } → ${label} (l'ancien numéro est retiré à vie)`,
     });
-    return { matricule: updated.matricule };
+    return { numero };
   }
 
   async assignGrade(

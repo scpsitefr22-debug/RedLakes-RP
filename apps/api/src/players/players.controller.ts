@@ -223,6 +223,6 @@ export class PlayersController {
   ) {
     const actorLabel =
       req.user.discordUsername ?? req.user.minecraftUsername ?? 'Staff';
-    return this.players.setMatricule(username, dto.matricule, req.user.id, actorLabel);
+    return this.players.setMatricule(username, dto.numero, req.user.id, actorLabel);
   }
 }
