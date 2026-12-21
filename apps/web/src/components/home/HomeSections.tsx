@@ -2,6 +2,8 @@ import Link from "next/link";
 import { API_URL } from "@/lib/api";
 import { classHex, type SCPClass } from "@/data/scp";
 import { DocSection } from "@/components/home/DocSection";
+import { PhotoPlate } from "@/components/site12/PhotoPlate";
+import { photoById, type Site12Photo } from "@/data/site12-photos";
 
 /* ---------------------------------------------------------------- § 1 */
 
@@ -34,6 +36,24 @@ export function PresentationSection() {
 
 /* ---------------------------------------------------------------- § 2 */
 
+const VISITE = ["gate-a-ascenseur", "salle-du-conseil", "scp-718", "zone-classe-d"]
+  .map(photoById)
+  .filter((p): p is Site12Photo => Boolean(p));
+
+export function SiteEnImagesSection() {
+  return (
+    <DocSection num={2} label="Le site en images" action={{ label: "Toutes les archives", href: "/galerie" }}>
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+        {VISITE.map((p) => (
+          <PhotoPlate key={p.id} photo={p} sizes="(min-width: 640px) 50vw, 100vw" />
+        ))}
+      </div>
+    </DocSection>
+  );
+}
+
+/* ---------------------------------------------------------------- § 3 */
+
 interface ApiScp {
   id: string;
   slug: string;
@@ -59,7 +79,7 @@ export async function RegistreSection() {
   const rows = all.slice(0, 6);
 
   return (
-    <DocSection num={2} label="Registre des dossiers" action={{ label: `Les ${all.length} dossiers`, href: "/wiki" }}>
+    <DocSection num={3} label="Registre des dossiers" action={{ label: `Les ${all.length} dossiers`, href: "/wiki" }}>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-[15px]">
           <thead>
@@ -94,7 +114,7 @@ export async function RegistreSection() {
   );
 }
 
-/* ---------------------------------------------------------------- § 3 */
+/* ---------------------------------------------------------------- § 4 */
 
 interface ApiFaction {
   slug: string;
@@ -115,7 +135,7 @@ export async function OrganisationsSection() {
   });
 
   return (
-    <DocSection num={3} label="Organisations" action={{ label: "Toutes les organisations", href: "/factions" }}>
+    <DocSection num={4} label="Organisations" action={{ label: "Toutes les organisations", href: "/factions" }}>
       <ul>
         {sorted.map((f, i) => (
           <li key={f.slug} className={i < sorted.length - 1 ? "border-b border-line" : ""}>

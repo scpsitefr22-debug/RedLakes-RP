@@ -5,6 +5,8 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { useSystemStatus, type AlertLevel } from "@/hooks/useSystemStatus";
 import { apiFetch } from "@/lib/api";
+import { PhotoPlate } from "@/components/site12/PhotoPlate";
+import { photoById } from "@/data/site12-photos";
 
 const ALERT: Record<AlertLevel, { label: string; color: string }> = {
   NORMAL: { label: "Normal", color: "#7cc796" },
@@ -20,8 +22,8 @@ interface ScpLite {
 /**
  * En-tête de l'accueil, mis en page comme la première page d'un dossier :
  * référence, grand titre, chapeau en police de lecture, et à droite une
- * « fiche de situation » avec de vraies données (niveau d'alerte, registre).
- * La colonne de droite accueillera une capture du serveur quand on en aura.
+ * « fiche de situation » avec de vraies données (niveau d'alerte, registre),
+ * puis le cliché de la base vue de l'extérieur (la façade militaire).
  */
 export function HomeHero() {
   const status = useSystemStatus();
@@ -34,6 +36,7 @@ export function HomeHero() {
   }, []);
 
   const alert = ALERT[status.alertLevel];
+  const exterieur = photoById("exterieur");
   const keter = scps?.filter((s) => s.class === "Keter").length;
 
   const rows: { label: string; value: React.ReactNode }[] = [
@@ -101,6 +104,11 @@ export function HomeHero() {
           )}
         </div>
       </div>
+      {exterieur && (
+        <div className="mx-auto max-w-6xl px-5 pb-14">
+          <PhotoPlate photo={exterieur} eager sizes="(min-width: 1152px) 1112px, 100vw" />
+        </div>
+      )}
     </section>
   );
 }

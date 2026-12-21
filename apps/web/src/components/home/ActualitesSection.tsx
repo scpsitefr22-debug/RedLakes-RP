@@ -26,7 +26,7 @@ export async function ActualitesSection() {
   if (items.length === 0) return null;
 
   return (
-    <DocSection num={5} label="Actualités" action={{ label: "Toutes les actualités", href: "/actualites" }}>
+    <DocSection num={6} label="Actualités" action={{ label: "Toutes les actualités", href: "/actualites" }}>
       <ul className="border-t border-line-strong">
         {items.map((a) => (
           <li key={a.id} className="border-b border-line">

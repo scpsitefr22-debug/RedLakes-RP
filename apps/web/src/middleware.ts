@@ -17,6 +17,7 @@ const PUBLIC_PATHS = [
   "/",
   "/connexion",
   "/integration",
+  "/rejoindre",
   "/wiki",
   "/personnages",
   "/factions",
@@ -28,10 +29,12 @@ const PUBLIC_PATHS = [
 /**
  * Images de public/ affichees sur des pages publiques (logo A.E.G.I.S. sur
  * /factions/aegis, galerie) : sans cette exception, un visiteur recevait la
- * page de connexion a la place de l'image. Seuls les fichiers a la racine et
- * public/gallery sont concernes — public/carte (carte HRP, staff) reste protege.
+ * page de connexion a la place de l'image. Seuls les fichiers a la racine,
+ * public/gallery et public/site12 (cliches du site ; l'optimiseur d'images de
+ * Next les lit sans cookie) sont concernes — public/carte (carte HRP, staff)
+ * reste protege.
  */
-const PUBLIC_ASSET = /^\/(?:gallery\/)?[^/]+\.(?:svg|png|jpe?g|webp|gif|ico)$/i;
+const PUBLIC_ASSET = /^\/(?:gallery\/|site12\/)?[^/]+\.(?:svg|png|jpe?g|webp|gif|ico)$/i;
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

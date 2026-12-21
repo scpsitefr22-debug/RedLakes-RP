@@ -72,6 +72,7 @@ const navItems: NavItem[] = [
     label: "Hors RP",
     href: "/candidatures",
     children: [
+      { label: "Nous rejoindre", href: "/rejoindre" },
       { label: "Mon compte", href: "/dashboard#hors-rp" },
       { label: "Candidatures staff", href: "/candidatures" },
       { label: "Administration", href: "/staff", staffOnly: true },

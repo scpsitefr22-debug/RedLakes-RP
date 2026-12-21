@@ -4,6 +4,8 @@ import { Banknote } from "lucide-react";
 import { API_URL } from "@/lib/api";
 import { site12Departments } from "@/data/site12";
 import { EditableText } from "@/components/staff/EditableText";
+import { PhotoPlate } from "@/components/site12/PhotoPlate";
+import { photoForDepartment } from "@/data/site12-photos";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -66,6 +68,7 @@ export default async function DepartmentDetailPage({ params }: Props) {
   // Chambres/expériences : gabarits SCP propres au département Recherche,
   // pas encore modélisés en base (voir docs/REDLAKES-CORE-SPEC.md Lot 17).
   const staticExtras = site12Departments.find((d) => d.id === dept.slug);
+  const photo = photoForDepartment(dept.slug);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
@@ -78,6 +81,8 @@ export default async function DepartmentDetailPage({ params }: Props) {
         field="name"
       />
       <p className="mb-8 text-gray-500">Directeur : {dept.directorGradeName ?? "Non assigné"}</p>
+
+      {photo && <PhotoPlate photo={photo} eager className="mb-8" sizes="(min-width: 896px) 864px, 100vw" />}
 
       {dept.budget != null && (
         <section className="hologram-border mb-6 rounded-lg p-6">

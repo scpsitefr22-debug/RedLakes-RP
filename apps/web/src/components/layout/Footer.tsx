@@ -23,6 +23,7 @@ const COLUMNS = [
   {
     title: "Hors RP",
     links: [
+      { label: "Nous rejoindre", href: "/rejoindre" },
       { label: "Mon compte", href: "/dashboard#hors-rp" },
       { label: "Candidatures staff", href: "/candidatures" },
     ],

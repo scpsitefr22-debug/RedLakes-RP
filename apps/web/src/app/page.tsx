@@ -2,6 +2,7 @@ import { SiteIntro } from "@/components/home/SiteIntro";
 import { HomeHero } from "@/components/home/HomeHero";
 import {
   PresentationSection,
+  SiteEnImagesSection,
   RegistreSection,
   OrganisationsSection,
 } from "@/components/home/HomeSections";
@@ -18,6 +19,7 @@ export default function HomePage() {
     <SiteIntro>
       <HomeHero />
       <PresentationSection />
+      <SiteEnImagesSection />
       <RegistreSection />
       <OrganisationsSection />
       <TransmissionsPreview />

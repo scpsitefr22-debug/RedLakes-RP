@@ -2,6 +2,8 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { accessZones, site12Departments, site12Meta } from "@/data/site12";
 import { API_URL } from "@/lib/api";
+import { PhotoPlate } from "@/components/site12/PhotoPlate";
+import { photoById, photoForDepartment } from "@/data/site12-photos";
 
 export const metadata = { title: "Site-12 — Organigramme" };
 
@@ -117,6 +119,12 @@ export default async function Site12Page() {
             {site12Meta.totalWeeklyPayroll.toLocaleString("fr-FR")} $
           </span>
         </p>
+        <div className="mb-8 grid gap-6 sm:grid-cols-2">
+          {(["salle-du-conseil", "bureau-o1"] as const).map((id) => {
+            const p = photoById(id);
+            return p ? <PhotoPlate key={id} photo={p} sizes="(min-width: 640px) 50vw, 100vw" /> : null;
+          })}
+        </div>
         <div className="mb-8 space-y-3">
           {omegaCouncil.map((role) => (
             <div
@@ -160,8 +168,10 @@ export default async function Site12Page() {
       {/* Départements détaillés */}
       {departments.map((dept) => {
         const staticExtras = staticBySlug.get(dept.slug);
+        const photo = photoForDepartment(dept.slug);
         return (
           <section key={dept.id} className="mb-12 border-t border-line-strong pt-6">
+            {photo && <PhotoPlate photo={photo} className="mb-6" sizes="(min-width: 1152px) 1120px, 100vw" />}
             <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-xs text-gray-600">Oméga {dept.omegaTier ?? "—"}</p>

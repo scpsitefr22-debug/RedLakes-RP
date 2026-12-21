@@ -14,7 +14,7 @@ export async function TransmissionsPreview() {
   if (items.length === 0) return null;
 
   return (
-    <DocSection num={4} label="Transmissions" action={{ label: "Le flux complet", href: "/transmissions" }}>
+    <DocSection num={5} label="Transmissions" action={{ label: "Le flux complet", href: "/transmissions" }}>
       <ol className="border-t border-line-strong">
         {items.map((t) => (
           <li key={t.id} className="border-b border-line">
