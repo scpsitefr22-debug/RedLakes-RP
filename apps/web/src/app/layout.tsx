@@ -1,36 +1,50 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { RouteChrome } from "@/components/layout/RouteChrome";
 
 // Signalétique condensée pour les titres, Plex (la typo des documents
 // techniques) pour le texte et les données : un site qui se lit comme les
 // archives internes d'un site de confinement.
-const signage = Barlow_Condensed({
+const signage = localFont({
+  src: [
+    { path: "../fonts/barlow-condensed-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/barlow-condensed-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/barlow-condensed-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/barlow-condensed-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-signage",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
-const body = IBM_Plex_Sans({
+const body = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-sans.woff2", weight: "400 700", style: "normal" },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const code = IBM_Plex_Mono({
+const code = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-mono-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ibm-plex-mono-600.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-code",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 // Police à empattements pour la lecture longue (dossiers, présentation) :
 // le site se lit comme un vrai rapport, pas comme une interface.
-const reading = Source_Serif_4({
+const reading = localFont({
+  src: [
+    { path: "../fonts/source-serif-4.woff2", weight: "400 600", style: "normal" },
+    { path: "../fonts/source-serif-4-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-reading",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  style: ["normal", "italic"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {

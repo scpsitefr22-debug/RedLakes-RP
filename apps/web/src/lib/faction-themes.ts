@@ -9,15 +9,7 @@
  * tout en restant un seul système cohérent (pas de styles dispersés en
  * `if (faction.slug === ...)` dans les pages).
  */
-import {
-  Oswald,
-  Black_Ops_One,
-  Cinzel,
-  Teko,
-  Libre_Baskerville,
-  Bebas_Neue,
-  Monoton,
-} from "next/font/google";
+import localFont from "next/font/local";
 import {
   ShieldAlert,
   ScanEye,
@@ -30,49 +22,58 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-// Les loaders next/font/google doivent être appelés au niveau module (pas
-// conditionnellement) — next les auto-héberge au build, aucune requête
-// externe en runtime. Un seul poids/sous-ensemble par police : usage
-// réservé aux titres (jamais au texte courant, pour la lisibilité).
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+// Les loaders next/font doivent être appelés au niveau module (pas
+// conditionnellement). Les fichiers sont dans src/fonts : le build ne dépend
+// pas de Google Fonts. Usage réservé aux titres (jamais au texte courant,
+// pour la lisibilité).
+const oswald = localFont({
+  src: [
+    { path: "../fonts/oswald.woff2", weight: "500 600", style: "normal" },
+  ],
   variable: "--font-aegis",
   display: "swap",
 });
-const blackOpsOne = Black_Ops_One({
-  subsets: ["latin"],
-  weight: "400",
+const blackOpsOne = localFont({
+  src: [
+    { path: "../fonts/black-ops-one.woff2", weight: "400", style: "normal" },
+  ],
   variable: "--font-chaos",
   display: "swap",
 });
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "700"],
+const cinzel = localFont({
+  src: [
+    { path: "../fonts/cinzel.woff2", weight: "500 700", style: "normal" },
+  ],
   variable: "--font-serpent",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-const teko = Teko({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const teko = localFont({
+  src: [
+    { path: "../fonts/teko.woff2", weight: "500 600", style: "normal" },
+  ],
   variable: "--font-goc",
   display: "swap",
 });
-const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const libreBaskerville = localFont({
+  src: [
+    { path: "../fonts/libre-baskerville.woff2", weight: "400 700", style: "normal" },
+  ],
   variable: "--font-gouvernement",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
+const bebasNeue = localFont({
+  src: [
+    { path: "../fonts/bebas-neue.woff2", weight: "400", style: "normal" },
+  ],
   variable: "--font-police",
   display: "swap",
 });
-const monoton = Monoton({
-  subsets: ["latin"],
-  weight: "400",
+const monoton = localFont({
+  src: [
+    { path: "../fonts/monoton.woff2", weight: "400", style: "normal" },
+  ],
   variable: "--font-crime",
   display: "swap",
 });
