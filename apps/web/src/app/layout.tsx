@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { RouteChrome } from "@/components/layout/RouteChrome";
+import { siteConfig } from "@/config/site";
 
 // Signalétique condensée pour les titres, Plex (la typo des documents
 // techniques) pour le texte et les données : un site qui se lit comme les
@@ -48,13 +49,17 @@ const reading = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: "REDLAKES RP — Encyclopédie SCP Officielle",
     template: "%s | REDLAKES RP",
   },
   description:
-    "Site officiel de REDLAKES RP. Encyclopédie immersive SCP / DarkRP : wiki, factions, lore, carte interactive, Site-12 et A.E.G.I.S.",
-  keywords: ["SCP", "DarkRP", "REDLAKES", "Roleplay", "Minecraft", "Site-12", "AEGIS"],
+    "Serveur Minecraft Java de jeu de rôle SCP. Le Site-12, sous une base militaire de RedLakes.",
+  // Image : app/opengraph-image.jpg (source : scripts/apercu-partage.html).
+  openGraph: { siteName: "REDLAKES RP", locale: "fr_FR", type: "website" },
+  twitter: { card: "summary_large_image" },
+  keywords: ["SCP", "REDLAKES", "Roleplay", "Minecraft", "Site-12", "AEGIS"],
 };
 
 export default function RootLayout({

@@ -1,4 +1,6 @@
 export const siteConfig = {
+  /** Adresse publique : sert aux liens absolus (aperçu Discord). */
+  siteUrl: "https://redlakes-web.onrender.com",
   serverOpen: false,
   serverIp: "play.redlakes.fr",
   openingMessage:

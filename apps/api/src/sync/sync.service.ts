@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { randomBytes } from 'crypto';
+import { formatMatricule } from '../common/matricule';
 import { PrismaService } from '../prisma/prisma.service';
 import { DiscordService } from './discord.service';
 import { SyncRoleDto } from './dto/sync-role.dto';
@@ -306,6 +307,8 @@ export class SyncService {
       characterId: character.id,
       rpFirstName: character.rpFirstName,
       rpLastName: character.rpLastName,
+      // « S12-CODE-NNNN », imprimé sur la tenue en jeu ; null hors Fondation.
+      matricule: formatMatricule(character),
       grade: {
         id: character.gradeInfo?.id ?? null,
         slug: character.gradeInfo?.slug ?? null,
