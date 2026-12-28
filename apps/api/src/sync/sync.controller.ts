@@ -9,8 +9,10 @@ import {
 } from '@nestjs/common';
 import { SyncService } from './sync.service';
 import { TransmissionService } from './transmission.service';
+import { MinecraftLinkService } from './minecraft-link.service';
 import { ApiKeyGuard } from './api-key.guard';
 import { SyncRoleDto } from './dto/sync-role.dto';
+import { MinecraftLinkCodeDto } from './dto/minecraft-link-code.dto';
 import { DiscordLinkDto } from './dto/discord-link.dto';
 import { DiscordUnlinkDto } from './dto/discord-unlink.dto';
 import { SyncDiscordGradeDto } from './dto/sync-discord-grade.dto';
@@ -25,6 +27,7 @@ export class SyncController {
   constructor(
     private sync: SyncService,
     private transmissions: TransmissionService,
+    private minecraftLink: MinecraftLinkService,
   ) {}
 
   @Post('role')
@@ -36,6 +39,12 @@ export class SyncController {
   @Get('minecraft/:uuid')
   getMinecraftSession(@Param('uuid') uuid: string) {
     return this.sync.getMinecraftSession(uuid);
+  }
+
+  /** Code affiché en jeu à un joueur sans compte lié, à saisir sur le site */
+  @Post('minecraft/link-code')
+  createMinecraftLinkCode(@Body() dto: MinecraftLinkCodeDto) {
+    return this.minecraftLink.createCode(dto.minecraftUuid, dto.minecraftUsername);
   }
 
   @Post('discord/link')

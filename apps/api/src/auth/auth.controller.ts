@@ -19,6 +19,8 @@ import { UseGuards } from '@nestjs/common';
 import { SyncService } from '../sync/sync.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { LinkMinecraftDto } from './dto/link-minecraft.dto';
+import { MinecraftLinkService } from '../sync/minecraft-link.service';
 import { SetPasswordDto } from './dto/set-password.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
@@ -29,6 +31,7 @@ export class AuthController {
     private auth: AuthService,
     private config: ConfigService,
     private sync: SyncService,
+    private minecraftLink: MinecraftLinkService,
   ) {}
 
   @Get('discord')
@@ -199,6 +202,17 @@ export class AuthController {
   @UseGuards(AuthGuard)
   async completeOnboarding(@Req() req: Request & { user: { id: string } }) {
     return this.auth.completeOnboarding(req.user.id);
+  }
+
+  /** Relie le compte connecté au compte Minecraft qui a reçu ce code en jeu. */
+  @Post('minecraft/link')
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @UseGuards(AuthGuard)
+  async linkMinecraft(
+    @Req() req: Request & { user: { id: string } },
+    @Body() dto: LinkMinecraftDto,
+  ) {
+    return this.minecraftLink.link(req.user.id, dto.code);
   }
 
   @Post('discord/code')

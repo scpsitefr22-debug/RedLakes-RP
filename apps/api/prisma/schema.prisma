@@ -393,6 +393,18 @@ model LinkCode {
   createdAt DateTime @default(now())
 }
 
+// Liaison du compte Minecraft : le plugin demande un code pour un joueur dont
+// l'UUID est verifie par Mojang, le joueur connecte le saisit sur le site.
+// Un seul code par compte Minecraft : en redemander un remplace l'ancien.
+model MinecraftLinkCode {
+  id                String   @id @default(cuid())
+  code              String   @unique
+  minecraftUuid     String   @unique
+  minecraftUsername String
+  expiresAt         DateTime
+  createdAt         DateTime @default(now())
+}
+
 // Reinitialisation de mot de passe — code envoye par DM Discord (seul canal
 // verifie disponible, pas d'email sur le site). Meme forme que LinkCode.
 model PasswordResetToken {

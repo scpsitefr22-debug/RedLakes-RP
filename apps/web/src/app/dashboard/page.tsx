@@ -18,6 +18,7 @@ import { getAccessZoneLabel } from "@/lib/grade-labels";
 import { JargonTooltip } from "@/components/ui/JargonTooltip";
 import { CareerTimeline } from "@/components/dashboard/CareerTimeline";
 import { MissionsWidget } from "@/components/dashboard/MissionsWidget";
+import { MinecraftLinkSection } from "@/components/dashboard/MinecraftLinkSection";
 import { CharacterSwitcher } from "@/components/dashboard/CharacterSwitcher";
 import { MinecraftHead } from "@/components/ui/MinecraftHead";
 import { isCityFaction } from "@/lib/faction-stats";
@@ -49,6 +50,7 @@ interface PlayerData {
   seniority?: string;
   user: {
     minecraftUsername: string;
+    minecraftUuid?: string | null;
     avatarUrl: string;
     role: string;
     discordLinked?: boolean;
@@ -548,6 +550,12 @@ export default function DashboardPage() {
           Sur Discord : /identite prenom nom — ou /sync-roles après liaison.
         </p>
       </section>
+
+      <MinecraftLinkSection
+        minecraftUuid={player.user.minecraftUuid}
+        minecraftUsername={player.user.minecraftUsername}
+        onLinked={refreshProfile}
+      />
 
       <section className="mb-8 border-t border-line-strong pt-5">
         <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-gray-100">
