@@ -1,4 +1,4 @@
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class UpdatePlayerProfileDto {
   @IsOptional()
@@ -10,6 +10,11 @@ export class UpdatePlayerProfileDto {
   @IsString()
   @MaxLength(32)
   rpLastName?: string;
+
+  /** Titres au féminin : Directrice, Chercheuse... */
+  @IsOptional()
+  @IsBoolean()
+  titreFeminin?: boolean;
 
   @IsOptional()
   @IsString()

@@ -43,7 +43,7 @@ export default async function JoueurProfilePage({
 
   const foundation = isFoundationFaction(player.faction) && player.matricule;
   const facts: { label: string; value: string }[] = [
-    { label: "Grade", value: player.grade },
+    { label: "Grade", value: player.gradeTitre ?? player.grade },
     { label: "Organisation", value: player.faction },
     ...(player.teamName ? [{ label: "Équipe", value: player.teamName }] : []),
     { label: "Réputation", value: `${player.reputation} / 100` },

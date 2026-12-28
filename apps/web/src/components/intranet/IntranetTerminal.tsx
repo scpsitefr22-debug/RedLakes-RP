@@ -33,6 +33,7 @@ type ReportType = "INCIDENT" | "AUTHORIZATION" | "MEMO" | "EQUIPMENT";
 
 interface PlayerProfile {
   grade: string;
+  gradeTitre?: string;
   faction: string;
   factionInfo?: { slug: string; name: string; color: string | null } | null;
   gradeInfo?: { siteSections?: string[]; departmentRef?: { name: string } | null } | null;
@@ -241,7 +242,7 @@ export function IntranetTerminal() {
               </h2>
             )}
             <p className="mt-2 text-gray-300">
-              {player.grade} <span className="text-gray-500">— {theme.label}</span>
+              {player.gradeTitre ?? player.grade} <span className="text-gray-500">— {theme.label}</span>
             </p>
             <p className="mt-2 max-w-md text-sm text-gray-500">{theme.tagline}</p>
           </div>

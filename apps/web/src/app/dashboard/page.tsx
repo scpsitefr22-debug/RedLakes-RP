@@ -19,6 +19,7 @@ import { JargonTooltip } from "@/components/ui/JargonTooltip";
 import { CareerTimeline } from "@/components/dashboard/CareerTimeline";
 import { MissionsWidget } from "@/components/dashboard/MissionsWidget";
 import { MinecraftLinkSection } from "@/components/dashboard/MinecraftLinkSection";
+import { TitreChoix } from "@/components/ui/TitreChoix";
 import { CharacterSwitcher } from "@/components/dashboard/CharacterSwitcher";
 import { MinecraftHead } from "@/components/ui/MinecraftHead";
 import { isCityFaction } from "@/lib/faction-stats";
@@ -37,6 +38,8 @@ interface PlayerData {
   } | null;
   faction: string;
   factionInfo?: { slug: string } | null;
+  gradeTitre?: string;
+  titreFeminin?: boolean;
   teamName?: string | null;
   rpFirstName?: string | null;
   rpLastName?: string | null;
@@ -182,6 +185,24 @@ export default function DashboardPage() {
     }
   };
 
+  const saveTitre = async (titreFeminin: boolean) => {
+    setSavingIdentity(true);
+    setIdentityMsg(null);
+    try {
+      setPlayer(
+        await apiFetch<PlayerData>("/players/me", {
+          method: "PATCH",
+          body: JSON.stringify({ titreFeminin }),
+        }),
+      );
+      setIdentityMsg("Titres enregistrés.");
+    } catch {
+      setIdentityMsg("Impossible d'enregistrer les titres.");
+    } finally {
+      setSavingIdentity(false);
+    }
+  };
+
   useEffect(() => {
     (async () => {
       const online = await checkApiAvailable();
@@ -317,7 +338,7 @@ export default function DashboardPage() {
         const matricule = player.matricule ?? "------";
         const description = player.gradeInfo?.description ?? findGradeMeta(player.grade)?.description;
         const fields = [
-          { label: "Grade", value: player.grade, term: "grade" as const },
+          { label: "Grade", value: player.gradeTitre ?? player.grade, term: "grade" as const },
           { label: "Faction", value: player.faction, term: "faction" as const },
           ...(player.teamName ? [{ label: "Équipe", value: player.teamName, term: "equipe" as const }] : []),
         ];
@@ -532,6 +553,9 @@ export default function DashboardPage() {
               className="w-full rounded border border-metal bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-redlake/50"
             />
           </label>
+        </div>
+        <div className="mt-4">
+          <TitreChoix value={player.titreFeminin ?? false} onChange={saveTitre} disabled={savingIdentity} />
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button

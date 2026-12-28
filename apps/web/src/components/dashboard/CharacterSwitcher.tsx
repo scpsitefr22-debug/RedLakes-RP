@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { Trash2, UserPlus, Users } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { TitreChoix } from "@/components/ui/TitreChoix";
 import { getFactionTheme } from "@/lib/faction-theme";
 
 interface Character {
   id: string;
   grade: string;
+  gradeTitre?: string;
   faction: string;
   factionInfo?: { slug: string } | null;
   rpFirstName: string | null;
@@ -29,6 +31,7 @@ export function CharacterSwitcher({
   const [creating, setCreating] = useState(false);
   const [newFirstName, setNewFirstName] = useState("");
   const [newLastName, setNewLastName] = useState("");
+  const [newFeminin, setNewFeminin] = useState<boolean | null>(null);
 
   const load = () => {
     apiFetch<Character[]>("/players/me/characters")
@@ -76,10 +79,12 @@ export function CharacterSwitcher({
         body: JSON.stringify({
           rpFirstName: newFirstName.trim() || undefined,
           rpLastName: newLastName.trim() || undefined,
+          titreFeminin: newFeminin ?? undefined,
         }),
       });
       setNewFirstName("");
       setNewLastName("");
+      setNewFeminin(null);
       setCreating(false);
       load();
     } catch (err) {
@@ -132,7 +137,7 @@ export function CharacterSwitcher({
                 )}
               </div>
               <p className="mt-1 text-xs text-gray-400">
-                {c.grade} — {theme.label}
+                {c.gradeTitre ?? c.grade} — {theme.label}
               </p>
               {!c.isActive && (
                 <p className="mt-2 font-mono text-[10px] text-gray-600">
@@ -184,11 +189,14 @@ export function CharacterSwitcher({
               />
             </label>
           </div>
+          <div className="mt-3">
+            <TitreChoix value={newFeminin} onChange={setNewFeminin} disabled={busy} />
+          </div>
           <div className="mt-3 flex gap-2">
             <button
               type="button"
               onClick={createCharacter}
-              disabled={busy}
+              disabled={busy || newFeminin === null}
               className="rounded border border-redlake/40 bg-redlake/10 px-4 py-2 font-mono text-xs text-redlake-glow hover:text-white disabled:opacity-50"
             >
               {busy ? "Création…" : "Confirmer"}
@@ -203,7 +211,7 @@ export function CharacterSwitcher({
             </button>
           </div>
           <p className="mt-2 font-mono text-[10px] text-gray-600">
-            Optionnel — vous pouvez aussi laisser vide et renseigner l&apos;identité plus tard.
+            Le prénom et le nom sont facultatifs : vous pouvez les renseigner plus tard.
           </p>
         </div>
       ) : (

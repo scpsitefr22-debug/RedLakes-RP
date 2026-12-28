@@ -1,4 +1,5 @@
 import { formatMatricule } from '../common/matricule';
+import { titreGrade } from '../common/titre-grade';
 import {
   BadRequestException,
   ConflictException,
@@ -70,6 +71,8 @@ export class PlayersService {
 
     rpLastName: string | null;
 
+    titreFeminin: boolean;
+
     matriculeNumero: number | null;
 
     playtime: number;
@@ -110,6 +113,10 @@ export class PlayersService {
   }) {
     return {
       grade: player.grade,
+
+      gradeTitre: titreGrade(player.grade, player.titreFeminin),
+
+      titreFeminin: player.titreFeminin,
 
       gradeInfo: player.gradeInfo,
 
@@ -207,6 +214,8 @@ export class PlayersService {
       matricule: formatMatricule(p),
 
       grade: p.grade,
+
+      gradeTitre: titreGrade(p.grade, p.titreFeminin),
 
       gradeInfo: p.gradeInfo,
 
@@ -561,6 +570,7 @@ export class PlayersService {
     return characters.map((c) => ({
       id: c.id,
       grade: c.grade,
+      gradeTitre: titreGrade(c.grade, c.titreFeminin),
       gradeInfo: c.gradeInfo,
       faction: c.faction,
       factionInfo: c.factionInfo,
@@ -574,7 +584,7 @@ export class PlayersService {
   /** Nouveau personnage — demarre Civil, comme un compte flambant neuf. */
   async createCharacter(
     userId: string,
-    data: { rpFirstName?: string; rpLastName?: string } = {},
+    data: { rpFirstName?: string; rpLastName?: string; titreFeminin?: boolean } = {},
   ) {
     const count = await this.prisma.player.count({ where: { userId } });
     if (count >= MAX_CHARACTERS_PER_ACCOUNT) {
@@ -589,6 +599,7 @@ export class PlayersService {
         faction: 'Civil',
         rpFirstName: data.rpFirstName || null,
         rpLastName: data.rpLastName || null,
+        titreFeminin: data.titreFeminin ?? false,
       },
     });
   }
@@ -627,6 +638,7 @@ export class PlayersService {
     return characters.map((c) => ({
       id: c.id,
       grade: c.grade,
+      gradeTitre: titreGrade(c.grade, c.titreFeminin),
       gradeInfo: c.gradeInfo,
       faction: c.faction,
       factionInfo: c.factionInfo,

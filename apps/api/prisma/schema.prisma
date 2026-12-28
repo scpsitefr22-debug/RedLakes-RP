@@ -143,6 +143,8 @@ model Player {
   missions           Mission[]
   rpFirstName        String?
   rpLastName         String?
+  /// Titres affiches au feminin (Directrice...), choisi a la creation du personnage.
+  titreFeminin       Boolean             @default(false)
   /// Numéro personnel du matricule RP « S12-CODE-NNNN » : attribué à la
   /// création, gardé à vie (mutations comprises), jamais réattribué (voir
   /// MatriculeEmis). Le CODE est déduit du grade par l'API.

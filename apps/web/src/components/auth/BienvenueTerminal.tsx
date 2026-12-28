@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserPlus, MessageCircle, ChevronRight } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { TitreChoix } from "@/components/ui/TitreChoix";
 
 interface MeResponse {
   authenticated: boolean;
@@ -16,6 +17,7 @@ export function BienvenueTerminal() {
   const [needsDiscord, setNeedsDiscord] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [titreFeminin, setTitreFeminin] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -52,6 +54,7 @@ export function BienvenueTerminal() {
         body: JSON.stringify({
           rpFirstName: firstName.trim() || undefined,
           rpLastName: lastName.trim() || undefined,
+          titreFeminin: titreFeminin ?? undefined,
         }),
       });
       await apiFetch("/auth/onboarding/complete", { method: "POST" });
@@ -150,18 +153,19 @@ export function BienvenueTerminal() {
             />
           </label>
         </div>
+        <TitreChoix value={titreFeminin} onChange={setTitreFeminin} disabled={busy} />
         {error && <p className="font-mono text-xs text-redlake-glow">{error}</p>}
         <button
           type="button"
           onClick={confirm}
-          disabled={busy}
+          disabled={busy || titreFeminin === null}
           className="w-full rounded border border-redlake bg-redlake/20 py-3 font-mono text-sm uppercase tracking-wider text-white transition-colors hover:bg-redlake/30 disabled:opacity-50"
         >
           {busy ? "Création..." : "Créer mon personnage"}
         </button>
         <p className="text-center font-mono text-[10px] text-gray-600">
-          Optionnel — vous pouvez laisser vide et renseigner l&apos;identité plus
-          tard depuis votre dossier.
+          Le prénom et le nom sont facultatifs. Tout se change plus tard depuis
+          votre dossier.
         </p>
       </div>
     </div>

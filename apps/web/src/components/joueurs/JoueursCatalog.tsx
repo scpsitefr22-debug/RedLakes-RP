@@ -8,6 +8,7 @@ interface ApiPlayer {
   id: string;
   matricule?: string | null;
   grade: string;
+  gradeTitre?: string;
   faction: string;
   teamName?: string | null;
   rpFirstName?: string | null;
@@ -51,7 +52,7 @@ export function JoueursCatalog({ players }: { players: ApiPlayer[] }) {
         name.toLowerCase().includes(q) ||
         (p.matricule ?? "").toLowerCase().includes(q) ||
         identifierOf(p).toLowerCase().includes(q) ||
-        p.grade.toLowerCase().includes(q)
+        `${p.grade} ${p.gradeTitre ?? ""}`.toLowerCase().includes(q)
       );
     });
     list = [...list].sort((a, b) => {
@@ -134,7 +135,7 @@ export function JoueursCatalog({ players }: { players: ApiPlayer[] }) {
                       )}
                     </Link>
                   </td>
-                  <td className="py-2.5 pr-4 text-gray-300">{player.grade}</td>
+                  <td className="py-2.5 pr-4 text-gray-300">{player.gradeTitre ?? player.grade}</td>
                   <td className="hidden py-2.5 pr-4 text-gray-400 md:table-cell">
                     {player.faction}
                     {player.teamName && <span className="text-gray-500"> · {player.teamName}</span>}

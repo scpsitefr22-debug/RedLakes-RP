@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { randomBytes } from 'crypto';
 import { formatMatricule } from '../common/matricule';
+import { titreGrade } from '../common/titre-grade';
 import { PrismaService } from '../prisma/prisma.service';
 import { DiscordService } from './discord.service';
 import { SyncRoleDto } from './dto/sync-role.dto';
@@ -307,12 +308,14 @@ export class SyncService {
       characterId: character.id,
       rpFirstName: character.rpFirstName,
       rpLastName: character.rpLastName,
+      // Titre écrit au féminin sur la manche de la tenue.
+      titreFeminin: character.titreFeminin,
       // « S12-CODE-NNNN », imprimé sur la tenue en jeu ; null hors Fondation.
       matricule: formatMatricule(character),
       grade: {
         id: character.gradeInfo?.id ?? null,
         slug: character.gradeInfo?.slug ?? null,
-        name: character.grade,
+        name: titreGrade(character.grade, character.titreFeminin),
         clearanceLevel: character.gradeInfo?.clearanceLevel ?? 1,
         accessZones: character.gradeInfo?.accessZones ?? [],
         siteSections: character.gradeInfo?.siteSections ?? [],
@@ -658,7 +661,7 @@ export class SyncService {
    */
   async updateRpIdentity(
     userId: string,
-    data: { rpFirstName?: string; rpLastName?: string; teamName?: string },
+    data: { rpFirstName?: string; rpLastName?: string; teamName?: string; titreFeminin?: boolean },
     options: { syncDiscord?: boolean } = {},
   ) {
     const { syncDiscord = true } = options;
@@ -679,6 +682,7 @@ export class SyncService {
         ...(data.rpLastName !== undefined && {
           rpLastName: data.rpLastName || null,
         }),
+        ...(data.titreFeminin !== undefined && { titreFeminin: data.titreFeminin }),
         ...(data.teamName !== undefined && { teamName: data.teamName || null }),
       },
     });
