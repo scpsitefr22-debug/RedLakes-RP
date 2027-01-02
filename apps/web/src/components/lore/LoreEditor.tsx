@@ -67,8 +67,9 @@ export function LoreEditor({ initial, articleId, mode }: LoreEditorProps) {
     setSaving(true);
     setError("");
     try {
+      const { slug, ...fields } = form;
       const payload = {
-        ...form,
+        ...fields,
         tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean),
         minClearanceLevel: parseInt(form.minClearanceLevel, 10) || 1,
       };
@@ -76,10 +77,11 @@ export function LoreEditor({ initial, articleId, mode }: LoreEditorProps) {
       if (mode === "create") {
         await apiFetch("/lore", {
           method: "POST",
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, slug }),
         });
         router.push("/lore/cms");
       } else if (articleId) {
+        // L'adresse est fixée à la création : l'API refuse un slug en modification.
         await apiFetch(`/lore/${articleId}`, {
           method: "PATCH",
           body: JSON.stringify(payload),
@@ -140,7 +142,13 @@ export function LoreEditor({ initial, articleId, mode }: LoreEditorProps) {
         </div>
         <div>
           <label className="mb-1 block font-mono text-xs text-gray-500">Slug (URL)</label>
-          <input className={inputClass} value={form.slug} onChange={(e) => update("slug", e.target.value)} />
+          <input
+            className={`${inputClass} read-only:cursor-not-allowed read-only:opacity-60`}
+            value={form.slug}
+            readOnly={mode === "edit"}
+            title={mode === "edit" ? "L'adresse est fixée à la création de l'article" : undefined}
+            onChange={(e) => update("slug", e.target.value)}
+          />
         </div>
         <div>
           <label className="mb-1 block font-mono text-xs text-gray-500">Extrait</label>
